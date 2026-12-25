@@ -4,8 +4,8 @@ import { hashPassword } from '../modules/identity/password.js';
 import { defaultScope } from '../modules/identity/repo.js';
 import { clients, demoPassword, ids, leads, projects, users } from './data.js';
 
-export async function seed(db: Kysely<DB>): Promise<void> {
-  const passwordHash = await hashPassword(demoPassword);
+export async function seed(db: Kysely<DB>, password: string = demoPassword): Promise<void> {
+  const passwordHash = await hashPassword(password);
 
   await db.transaction().execute(async (trx) => {
     for (const user of users) {
