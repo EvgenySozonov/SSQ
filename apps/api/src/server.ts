@@ -1,9 +1,11 @@
+import { loadEnvFile } from './platform/env-file.js';
 import { loadConfig } from './platform/config.js';
 import { createDb } from './platform/db.js';
 import { runMigrations } from './platform/migrate.js';
 import { buildApp } from './app.js';
 import { runNotifyWorker } from './workers/notify.js';
 
+loadEnvFile();
 const config = loadConfig(process.env);
 const db = createDb(config.databaseUrl);
 

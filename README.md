@@ -8,7 +8,7 @@
 ```bash
 npm install
 docker compose -f infra/docker-compose.yml up -d
-cp .env.example .env      # заполнить JWT_SECRET
+cp .env.example .env      # заполнить JWT_SECRET; .env переопределяет окружение оболочки
 npm run dev:api           # http://localhost:3000, Swagger — /docs
 ```
 
