@@ -6,7 +6,6 @@ import { emit } from '../../platform/outbox.js';
 import { recordAudit } from '../audit/repo.js';
 import { createClient, type ContactInput } from '../clients/repo.js';
 import { addMember, createProject } from '../projects/repo.js';
-import { normalizePhone } from './phone.js';
 import { addLeadEvent } from './repo.js';
 
 export type ConvertChoice =

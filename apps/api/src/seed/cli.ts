@@ -1,5 +1,3 @@
-import type { Kysely } from 'kysely';
-import type { DB } from '../platform/db-types.js';
 import { createDb } from '../platform/db.js';
 import { runMigrations } from '../platform/migrate.js';
 import { seed } from './seed.js';
