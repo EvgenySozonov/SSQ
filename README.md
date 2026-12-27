@@ -35,6 +35,8 @@ npm run dev:api           # http://localhost:3000, Swagger — /docs
 
 - `infra/backup.sh` → `/var/backups/ssq/ssq-YYYY-MM-DD.dump` (`pg_dump -Fc`), ротация 14 дней,
   выгрузка в S3 Beget через rclone (remote `s3:beget-ssq`); таймер `ssq-backup.timer` — 03:30 UTC.
+- Перед дампом проверяется свободное место на разделе с бэкапами: меньше `MIN_FREE_MB` (по умолчанию 1024) —
+  прогон отказывает с кодом 1, дамп не создаётся (таймер помечает сервис упавшим).
 - Проверка дампа: `docker exec -i ssq-postgres-1 pg_restore --list < /var/backups/ssq/<файл>`.
 - Восстановление: поднять чистый `postgres:18`, затем
   `docker exec -i <контейнер> pg_restore -U postgres -d postgres --no-owner < /var/backups/ssq/<файл>`.
