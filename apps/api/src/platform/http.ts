@@ -27,14 +27,14 @@ export async function buildHttp(config: Config): Promise<App> {
   await app.register(helmet);
   await app.register(cookie);
   await app.register(rateLimit, { global: false });
-  await app.register(swagger, {
-    openapi: {
-      openapi: '3.1.0',
-      info: { title: 'SSQ платформа', version: '1.0.0' },
-    },
-    transform: jsonSchemaTransform,
-  });
-  if (!config.isProduction) {
+  if (config.docsEnabled) {
+    await app.register(swagger, {
+      openapi: {
+        openapi: '3.1.0',
+        info: { title: 'SSQ платформа', version: '1.0.0' },
+      },
+      transform: jsonSchemaTransform,
+    });
     await app.register(swaggerUi, { routePrefix: '/docs' });
   }
 

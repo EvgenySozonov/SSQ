@@ -9,6 +9,7 @@ const schema = z.object({
   TELEGRAM_BOT_TOKEN: z.string().default(''),
   TELEGRAM_CHAT_ID: z.string().default(''),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  DOCS_ENABLED: z.enum(['true', 'false']).optional(),
 });
 
 export type Config = {
@@ -19,6 +20,7 @@ export type Config = {
   siteKey: string;
   telegram: { botToken: string; chatId: string };
   isProduction: boolean;
+  docsEnabled: boolean;
 };
 
 export function loadConfig(env: NodeJS.ProcessEnv): Config {
@@ -36,5 +38,6 @@ export function loadConfig(env: NodeJS.ProcessEnv): Config {
     siteKey: e.SITE_KEY,
     telegram: { botToken: e.TELEGRAM_BOT_TOKEN, chatId: e.TELEGRAM_CHAT_ID },
     isProduction: e.NODE_ENV === 'production',
+    docsEnabled: e.DOCS_ENABLED === undefined ? e.NODE_ENV !== 'production' : e.DOCS_ENABLED === 'true',
   };
 }

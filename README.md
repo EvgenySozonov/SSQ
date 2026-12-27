@@ -1,7 +1,8 @@
 # ssq-platform — операционный контур «Умного квадрата»
 
 Модульный монолит (API), внутренний кабинет и ЛК клиента. Решения — в репозитории сайта:
-`SSQ-site/docs/adr/platform/` (ADR-014, ADR-015), проектный документ — `SSQ-site/docs/platform/specs/`.
+`SSQ-site/docs/adr/platform/` (ADR-014, ADR-015, ADR-017), проектный документ — `SSQ-site/docs/platform/specs/`,
+план выката — `SSQ-site/docs/platform/plans/2026-12-28-vps-rollout.md`.
 
 ## Запуск
 
@@ -12,4 +13,28 @@ cp .env.example .env      # заполнить JWT_SECRET; .env переопре
 npm run dev:api           # http://localhost:3000, Swagger — /docs
 ```
 
-Тесты: `npm test`. Миграции применяются при старте API, сид — `npm run seed -w apps/api`.
+Тесты: `npm test`. Миграции применяются при старте API (под advisory-локом), сид — `npm run seed -w apps/api`.
+
+## Выкат (VPS Beget, `31.128.47.93`)
+
+Прод — `https://api.smart-square.ru`: Caddy (TLS, reverse-proxy) → `api` → `postgres`, все три в Docker Compose
+(`infra/compose.prod.yml`), файлы на сервере — в `/opt/ssq` (копия из git, на сервере не правятся).
+
+1. CI (`.github/workflows/deploy.yml`) после зелёного `ci` на `main` собирает образ
+   `ghcr.io/evgenysozonov/ssq-platform-api:<sha12>` и вызывает деплой:
+   `ssh deploy@31.128.47.93 <sha>` — ключ ограничен forced command `/opt/ssq/bin/deploy` (без pty и forwardов).
+2. `deploy` тянет образ, перезапускает `api`, ждёт `/healthz` до 120 с; при провале — откат на тег из
+   `/opt/ssq/last-good-tag` и печать последних строк логов.
+3. **Откат вручную:** `ssh deploy@31.128.47.93 <sha>` с нужным тегом. Схема БД откатом не откатывается —
+   миграции пишутся по принципу expand/contract.
+
+Секреты — только `/opt/ssq/.env` (640 root:deploy) и GitHub Secrets (`DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`).
+`DOCS_ENABLED=false` в production закрывает `/docs` и схему OpenAPI.
+
+## Бэкап и восстановление
+
+- `infra/backup.sh` → `/var/backups/ssq/ssq-YYYY-MM-DD.dump` (`pg_dump -Fc`), ротация 14 дней,
+  выгрузка в S3 Beget через rclone (remote `s3:beget-ssq`); таймер `ssq-backup.timer` — 03:30 UTC.
+- Проверка дампа: `docker exec -i ssq-postgres-1 pg_restore --list < /var/backups/ssq/<файл>`.
+- Восстановление: поднять чистый `postgres:18`, затем
+  `docker exec -i <контейнер> pg_restore -U postgres -d postgres --no-owner < /var/backups/ssq/<файл>`.

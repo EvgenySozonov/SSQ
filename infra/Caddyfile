@@ -1,0 +1,11 @@
+# Прод-прокси контура. Сертификаты Let's Encrypt — автоматически.
+# Почта ACME не задана: Caddy выпустит сертификат без неё (напоминания о продлении не придут).
+
+api.smart-square.ru {
+	encode zstd gzip
+	reverse_proxy api:3000
+	log {
+		output stdout
+		format console
+	}
+}
