@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "seed": "tsx --env-file-if-exists=../../.env src/seed/index.ts",
+    "seed:prod": "node dist/seed/index.js",
+    "migrate:prod": "node dist/platform/migrate-cli.js",
     "migrate": "tsx --env-file-if-exists=../../.env src/platform/migrate-cli.ts"
   },
   "dependencies": {

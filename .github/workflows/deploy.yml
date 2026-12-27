@@ -65,12 +65,26 @@ jobs:
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 644 ~/.ssh/known_hosts
 
+      - name: Проверить, что коммит всё ещё вершина main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          tip=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/commits/main" | jq -r .sha)
+          if [ "$tip" != "$HEAD_SHA" ]; then
+            echo "::notice::В main уже $tip, деплой $HEAD_SHA пропущен — выкатится свежий коммит"
+            echo "stale=1" >> "$GITHUB_ENV"
+          fi
+
       - name: Выкат
+        if: env.stale != '1'
         run: |
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes \
             deploy@31.128.47.93 '${{ needs.build.outputs.tag }}'
 
       - name: Healthcheck
+        if: env.stale != '1'
         run: |
           for i in $(seq 1 12); do
             if curl -fsS --max-time 5 https://api.smart-square.ru/healthz; then exit 0; fi

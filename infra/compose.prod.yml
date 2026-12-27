@@ -5,6 +5,9 @@ services:
     image: postgres:18
     restart: unless-stopped
     env_file: .env
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
     environment:
       POSTGRES_USER: ssq
       POSTGRES_DB: ssq
@@ -23,6 +26,13 @@ services:
     image: ${API_IMAGE:?API_IMAGE не задан}
     restart: unless-stopped
     env_file: .env
+    # env_file приоритетнее ENV образа: фиксируем режим здесь, чтобы .env не мог вернуть development
+    environment:
+      NODE_ENV: production
+      DOCS_ENABLED: "false"
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
     depends_on:
       postgres:
         condition: service_healthy
@@ -44,6 +54,9 @@ services:
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
     ports:
       - "80:80"
       - "443:443"

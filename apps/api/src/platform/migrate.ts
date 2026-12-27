@@ -7,6 +7,19 @@ import type { DB } from './db-types.js';
 const migrationsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'migrations');
 
 /**
+ * Все миграции применяются одной транзакцией под advisory-локом, поэтому
+ * команда, запрещённая в транзакции (CREATE INDEX CONCURRENTLY), не выполнится.
+ * Ловим её до обращения к базе и говорим, что делать, вместо ошибки Postgres в логах контура.
+ */
+export function assertTransactionalSql(file: string, contents: string): void {
+  if (/\bCONCURRENTLY\b/i.test(contents)) {
+    throw new Error(
+      `Миграция ${file}: CONCURRENTLY нельзя выполнять в транзакции — вынесите такую операцию в отдельный шаг миграции базы (вне runMigrations)`,
+    );
+  }
+}
+
+/**
  * Применяет непримененные .sql-миграции.
  * Весь прогон идёт одной транзакцией под advisory-локом: два параллельных процесса
  * (API и сид, два инстанса) не создают одни и те же объекты дважды.
@@ -34,6 +47,7 @@ export async function runMigrations(db: Kysely<DB>): Promise<string[]> {
     for (const file of files) {
       if (applied.has(file)) continue;
       const contents = await readFile(join(migrationsDir, file), 'utf8');
+      assertTransactionalSql(file, contents);
       const statements = contents
         .split(/;\s*\n/)
         .map((s) => s.trim())

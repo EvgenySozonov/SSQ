@@ -57,6 +57,16 @@ if [[ -z "$ok" ]]; then
   if [[ -n "$previous" && "$previous" != "$tag" ]]; then
     log "откат на $previous"
     API_IMAGE="$REGISTRY_IMAGE:$previous" docker compose -f "$COMPOSE" --env-file "$ENV_FILE" up -d api || true
+    rolled=""
+    for _ in $(seq 1 12); do
+      sleep 5
+      if health; then rolled=1; break; fi
+    done
+    if [[ -n "$rolled" ]]; then
+      log "откат на $previous поднялся"
+    else
+      log "ВНИМАНИЕ: откат на $previous тоже не отвечает — нужен ручной разбор"
+    fi
   fi
   exit 1
 fi

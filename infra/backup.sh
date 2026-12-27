@@ -22,8 +22,12 @@ if [[ -z "$free_mb" || "$free_mb" -lt "$MIN_FREE_MB" ]]; then
   exit 1
 fi
 
+exec 9>"$OUT/.backup.lock"
+flock -n 9 || { log "отказ — уже идёт другой бэкап"; exit 75; }
+
 file="$OUT/ssq-$(date -u +%F).dump"
 tmp="$file.tmp"
+trap 'rm -f "$tmp"' EXIT
 docker exec "$PG_CONTAINER" pg_dump -U ssq -d ssq -Fc >"$tmp"
 docker exec -i "$PG_CONTAINER" pg_restore --list <"$tmp" >/dev/null
 mv "$tmp" "$file"

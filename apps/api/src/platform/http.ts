@@ -19,6 +19,8 @@ export type App = FastifyInstance<import('node:http').Server, import('node:http'
 export async function buildHttp(config: Config): Promise<App> {
   const app = Fastify({
     logger: config.isProduction ? true : { level: 'warn' },
+    // Порт API наружу не публикуется: единственный клиент — Caddy, он и передаёт реальный адрес.
+    trustProxy: true,
   }).withTypeProvider<ZodTypeProvider>();
 
   app.setValidatorCompiler(validatorCompiler);
