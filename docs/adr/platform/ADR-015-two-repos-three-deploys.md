@@ -13,7 +13,7 @@
 ## Решение
 
 - **Репозиторий `SSQ-site`** — только сайт: `www/` (статика, без сборки), `design-os/`, `docs/`. Сборки нет.
-- **Репозиторий `ssq-platform`** — операционный контур, pnpm workspaces:
+- **Репозиторий `ssq-platform`** — операционный контур, npm workspaces (примечание 2026-12-28: pnpm не применяется — в репозитории `package-lock.json` и npm-скрипты):
   - `apps/api` — backend (см. [ADR-014](ADR-014-operational-monolith.md));
   - `apps/admin` — внутренний кабинет сотрудников (React + Vite);
   - `apps/portal` — личный кабинет клиента (React + Vite);

@@ -26,6 +26,8 @@
 | [ADR-013](../adr/site/ADR-013-form-vercel-function-telegram.md) | Форма заявок: серверная функция Vercel [api/contact.js](../../www/api/contact.js) → Telegram; внешний форм-сервис отклонён (нет нативного Telegram, ломает JSON-контракт клиента) | Accepted |
 | [ADR-014](../adr/platform/ADR-014-operational-monolith.md) | Операционный контур: модульный монолит с границами под выделение сервисов — schema на модуль, outbox, UUIDv7, OpenAPI `/v1`; микросервисы отклонены | Accepted |
 | [ADR-015](../adr/platform/ADR-015-two-repos-three-deploys.md) | Два репозитория (`SSQ-site`, `ssq-platform`) и три независимых деплоя; React для кабинета и ЛК клиента; документация — в `SSQ-site/docs` по группам | Accepted |
+| [ADR-016](../adr/site/ADR-016-site-form-proxy-to-api.md) | Форма сайта: прокси в `POST /v1/leads` контура, Telegram — резервный канал | Accepted |
+| [ADR-017](../adr/platform/ADR-017-vps-docker-deploy.md) | Хостинг контура: VPS Beget (РФ), Docker Compose, Caddy вместо nginx, образы из GHCR, деплой forced-command ключом | Accepted |
 
 Удалённые устаревшие записи (Astro-стек «вариант A», ESLint-гейты, «Ночная медь»,
 lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории этого файла.
