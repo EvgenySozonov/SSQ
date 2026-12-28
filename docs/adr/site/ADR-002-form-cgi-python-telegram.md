@@ -16,7 +16,8 @@ CRV на старте нет; заявки должны реально дост�
 - PHP отклонён как «дефолт без причины»; Python — выбор владельца от
   2026-10-17.
 - Доставка: Telegram Bot API. Адрес эндпоинта — `/cgi-bin/contact.py`,
-  эндпоинт живёт в репо ([www/cgi-bin/contact.py](../../www/cgi-bin/contact.py))
+  эндпоинт жил в репо (`www/cgi-bin/contact.py`; файл удалён при переходе на
+  [ADR-012](ADR-012-vercel-hosting.md) и [ADR-013](ADR-013-form-vercel-function-telegram.md))
   и уходит в деплой вместе с `www/`.
 - Секреты: `/home/<user>/.env-ssq` вне docroot (путь задаёт `SSQ_ENV_PATH`,
   env-vars приоритетнее); в git не попадают никогда — только [`.env.example`](../../../.env.example).

@@ -9,7 +9,8 @@
  *   node .claude/helpers/md-link-check.cjs [--root <dir>] [--strict] [files...]
  * Вывод — только предупреждения; по умолчанию exit 0, с --strict exit 1 при findings.
  * Бэктик-реф считается файлом репозитория только если резолвится внутри --root:
- * абсолютные пути (`/etc/fstab`, `/opt/ssq/...`) — серверные, ссылкой быть не могут.
+ * абсолютные пути (`/etc/fstab`, `/opt/ssq/...`) — серверные, ссылкой быть не могут;
+ * имена секретов (`.env`, `.env-ssq`, `.env.example`) не проверяются — ADR-007.
  */
 const fs = require("fs");
 const path = require("path");
@@ -119,6 +120,9 @@ for (const file of targets) {
       if (/^(grep|find|ls|cat|sed|npm|node|python3?|npx|trail|astro|git|curl|rsync|ssh)\b/.test(tok)) continue;
       // абсолютные пути (/etc/fstab, /opt/ssq/...) — серверные, ссылкой внутри репозитория быть не могут
       if (tok.startsWith("/") || tok.startsWith("~")) continue;
+      // секретный файл (.env, .env-ssq, .env.example) файл-рефом не считается:
+      // ссылки на секреты запрещены (ADR-007), гейт не должен к ним подталкивать
+      if (/(^|\/)\.env([.-][^/]*)?$/.test(tok)) continue;
       const candidates = [path.resolve(dir, tok), path.resolve(root, tok)];
       const resolved = candidates.find(
         (candidate) =>

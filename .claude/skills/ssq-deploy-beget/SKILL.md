@@ -57,8 +57,9 @@ CGI для `.py` в панели Beget был включён при первом
 ## CGI-эндпоинт `cgi-bin/contact.py`
 
 Эндпоинт — часть `www/` и уходит в деплой вместе с ним
-([www/cgi-bin/contact.py](../../../www/cgi-bin/contact.py) + `.htaccess` с
-`AddHandler cgi-script .py` + `ExecCGI`). Полный контракт эндпоинта
+(`www/cgi-bin/contact.py` + `.htaccess` с `AddHandler cgi-script .py` +
+`ExecCGI`). Файл удалён при переходе на Vercel — [ADR-012](../../../docs/adr/site/ADR-012-vercel-hosting.md),
+действует функция [www/api/contact.js](../../../www/api/contact.js). Полный контракт эндпоинта
 (валидация, honeypot, rate-limit, доставка в Telegram, 400/502) — в скилле
 [ssq-form-cgi](../ssq-form-cgi/SKILL.md).
 

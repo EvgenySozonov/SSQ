@@ -135,6 +135,19 @@ test("does not warn for backtick refs escaping the repository root", (t) => {
   assert.equal(result.stdout, "");
 });
 
+test("ignores secret env file references", (t) => {
+  const root = fixture(t);
+  write(root, ".env", "SECRET=1");
+  write(root, ".env-ssq", "SECRET=1");
+  write(root, ".env.example", "SECRET=");
+  const doc = write(root, "docs/example.md", ["`.env`", "`.env-ssq`", "`.env.example`"].join("\n"));
+
+  const result = run(root, ["--strict", doc]);
+
+  assert.equal(result.status, 0);
+  assert.equal(result.stdout, "");
+});
+
 test("default and --strict exit codes follow the findings contract", (t) => {
   const root = fixture(t);
   const broken = write(root, "docs/broken.md", "[broken](missing.md)\n");

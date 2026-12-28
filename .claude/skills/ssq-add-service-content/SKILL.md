@@ -5,7 +5,7 @@ description: "Добавление нового направления или у
 
 # Добавление направления/услуги на сайт SSQ-site
 
-Роль-исполнитель — субагент «функциональный администратор» (`.claude/agents/functional-admin.md`).
+Роль-исполнитель — субагент «функциональный администратор» ([`.claude/agents/functional-admin.md`](../../../.claude/agents/functional-admin.md)).
 Решение «расширение — вручную, без сборки»: [ADR-003](../../../docs/adr/site/ADR-003-static-website-no-build.md).
 Контекст фазы процедур: [01-CONTEXT.md](../../../.planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md) (D-05…D-08).
 
@@ -32,8 +32,8 @@ description: "Добавление нового направления или у
   бесплатный выезд для замера.»), canonical (включая слаг), `<h1>`, `<html lang="ru">` остаётся.
   Образцы:
   - страница услуги — соседняя услуга того же направления;
-  - посадочная направления — `www/services/elektromontazh/index.html`;
-  - обзорная — `www/services/index.html`.
+  - посадочная направления — [`www/services/elektromontazh/index.html`](../../../www/services/elektromontazh/index.html);
+  - обзорная — [`www/services/index.html`](../../../www/services/index.html).
 - Содержимое (тексты услуг) берётся из того, что дал владелец, без сочинительства;
   при нехватке текста — стоп и вопрос владельцу, заглушки не писать.
 - Цены — «по смете» во всех ценовых слотах («price-row», «small-print»).
@@ -42,21 +42,21 @@ description: "Добавление нового направления или у
 
 ## Операция A. Добавить услугу в существующее направление
 
-Образец-ориентир: `www/services/elektromontazh/index.html` (оглавление + секции услуг).
+Образец-ориентир: [`www/services/elektromontazh/index.html`](../../../www/services/elektromontazh/index.html) (оглавление + секции услуг).
 
 1. **Новая страница**: `www/services/<напр>/<слаг>/index.html` — копия соседней услуги направления
    с заменой title/description/canonical/h1/lead/цены.
 2. **Посадочная направления** `www/services/<напр>/index.html` — добавить:
    - `<li>` в `<nav>`-оглавление («Что вы ищете?») с якорной ссылкой на новую секцию;
    - `<section id="<слаг>">` в списке секций услуг (по образцу соседней секции).
-3. **Главная** `www/index.html` — карточку направления в блоке «Ориентиры по ценам»
+3. **Главная** [`www/index.html`](../../../www/index.html) — карточку направления в блоке «Ориентиры по ценам»
    дополнить `price-row` (услуга — «по смете»).
 4. Обзорная `/services/` — правится только при появлении услуг без направления (не этот случай).
 
 ## Операция B. Добавить направление
 
 1. **Посадочная направления** `www/services/<слаг>/index.html` — копия
-   `www/services/elektromontazh/index.html` с заменой title/description/canonical/h1/lead.
+   [`www/services/elektromontazh/index.html`](../../../www/services/elektromontazh/index.html) с заменой title/description/canonical/h1/lead.
    Навигатор-оглавление (`<nav>` «Что вы ищете?») — оставить пустым списком
    до добавления услуг.
 2. **Обзорная `/services/`** — добавить карточку направления по образцу существующих.
