@@ -8,6 +8,8 @@
  *   node .claude/helpers/md-link-check.cjs            # файл из stdin-JSON хука PostToolUse
  *   node .claude/helpers/md-link-check.cjs [--root <dir>] [--strict] [files...]
  * Вывод — только предупреждения; по умолчанию exit 0, с --strict exit 1 при findings.
+ * Бэктик-реф считается файлом репозитория только если резолвится внутри --root:
+ * абсолютные пути (`/etc/fstab`, `/opt/ssq/...`) — серверные, ссылкой быть не могут.
  */
 const fs = require("fs");
 const path = require("path");
@@ -115,9 +117,14 @@ for (const file of targets) {
       const tok = m[1].trim();
       if (/[\s*?|[\]{}]/.test(tok)) continue; // команды, глоб-и другое
       if (/^(grep|find|ls|cat|sed|npm|node|python3?|npx|trail|astro|git|curl|rsync|ssh)\b/.test(tok)) continue;
+      // абсолютные пути (/etc/fstab, /opt/ssq/...) — серверные, ссылкой внутри репозитория быть не могут
+      if (tok.startsWith("/") || tok.startsWith("~")) continue;
       const candidates = [path.resolve(dir, tok), path.resolve(root, tok)];
       const resolved = candidates.find(
-        (candidate) => fs.existsSync(candidate) && fs.statSync(candidate).isFile()
+        (candidate) =>
+          candidate.startsWith(root + path.sep) &&
+          fs.existsSync(candidate) &&
+          fs.statSync(candidate).isFile()
       );
       if (!resolved) continue;
       // уже внутри активной ссылки на этой строке?

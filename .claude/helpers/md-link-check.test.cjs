@@ -107,6 +107,34 @@ test("does not warn for a file reference that is already an active link", (t) =>
   assert.equal(result.stdout, "");
 });
 
+test("does not warn for absolute system paths in backticks", (t) => {
+  const root = fixture(t);
+  const outside = fs.mkdtempSync(path.join(TMP_ROOT, "md-link-check-outside-"));
+  t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
+  const systemFile = path.join(outside, "fstab");
+  fs.writeFileSync(systemFile, "fixture");
+  const doc = write(root, "docs/example.md", `правка в \`${systemFile}\`\n`);
+
+  const result = run(root, ["--strict", doc]);
+
+  assert.equal(result.status, 0);
+  assert.equal(result.stdout, "");
+});
+
+test("does not warn for backtick refs escaping the repository root", (t) => {
+  const root = fixture(t);
+  const outsideName = `${path.basename(root)}-escaped.md`;
+  const outsideFile = path.join(root, "..", outsideName);
+  fs.writeFileSync(outsideFile, "fixture");
+  t.after(() => fs.rmSync(outsideFile, { force: true }));
+  const doc = write(root, "docs/example.md", `\`../../${outsideName}\`\n`);
+
+  const result = run(root, ["--strict", doc]);
+
+  assert.equal(result.status, 0);
+  assert.equal(result.stdout, "");
+});
+
 test("default and --strict exit codes follow the findings contract", (t) => {
   const root = fixture(t);
   const broken = write(root, "docs/broken.md", "[broken](missing.md)\n");
