@@ -49,7 +49,7 @@
 - [ ] **Step 1:** swap: `fallocate -l 2G /swapfile`, `chmod 600`, `mkswap`, `swapon`, запись в `/etc/fstab`; проверка `swapon --show`.
 - [ ] **Step 2:** Docker: официальный `get.docker.com`, `docker compose version` ≥ 2.24; `systemctl enable --now docker`.
 - [ ] **Step 3:** `useradd -m -G docker deploy`; `/home/deploy/.ssh/authorized_keys` — публичный ключ CI с `command="/opt/ssq/bin/deploy",restrict,no-agent-forwarding,no-port-forwarding,no-pty`; `/opt/ssq/bin/deploy` должен существовать **до** первого `ssh deploy@host`, иначе forced command не запустится (порядок: каталог → скрипт → ключ).
-- [ ] **Step 4:** `/opt/ssq` — `750 root:deploy`; `bin/` — `750 root:deploy`; env-файл — `640 root:deploy` (иначе `docker compose` под пользователем `deploy` не прочитает `env_file`); `deploy.lock` — `660 root:deploy` (по умолчанию `/var/lock` — `0775 root:root`, файл там создать нельзя); `last-good-tag` — `664 root:deploy`; `ghcr.token` — `600 root`.
+- [ ] **Step 4:** `/opt/ssq` — `750 root:deploy`; `bin/` — `750 root:deploy`; env-файл — `640 root:deploy` (иначе `docker compose` под пользователем `deploy` не прочитает `env_file`); `deploy.lock` — `660 root:deploy` (по умолчанию `/var/lock` — `0775 root:root`, файл там создать нельзя); `last-good-tag` — `664 root:deploy`; `ghcr.token` — `600 deploy:deploy` (файл читает `deploy.sh` под пользователем `deploy`; root-only его бы не отдал).
 - [ ] **Step 5:** Ротация: `/etc/docker/daemon.json` → `log-driver: json-file`, `max-size: 10m`, `max-file: 3`; journald `SystemMaxUse=200M`; `systemctl restart docker`.
 - [ ] **Step 6:** fail2ban: `/etc/fail2ban/jail.d/ssq.local` → `maxretry=5`, `bantime=1h`, `findtime=10m`; `fail2ban-client status sshd`.
 - [ ] **Step 7:** `apt install unattended-upgrades` (только security); `unattended-upgrade --dry-run`.
@@ -62,7 +62,7 @@
 - Modify: `apps/api/package.json` (`build:docker` → `tsc -p tsconfig.build.json`), пример переменных окружения
 
 **Interfaces:**
-- Produces: образ `ghcr.io/<owner>/ssq-platform-api:<sha>` с `dist/server.js`, `dist/migrations/*.sql`; сервисы `caddy`, `api`, `postgres`; скрипты `/opt/ssq/bin/deploy` и `/opt/ssq/bin/backup`.
+- Produces: образ `ghcr.io/<owner>/ssq-platform-api:<sha>` с `dist/server.js`, `dist/migrations/*.sql`; сервисы `caddy`, `api`, `postgres`; скрипты `/opt/ssq/bin/deploy` и `/opt/ssq/bin/backup.sh`.
 
 - [ ] **Step 1:** `apps/api/tsconfig.build.json` — `extends ./tsconfig.json`, `outDir: dist`, `rootDir: src`, `include: ["src/**/*.ts"]`; `package.json` → `"build:docker": "tsc -p tsconfig.build.json"`.
 - [ ] **Step 2:** `apps/api/Dockerfile`, multi-stage `node:24-bookworm-slim`:
@@ -76,7 +76,7 @@
   - `api`: `image: ${API_IMAGE}`, `depends_on: postgres: service_healthy`, healthcheck `["CMD","node","-e","fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]`, `mem_limit 640m`, `restart: unless-stopped`, `env_file: .env`, сети `internal` + `default`;
   - `caddy`: `caddy:2-alpine`, порты 80/443, тома `Caddyfile`, `caddy_data`, `caddy_config`, `mem_limit 128m`, `restart: unless-stopped`, сеть `default`;
   - сети: `default` (bridge), `internal` (`internal: true` — только postgres↔api, наружу не ходит).
-- [ ] **Step 5:** `infra/Caddyfile` — `api.smart-square.ru { encode zstd gzip; reverse_proxy api:3000; header Strict-Transport-Security "max-age=31536000"; log }`; ACME на email владельца; HTTP→HTTPS автоматически.
+- [ ] **Step 5:** `infra/Caddyfile` — `api.smart-square.ru { encode zstd gzip; reverse_proxy api:3000; log }`; ACME на email владельца; HTTP→HTTPS автоматически. HSTS отдаёт API (`Strict-Transport-Security: max-age=31536000; includeSubDomains`), в Caddyfile заголовок не задаётся — проверено 2026-12-28.
 - [ ] **Step 6:** `infra/deploy.sh` — `flock -n /opt/ssq/deploy.lock`; аргумент из `$SSH_ORIGINAL_COMMAND`, валидация `^[0-9a-f]{7,40}$`, пустой — `last-good-tag`; `docker login ghcr.io` токеном из `/opt/ssq/ghcr.token` (или `GITHUB_TOKEN` из env CI); `API_IMAGE=ghcr.io/<owner>/ssq-platform-api:$TAG docker compose -f compose.prod.yml --env-file .env pull api && up -d --remove-orphans`; ожидание healthcheck до 120 с; при провале — предыдущий тег и `up -d`; `docker image prune -a --filter until=336h`; запись `last-good-tag`.
 - [ ] **Step 7:** `infra/backup.sh` — `pg_dump -Fc` из контейнера `postgres` в `/var/backups/ssq/ssq-$(date +%F).dump`, ротация 14 дней, `rclone copy` в `s3:beget-ssq/backups/`; systemd-таймер 03:30 UTC.
 - [ ] **Step 8:** пример переменных окружения — добавить `NODE_ENV=production`, `DOCS_ENABLED=false`, `POSTGRES_USER`, `POSTGRES_DB`, `POSTGRES_PASSWORD`, `DATABASE_URL=postgres://ssq:<пароль>@postgres:5432/ssq` (хост — имя сервиса), `SEED_PASSWORD`, `APP_ORIGIN=https://admin.smart-square.ru`, `API_IMAGE`; значения пустые.
@@ -124,7 +124,7 @@
 
 - [ ] **Step 1:** `systemctl enable --now ssq-backup.timer`; ручной прогон `backup.sh`, в `/var/backups/ssq` появился dump.
 - [ ] **Step 2:** `pg_restore --list` на дампе; восстановление в контейнер `postgres-test` (порт не публикуется) — таблицы на месте.
-- [ ] **Step 3:** Offsite: rclone-remote `s3:beget-ssq` с ключами Beget S3 (только в `/root/.config/rclone/rclone.conf`, 600); проверка `rclone ls s3:beget-ssq/backups/`.
+- [ ] **Step 3:** Offsite: rclone-remote `s3:beget-ssq` с ключами Beget S3 (только в `/root/.config/rclone/rclone.conf`, 600); проверка `rclone ls s3:beget-ssq/backups/`. **Отложено до конца разработки** (решение владельца 2026-12-29) — долг 1 в [ADR-017](../../adr/platform/ADR-017-vps-docker-deploy.md); там же endpoint, регион и порядок возобновления.
 
 ### Task 8: Переключение формы сайта
 

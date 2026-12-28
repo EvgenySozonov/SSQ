@@ -34,6 +34,24 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
 
 # Не-архитектурные решения
 
+## 2026-12-29. Бэкап контура починен; offsite-копия отложена до конца разработки
+- Ежедневный `pg_dump` на VPS не работал с 27.12: `ssq-backup.service` ссылался на
+  `/opt/ssq/bin/backup.sh`, а установленный скрипт назывался `/opt/ssq/bin/backup`. Таймер был
+  enabled, падение шло с `203/EXEC` за долю секунды и ничем не сигнализировалось; проверять
+  надо наличие свежего файла в `/var/backups/ssq`, а не `systemctl is-enabled`.
+- Исправление на сервере: `backup` → `backup.sh` (права `750 root:deploy` сохранены). Юнит и
+  файлы репозитория контура не правились — канон в `infra/backup.sh` и
+  `infra/systemd/ssq-backup.service` (правка `ExecStart` под кривое имя сломалась бы при
+  следующей установке файлов из git).
+- Проверено 2026-12-28 21:03 UTC: `ExecStart` → `status=0/SUCCESS`, дамп
+  `ssq-2026-12-28.dump` 29 592 байт, архив читается `pg_restore --list` (82 TOC-записи,
+  17 таблиц с данными), следующий запуск 2026-12-29 03:32 UTC.
+- **Offsite-копия в S3 Beget отложена до конца разработки** (решение владельца): `rclone` не
+  установлен, скрипт пишет в лог «rclone не установлен» и завершается успешно. Долг остаётся
+  открытым в [ADR-017](../adr/platform/ADR-017-vps-docker-deploy.md); факты для возобновления
+  (endpoint `https://s3.ru1.storage.beget.cloud`, `region ru1`, `provider Other`, `acl private`,
+  бакет `beget-ssq` создаётся только из панели, ключи — на бакет) записаны там же.
+
 ## 2026-12-25. Строгий CSP без unsafe-inline; заголовки безопасности на Vercel
 - В [www/vercel.json](../../www/vercel.json) включены заголовки: CSP
   (`default-src 'self'`, `script-src 'self'`, `style-src 'self' https://fonts.googleapis.com`,
