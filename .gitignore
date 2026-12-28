@@ -33,3 +33,5 @@ design-os/storybook-static/
 design-os/storybook-dev.log
 # транслированный код TDD-раннера product-plan (ADR-011)
 .build-tmp/
+# vercel link (проект ssq-site-www); .env/.env-ssq уже закрыты выше
+.vercel/
