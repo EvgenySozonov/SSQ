@@ -8,7 +8,7 @@
 
 | Фаза Builder Methods | Здесь | Носитель |
 |---|---|---|
-| 1. Product Planning (`/product-vision`, `/product-roadmap`) | GSD-discuss | [.claude/commands/](../../.claude/commands/), `01-CONTEXT.md` фаз (не заводить повторно) |
+| 1. Product Planning (`/product-vision`, `/product-roadmap`) | GSD-discuss | [.claude/skills/](../../.claude/skills/) (`gsd-discuss-phase`), `01-CONTEXT.md` фаз (не заводить повторно) |
 | 2. Design System (`/design-tokens`, `/design-shell`) | выполнено | [ADR-005](../../docs/adr/site/adr005-design-system-ayocin.md), [ADR-006](../../docs/adr/site/adr006-design-os.md), токены [tokens/](../tokens/) |
 | 3. Section Design (`/shape-section`, `/design-screen`) | скиллы | `ssq-section-spec` → `ssq-design-screen` |
 | 4. Export (`/export-product`) | скилл | `ssq-export-product` |
