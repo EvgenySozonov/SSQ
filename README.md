@@ -37,6 +37,21 @@ Caddy (TLS, reverse-proxy) → `api` → `postgres` + `admin` (статика Vi
 Секреты — только `/opt/ssq/.env` (640 root:deploy) и GitHub Secrets (`DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`).
 `DOCS_ENABLED=false` в production закрывает `/docs` и схему OpenAPI.
 
+## Гейт схемы БД
+
+Документ схемы ([`schema.md`](../SSQ-site/docs/platform/specs/schema.md) в репозитории сайта) сверяется с миграциями:
+
+```bash
+npm run schema:gate     # чистая база → миграции → diff документа; код 1 при расхождении
+npm run schema:update   # перезаписать документ после осознанной миграции
+```
+
+База для сверки всегда чистая: если локальный `infra/docker-compose.yml` поднят, гейт работает во временной базе
+внутри него (`create database` → миграции → `drop database`, ~2–3 с); если нет — поднимает одноразовый `postgres:18`.
+В рабочей базе разработчика сверять нельзя: ручные `alter` и недокатанные миграции сделали бы гейт недостоверным.
+
+Гейт обязателен в конце каждой фазы, затрагивающей `apps/api/src/migrations`: он ловит случай, когда структура изменилась, а документ остался прежним.
+
 ## Бэкап и восстановление
 
 - `infra/backup.sh` → `/var/backups/ssq/ssq-YYYY-MM-DD.dump` (`pg_dump -Fc`), ротация 14 дней,
