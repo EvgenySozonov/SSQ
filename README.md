@@ -17,7 +17,8 @@ npm run dev:api           # http://localhost:3000, Swagger — /docs
 
 ## Выкат (VPS Beget, `31.128.47.93`)
 
-Прод — `https://api.smart-square.ru`: Caddy (TLS, reverse-proxy) → `api` → `postgres`, все три в Docker Compose
+Прод: `https://api.smart-square.ru` (API) и `https://admin.smart-square.ru` (кабинет сотрудников).
+Caddy (TLS, reverse-proxy) → `api` → `postgres` + `admin` (статика Vite), всё в Docker Compose
 (`infra/compose.prod.yml`), файлы на сервере — в `/opt/ssq` (копия из git, на сервере не правятся).
 
 1. CI (`.github/workflows/deploy.yml`) после зелёного `ci` на `main` собирает образ
