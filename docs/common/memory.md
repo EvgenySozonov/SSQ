@@ -28,6 +28,7 @@
 | [ADR-015](../adr/platform/ADR-015-two-repos-three-deploys.md) | Два репозитория (`SSQ-site`, `ssq-platform`) и три независимых деплоя; React для кабинета и ЛК клиента; документация — в `SSQ-site/docs` по группам | Accepted |
 | [ADR-016](../adr/site/ADR-016-site-form-proxy-to-api.md) | Форма сайта: прокси в `POST /v1/leads` контура, Telegram — резервный канал | Accepted |
 | [ADR-017](../adr/platform/ADR-017-vps-docker-deploy.md) | Хостинг контура: VPS Beget (РФ), Docker Compose, Caddy вместо nginx, образы из GHCR, деплой forced-command ключом | Accepted |
+| [ADR-018](../adr/platform/ADR-018-vps-perimeter-security.md) | Периметр VPS: security-заголовки статики кабинета, запрет forwarding в sshd, fail2ban, принятые риски (beget-agent, сидовые учётки) | Accepted |
 
 Удалённые устаревшие записи (Astro-стек «вариант A», ESLint-гейты, «Ночная медь»,
 lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории этого файла.
