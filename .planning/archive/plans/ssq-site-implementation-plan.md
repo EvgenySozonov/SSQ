@@ -12,7 +12,7 @@
 
 **Tech Stack:** Astro 5, TypeScript strict, Tailwind CSS v4, zod (сборка через Astro), React (остров), Python 3 stdlib (CGI на хостинге), rsync.
 
-**Spec:** [`docs/specs/spec001-ssq-site-stack-design.md`](../../../docs/specs/spec001-ssq-site-stack-design.md) (план ссылается на неё; тексты копирайта — docs/content/strategy.md, дизайн — `docs/design.md`).
+**Spec:** [docs/site/specs/spec001-ssq-site-stack-design.md](../../../docs/site/specs/spec001-ssq-site-stack-design.md) (план ссылается на неё; тексты копирайта — docs/content/strategy.md, дизайн — `docs/design.md`).
 
 ## Global Constraints
 
@@ -290,7 +290,7 @@ git commit -m "feat: каркас Astro+Tailwind v4, токены, BaseLayout" -
 ]
 ```
 
-`site/src/data/pricing.json`, `reviews.json`, `home/standards.json`, `home/process.json`, `home/faq.json` — состав по копирайту [`docs/content/strategy.md`](../../../docs/content/strategy.md) и тексту ниже; во всех ценах `priceFrom: 0` (значит «По смете»):
+`site/src/data/pricing.json`, `reviews.json`, `home/standards.json`, `home/process.json`, `home/faq.json` — состав по копирайту [docs/site/content/strategy.md](../../../docs/site/content/strategy.md) и тексту ниже; во всех ценах `priceFrom: 0` (значит «По смете»):
 
 ```json
 // pricing.json

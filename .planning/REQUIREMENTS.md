@@ -1,6 +1,6 @@
 # Requirements: SSQ-site
 
-Источник: [docs/product.md](../docs/product.md) (PRD, high). Всего v1-требований: 6. Конкурирующих вариантов приёмки нет.
+Источник: [docs/common/product.md](../docs/common/product.md) (PRD, high). Всего v1-требований: 6. Конкурирующих вариантов приёмки нет.
 Актуальный каркас — статический HTML в `www/` без сборки ([ADR-003](../docs/adr/site/adr003-static-website-no-build.md)); acceptances под Astro-автогенерацию заменены, помечены датой.
 
 ## REQ-multipage-site
@@ -16,7 +16,7 @@
 - **Phase:** Phase 2.
 
 ## REQ-leads-telegram-form
-- **Description:** Заявки — главный KPI: сообщения с формы → Telegram, звонки, повторные визиты. CTA первого экрана — «Бесплатный выезд для замера». Форма → [`www/cgi-bin/contact.py`](../www/cgi-bin/contact.py) (Python CGI, Beget, [ADR-002](../docs/adr/site/adr002-form-cgi-python-telegram.md)) → Telegram; позже — CRM заменой тела эндпоинта (адаптер).
+- **Description:** Заявки — главный KPI: сообщения с формы → Telegram, звонки, повторные визиты. CTA первого экрана — «Бесплатный выезд для замера». Форма → [`www/api/contact.js`](../www/api/contact.js) (функция Vercel → API контура, резерв — Telegram; [ADR-016](../docs/adr/site/adr016-site-form-proxy-to-api.md)); позже — CRM заменой тела эндпоинта контура (адаптер).
 - **Acceptance:** Форма реально доставляет заявки в Telegram (прод-smoke).
 - **Scope:** конверсия, форма заявки.
 - **Phase:** Phase 4.
@@ -35,7 +35,7 @@
 
 ## REQ-pdn-consent-152fz
 - **Description:** Согласие на обработку персональных данных (чекбокс + политика на `/legal/privacy/` с реквизитами оператора-ИП) — обязательное требование 152-ФЗ до выката формы.
-- **Acceptance:** нет в PRD; контракты проверки — [docs/security-checklist.md](../docs/security-checklist.md), [docs/qa.md](../docs/qa.md).
+- **Acceptance:** нет в PRD; контракты проверки — [docs/common/security-checklist.md](../docs/common/security-checklist.md), [docs/common/qa.md](../docs/common/qa.md).
 - **Scope:** правовые требования.
 - **Phase:** Phase 4.
 

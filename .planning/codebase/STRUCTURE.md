@@ -19,15 +19,15 @@ docs/                    # PRD, qa, security-checklist, test-case, ux-patterns, 
 ```
 
 Полная карта URL↔файл — [README.md](../../README.md) (секция «Карта URL↔файл»); решения —
-[docs/adr/](../../docs/adr/) (ADR-001…010).
+[docs/adr](../../docs/adr/) (ADR-001…010).
 
 ## Что где описано
 
 | Область | Док |
 |---|---|
 | Карта сайта | секция «Карта URL↔файл» [README.md](../../README.md); форма — скилл ssq-form-cgi; деплой — скилл ssq-deploy-beget |
-| Продукт, аудитория, структура услуг | [docs/product.md](../../docs/product.md) |
-| Дизайн-система AYOCIN | [docs/design-system/index.md](../../docs/design-system/index.md) |
+| Продукт, аудитория, структура услуг | [docs/common/product.md](../../docs/common/product.md) |
+| Дизайн-система AYOCIN | [docs/common/design-system/index.md](../../docs/common/design-system/index.md) |
 | Design OS (токены, гейты) | [design-os/README.md](../../design-os/README.md) |
-| C4-модель | [docs/architecture/c4/README.md](../../docs/architecture/c4/README.md) |
+| C4-модель | [docs/architecture/site/c4/README.md](../../docs/architecture/site/c4/README.md) |
 | Форма/CGI контракт | [.claude/skills/ssq-form-cgi/SKILL.md](../../.claude/skills/ssq-form-cgi/SKILL.md) |

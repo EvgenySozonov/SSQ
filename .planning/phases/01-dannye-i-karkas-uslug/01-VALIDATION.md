@@ -49,7 +49,7 @@ created: "2026-12-21"
 | 01-0X-03 | 01 | 1 | REQ-services-lines-hierarchy | — | N/A | automated (grep цен) | `grep -rn 'от [0-9].*₽' www/services` (ожидание: пусто) | ✅ | ⬜ pending |
 | 01-0X-04 | 01 | 2 | REQ-services-lines-hierarchy | — | N/A | automated (линкер HREF) | конвейер линкера из [01-RESEARCH.md](01-RESEARCH.md) «Покрытие acceptance» | ✅ | ⬜ pending |
 | 01-0X-05 | 01 | 3 | REQ-growth-extensibility | — | N/A | manual-demo | контрольный прогон операции B скилла [ssq-add-service-content](../../../.claude/skills/ssq-add-service-content/SKILL.md) в worktree, отчёт в отчёт фазы | ✅ | ⬜ pending |
-| 01-0X-06 | 01 | 3 | UAT D-09/D-10 | — | N/A | manual-only (визуальная приёмка — ADR-008) | сценарии [docs/test-case.md](../../../docs/test-case.md) п.1/2/4 + [docs/qa.md](../../../docs/qa.md) «Форма» | ✅ | ⬜ pending |
+| 01-0X-06 | 01 | 3 | UAT D-09/D-10 | — | N/A | manual-only (визуальная приёмка — ADR-008) | сценарии [docs/common/test-case.md](../../../docs/common/test-case.md) п.1/2/4 + [docs/common/qa.md](../../../docs/common/qa.md) «Форма» | ✅ | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 

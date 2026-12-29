@@ -44,7 +44,7 @@ See: .planning/PROJECT.md (updated 2026-12-17)
 Phase: 2 — Премиальная главная
 Plans: 3 of 3 исполнено (Astro-каркас, снят 2026-12-09 — [docs/adr/site/adr003-static-website-no-build.md](../docs/adr/site/adr003-static-website-no-build.md))
 Status: Executing Phase 01
-Next action: перепланирование Phase 1 после [ADR-003](../docs/adr/site/adr003-static-website-no-build.md) (acceptance REQ-services-lines-hierarchy / REQ-growth-extensibility открыт в текущем каркасе; UAT по [docs/test-case.md](../docs/test-case.md) для текущих 16 страниц не проходил)
+Next action: перепланирование Phase 1 после [ADR-003](../docs/adr/site/adr003-static-website-no-build.md) (acceptance REQ-services-lines-hierarchy / REQ-growth-extensibility открыт в текущем каркасе; UAT по [docs/common/test-case.md](../docs/common/test-case.md) для текущих 16 страниц не проходил)
 
 Progress: [███░░░░░░░] 30% (3 of 3 планов Phase 1 исполнено, фаза не принята — 0 of 4 фаз)
 
@@ -61,7 +61,7 @@ Progress: [███░░░░░░░] 30% (3 of 3 планов Phase 1 ис
 
 ### Decisions
 
-Decisions are logged in [docs/adr/](../docs/adr/) (архитектурные) и [docs/memory.md](../docs/memory.md) (не-архитектурные). Ключевые для текущей работы:
+Decisions are logged in [docs/adr](../docs/adr/) (архитектурные) и [docs/common/memory.md](../docs/common/memory.md) (не-архитектурные). Ключевые для текущей работы:
 
 - [Owner 2026-12-09] ADR-003: каркас — статические HTML в `www/` без сборки; Astro снят; git-история не переписывается. Реализация Phase 1 (01-01…01-03) под Astro — superseded.
 - [Owner 2026-10-27] DEC-react-deferred: React вне первого релиза; действует.

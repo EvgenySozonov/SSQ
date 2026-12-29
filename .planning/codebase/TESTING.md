@@ -1,7 +1,7 @@
 # Testing Patterns
 
 > Снапшот карты (2026-12-17); Astro-версия (2026-10-27, vitest/Playwright-наборы) — в
-> git-истории файла. Текущий контракт — [docs/qa.md](../../docs/qa.md) и
+> git-истории файла. Текущий контракт — [docs/common/qa.md](../../docs/common/qa.md) и
 > [ADR-008](../../docs/adr/site/adr008-quality-gates.md).
 
 ## Автоматические гейты (пять линтеров Design OS, python stdlib)
@@ -16,8 +16,8 @@
 
 ## Ручной слой
 
-- [docs/qa.md](../../docs/qa.md) — глобальные проверки каждой итерации + чек-лист «Форма» (honeypot, consent, rate-limit, 400/502, прод-smoke Telegram) + 152-ФЗ + доступность.
-- [docs/test-case.md](../../docs/test-case.md) — приёмочные сценарии «что увидеть глазами» (16 страниц).
+- [docs/common/qa.md](../../docs/common/qa.md) — глобальные проверки каждой итерации + чек-лист «Форма» (honeypot, consent, rate-limit, 400/502, прод-smoke Telegram) + 152-ФЗ + доступность.
+- [docs/common/test-case.md](../../docs/common/test-case.md) — приёмочные сценарии «что увидеть глазами» (16 страниц).
 - claude-security:scan — перед каждым релизом; CONFIRMED-находки = блокер выката.
 
 ## Playwright MCP (UI-приёмка)
@@ -30,8 +30,8 @@
 
 ## Unit-тесты CGI
 
-В текущем каркасе unit-набора для [`www/cgi-bin/contact.py`](../../www/cgi-bin/contact.py) нет (набор снят вместе с `site/`;
-история — git). Ручной чек-лист «Форма» в [docs/qa.md](../../docs/qa.md) — действующий контракт.
+В текущем каркасе unit-набора для [`www/api/contact.js`](../../www/api/contact.js) нет (набор снят вместе с `site/`;
+история — git). Ручной чек-лист «Форма» в [docs/common/qa.md](../../docs/common/qa.md) — действующий контракт.
 Возврат тестов — отдельное решение ([.planning/ROADMAP.md](../ROADMAP.md), Phase 1+).
 
 ## Что не автоматизировано

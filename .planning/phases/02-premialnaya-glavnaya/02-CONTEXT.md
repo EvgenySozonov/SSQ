@@ -7,7 +7,7 @@
 ## Phase Boundary
 
 Главная продаёт премиальность без скидок: перестройка структуры [www/index.html](../../../www/index.html)
-под канон ROADMAP SC-1 ([design-system/patterns.md](../../../docs/design-system/patterns.md) — эталон)
+под канон ROADMAP SC-1 ([design-system/patterns.md](../../../docs/common/design-system/patterns.md) — эталон)
 на теме AYOCIN с честным копирайтингом — до правового гейта и выката (Phase 4).
 
 - Состав секций (канон, итог фазы 2): Hero → Услуги → Стандарты (4) → Процесс (4) →
@@ -24,7 +24,7 @@
 
 ### Ценовой слой
 - **D-01:** 7 неподтверждённых ориентиров «от … ₽» → «по смете» (закрытие WR-01
-  Phase 1; правило честного копирайтинга [memory.md](../../../docs/memory.md)).
+  Phase 1; правило честного копирайтинга [memory.md](../../../docs/common/memory.md)).
 - **D-02:** Формат прайс-блока — 2 карточки направлений (текущий паттерн
   `price-row`); цены синхронизированы со страницами услуг (посадочные: nav-`b`
   + span-слоты; карточка главной = `price-row`). Синхронность со страницами
@@ -75,20 +75,20 @@
 **Downstream agents MUST read these before planning or implementing.**
 
 ### Каркас и решения
-- [docs/design-system/patterns.md](../../../docs/design-system/patterns.md) — эталон секций (canonical)
+- [docs/common/design-system/patterns.md](../../../docs/common/design-system/patterns.md) — эталон секций (canonical)
 - [.planning/ROADMAP.md](../../ROADMAP.md) — Phase 2 SC-1…4 (канон структуры, «Работы/Отзывы скрыты»)
 - [01-CONTEXT.md](../01-dannye-i-karkas-uslug/01-CONTEXT.md) — контекст Phase 1 (правило цен, содержимого)
 - [ADR-003](../../../docs/adr/site/adr003-static-website-no-build.md) — статический каркас
 - [ADR-005](../../../docs/adr/site/adr005-design-system-ayocin.md) — тема AYOCIN
 - [ADR-006](../../../docs/adr/site/adr006-design-os.md) — токены + 5 линтеров
 - [ADR-008](../../../docs/adr/site/adr008-quality-gates.md) — гейты + ручной слой приёмки
-- [docs/memory.md](../../../docs/memory.md) — честный копирайтинг (средний уровень достоверности)
+- [docs/common/memory.md](../../../docs/common/memory.md) — честный копирайтинг (средний уровень достоверности)
 - [.planning/WINDOWS.md](../../WINDOWS.md) — cross-wave ledger (WR-01, deferred наблюдения)
 - [.planning/REQUIREMENTS.md](../../REQUIREMENTS.md) — REQ-premium-positioning scope
 
 ### Инфраструктура проверки
-- [docs/qa.md](../../../docs/qa.md) — чеклисты приёмки
-- [docs/test-case.md](../../../docs/test-case.md) — сценарии «что увидеть глазами»
+- [docs/common/qa.md](../../../docs/common/qa.md) — чеклисты приёмки
+- [docs/common/test-case.md](../../../docs/common/test-case.md) — сценарии «что увидеть глазами»
 - [01-VALIDATION.md](../01-dannye-i-karkas-uslug/01-VALIDATION.md) — Validation Architecture фазы 1
 - [ssq-usability-heuristics](../../../.claude/skills/ssq-usability-heuristics/SKILL.md) — юзабилити-эвристики для страницы
 </canonical_refs>

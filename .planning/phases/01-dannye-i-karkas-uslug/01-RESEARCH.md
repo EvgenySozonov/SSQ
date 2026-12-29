@@ -6,7 +6,7 @@
 
 ## Summary
 
-Фаза почти целиком определена локальными контрактами: 16 статических страниц в `www/`, эталоны формы — [docs/design-system/patterns.md](../../../docs/design-system/patterns.md), автоматические гейты — 5 линтеров Design OS + `site-map-build.cjs --check` + grep-свёрки связности, ручной слой — приёмка владельца по скриншотам (ADR-008). Проверка текущего состояния (grep-аудит этой сессии): **все 5 линтеров сейчас зелёные**, карта сайта свежая (16 страниц), `lint-anatomy` пройден. Реальная работа фазы — (1) замена всех цен «от … ₽» на «по смете» внутри 11 страниц скоупа (18 вхождений на 8 страницах после свёрки 2026-12-21 — больше, чем одна страница розеток из формулировки D-01); (2) сверка шаблона девяти страниц услуг с эталоном и паттернами; (3) формальная приёмка REQ-growth-extensibility — скилл-контур уже существует и пробный прогон уже пройден.
+Фаза почти целиком определена локальными контрактами: 16 статических страниц в `www/`, эталоны формы — [docs/common/design-system/patterns.md](../../../docs/common/design-system/patterns.md), автоматические гейты — 5 линтеров Design OS + `site-map-build.cjs --check` + grep-свёрки связности, ручной слой — приёмка владельца по скриншотам (ADR-008). Проверка текущего состояния (grep-аудит этой сессии): **все 5 линтеров сейчас зелёные**, карта сайта свежая (16 страниц), `lint-anatomy` пройден. Реальная работа фазы — (1) замена всех цен «от … ₽» на «по смете» внутри 11 страниц скоупа (18 вхождений на 8 страницах после свёрки 2026-12-21 — больше, чем одна страница розеток из формулировки D-01); (2) сверка шаблона девяти страниц услуг с эталоном и паттернами; (3) формальная приёмка REQ-growth-extensibility — скилл-контур уже существует и пробный прогон уже пройден.
 
 Главная структурная находка: **девять страниц услуг — это один тонкий шаблон** (breadcrumb `small-print` → header с h1/lead/ценой → hairline → CTA `btn-primary`; FAQ и «шаги работ» отсутствуют на всех девяти — grep по `<section` даёт 1 секцию на каждой, по `<details>` — 0). Эталон «цена услуги „по смете“» в patterns.md — сама страница [zamena-provodki/index.html](../../../www/services/elektromontazh/zamena-provodki/index.html). Поэтому «выравнивание к эталону» для услуг — унификация этого шаблона и цен, а не достройка секций: добавлять hero/шаги/FAQ не из чего («сохранение содержимого» + правило «не сочинять» из скилла). «Где применимо» из D-02 трактуется так: для 9 услуг сейчас не применимо — это разрыв с буквальным чтением D-02 и вопрос владельцу (Open Question 2).
 
@@ -22,7 +22,7 @@
   «от 800 ₽» на странице розеток также становится «по смете» (правило честного
   копирайтинга; цифры владельцем не подтверждены).
 - **D-02:** Структура страниц приводится к эталону
-  [patterns.md](../../../docs/design-system/patterns.md) (hero, шаги работ,
+  [patterns.md](../../../docs/common/design-system/patterns.md) (hero, шаги работ,
   прайс-блок, FAQ где применимо) с **сохранением содержимого** — выравнивается
   форма, тексты не переписываются.
 - **D-03:** Скоуп выравнивания — 11 страниц: 9 услуг + 2 посадочных направления +
@@ -244,7 +244,7 @@ Acceptance из REQUIREMENTS.md: «Посадочные обоих направ�
 
 ## UAT-контракт (ответ на Q4)
 
-Применимые к текущим страницам сценарии [docs/test-case.md](../../../docs/test-case.md):
+Применимые к текущим страницам сценарии [docs/common/test-case.md](../../../docs/common/test-case.md):
 
 | Сценарий test-case.md | Статус для этой фазы | Как проверять |
 |-----------------------|----------------------|---------------|
@@ -423,7 +423,7 @@ grep -rhoE 'href="/[^"#?]*"' www --include=index.html \
 ## Sources
 
 ### Primary (HIGH confidence)
-- Чтение файлов репо в сессии 2026-12-21 (все перечисленные): [docs/design-system/patterns.md](../../../docs/design-system/patterns.md), [docs/qa.md](../../../docs/qa.md), [docs/test-case.md](../../../docs/test-case.md), [docs/adr/site/adr003-static-website-no-build.md](../../../docs/adr/site/adr003-static-website-no-build.md), [docs/adr/site/adr008-quality-gates.md](../../../docs/adr/site/adr008-quality-gates.md), [design-os/os.json](../../../design-os/os.json), [design-os/package.json](../../../design-os/package.json), [.claude/skills/ssq-add-service-content/SKILL.md](../../../.claude/skills/ssq-add-service-content/SKILL.md), [.claude/agents/functional-admin.md](../../../.claude/agents/functional-admin.md), [.claude/rules/style-tokens.md](../../../.claude/rules/style-tokens.md), .trail/learnings/2026-12-17-, 2026-12-19- (3 записи), страницы www/ (grep- и Read-прогоны), README (site-map:begin)
+- Чтение файлов репо в сессии 2026-12-21 (все перечисленные): [docs/common/design-system/patterns.md](../../../docs/common/design-system/patterns.md), [docs/common/qa.md](../../../docs/common/qa.md), [docs/common/test-case.md](../../../docs/common/test-case.md), [docs/adr/site/adr003-static-website-no-build.md](../../../docs/adr/site/adr003-static-website-no-build.md), [docs/adr/site/adr008-quality-gates.md](../../../docs/adr/site/adr008-quality-gates.md), [design-os/os.json](../../../design-os/os.json), [design-os/package.json](../../../design-os/package.json), [.claude/skills/ssq-add-service-content/SKILL.md](../../../.claude/skills/ssq-add-service-content/SKILL.md), [.claude/agents/functional-admin.md](../../../.claude/agents/functional-admin.md), [.claude/rules/style-tokens.md](../../../.claude/rules/style-tokens.md), .trail/learnings/2026-12-17-, 2026-12-19- (3 записи), страницы www/ (grep- и Read-прогоны), README (site-map:begin)
 - Прогоны сессии: `cd design-os && npm run lint` — 5/5 зелёные; `site-map-build.cjs --check` — 16 страниц ок; price-grep свёрки (таблица выше)
 
 ### Secondary (MEDIUM confidence)

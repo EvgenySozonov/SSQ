@@ -6,16 +6,16 @@
 
 **Telegram Bot API (единственная внешняя интеграция):**
 - Назначение: доставка заявок с `/contacts/` в чат компании
-- Реализация: [www/cgi-bin/contact.py](../../www/cgi-bin/contact.py) — вызов
-  `https://api.telegram.org/bot{token}/sendMessage` через `urllib.request` (stdlib),
-  таймаут `SEND_TIMEOUT_S = 5`
-- Auth: `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` — env-переменные процесса CGI;
-  приоритет env, иначе файл секретов по пути `SSQ_ENV_PATH` (`.env-ssq` на Beget
-  вне docroot, rsync не трогает — [skill ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md))
-- Сценарий: POST `/cgi-bin/contact.py` (JSON) → honeypot → rate-limit (10/IP/час) →
-  валидация (name ≤ 100, phone → `7XXXXXXXXXX`, comment ≤ 1000, `agree`) → sendMessage.
-  Honeypot заполнен → маскированный 200 `{ok:true}` без доставки; лимит/валидация →
-  400 `{ok:false, error}`; отказ доставки → 502 `{ok:false}` ([ADR-004](../../docs/adr/site/adr004-form-cgi-security.md))
+- Реализация: [www/api/contact.js](../../www/api/contact.js) — функция Vercel: заявка уходит в
+  `POST /v1/leads` контура (заголовок `X-Site-Key`, таймаут 5 с), при отказе — в
+  Telegram Bot API `sendMessage` резервным каналом ([ADR-016](../../docs/adr/site/adr016-site-form-proxy-to-api.md))
+- Auth: Vercel Environment Variables — `SSQ_API_URL`, `SITE_KEY` (контур),
+  `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (резерв); без `SSQ_API_URL` функция
+  работает только через Telegram (поведение [ADR-013](../../docs/adr/site/adr013-form-vercel-function-telegram.md))
+- Сценарий: POST `/api/contact` (JSON) → honeypot → rate-limit → валидация
+  (name ≤ 100, phone → `7XXXXXXXXXX`, comment ≤ 1000, `agree`) → `/v1/leads` → при
+  ошибке Telegram. Honeypot заполнен → маскированный 200 `{ok:true}` без доставки; лимит/валидация →
+  400 `{ok:false, error}`; чужой Origin → 403; оба канала отказали → 502 `{ok:false}` ([ADR-004](../../docs/adr/site/adr004-form-cgi-security.md), [skill ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md))
 
 Клиент: инлайн-скрипт в [www/contacts/index.html](../../www/contacts/index.html) — `fetch(data-endpoint)`.
 
@@ -54,6 +54,7 @@
 
 ## Webhooks & Callbacks
 
-**Incoming:** `POST /cgi-bin/contact.py` ([www/cgi-bin/contact.py](../../www/cgi-bin/contact.py), Apache handler через
-[`www/cgi-bin/.htaccess`](../../www/cgi-bin/.htaccess))
+**Incoming:** `POST /api/contact` — функция Vercel
+([www/api/contact.js](../../www/api/contact.js), [ADR-013](../../docs/adr/site/adr013-form-vercel-function-telegram.md));
+CGI на Beget снят ([ADR-012](../../docs/adr/site/adr012-vercel-hosting.md))
 **Outgoing:** только Telegram Bot API sendMessage

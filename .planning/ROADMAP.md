@@ -24,7 +24,7 @@
 **Success Criteria** (what must be TRUE):
   1. `/services/` ведёт на посадочные обоих направлений; каждое посадочное — на все свои страницы услуг; битых внутренних ссылок нет (линкер).
   2. Процедура добавления направления описана в скилле [ssq-add-service-content](../.claude/skills/ssq-add-service-content/SKILL.md) (страницы по образцам, карточки, цены «по смете», карта) и воспроизводима.
-  3. UAT по [docs/test-case.md](../docs/test-case.md) пройден для страниц услуг текущей реализации (не унаследован от Astro-планов).
+  3. UAT по [docs/common/test-case.md](../docs/common/test-case.md) пройден для страниц услуг текущей реализации (не унаследован от Astro-планов).
 **Progress**: 3/3 планов исполнено (Astro-каркас, снят) — `Awaiting UAT / superseded implementation`; фаза не принята, перепланирование после [ADR-003](../docs/adr/site/adr003-static-website-no-build.md) — спланировано 2026-12-21: 5 новых планов (01-04…01-08, ниже).
 
 Plans (executed history — не отмечать принятой):
@@ -54,7 +54,7 @@ Plans (перепланирование 2026-12-21 — статический к
 **Примечания**: DEC-lines-contract (`lines.json`) — исторический для текущего каркаса; см. [PROJECT.md](PROJECT.md).
 
 ### Phase 2: Премиальная главная
-**Goal**: Главная продаёт премиальность без скидок: структура секций по канону [docs/design-system/patterns.md](../docs/design-system/patterns.md), честный копирайтинг бренда, тема AYOCIN — до правового гейта и выката.
+**Goal**: Главная продаёт премиальность без скидок: структура секций по канону [docs/common/design-system/patterns.md](../docs/common/design-system/patterns.md), честный копирайтинг бренда, тема AYOCIN — до правового гейта и выката.
 **Depends on**: Phase 1
 **Requirements**: REQ-premium-positioning
 **Success Criteria** (what must be TRUE):
@@ -88,10 +88,10 @@ Plans:
 **Depends on**: Phase 1, Phase 2, Phase 3
 **Requirements**: REQ-leads-telegram-form, REQ-pdn-consent-152fz
 **Success Criteria** (what must be TRUE):
-  1. `/legal/privacy/` — политика с реквизитами оператора (ИП: ФИО/ИНН/ОГРНИП), чекбокс согласия формы связан с ней; выкат без политики заблокирован [docs/security-checklist.md](../docs/security-checklist.md).
+  1. `/legal/privacy/` — политика с реквизитами оператора (ИП: ФИО/ИНН/ОГРНИП), чекбокс согласия формы связан с ней; выкат без политики заблокирован [docs/common/security-checklist.md](../docs/common/security-checklist.md).
   2. Деплой rsync `www/` (включая `cgi-bin/contact.py` + `.htaccess`, без `__pycache__` и `*.pyc`) отработал end-to-end; rollback в `~/releases/backup-<ts>/` проверен обратным rsync.
   3. Прод-smoke с реального устройства: заявка с прод-формы приходит в Telegram; без согласия — блокировка; honeypot — маскированный «успех» без доставки; отказ Telegram → 502 и телефон как альтернативный канал; rate-limit по IP активен.
-  4. Секреты только в `/home/<user>/.env-ssq` (`.env` не в git); claude-security:scan без CONFIRMED-находок; пять линтеров Design OS + ручные проверки [docs/qa.md](../docs/qa.md) зелёные.
+  4. Секреты только в `/home/<user>/.env-ssq` (`.env` не в git); claude-security:scan без CONFIRMED-находок; пять линтеров Design OS + ручные проверки [docs/common/qa.md](../docs/common/qa.md) зелёные.
   5. Контактные данные реальны и не заглушки (телефон/email/адрес/часы утверждены владельцем); `smart-sq.ru` отвечает 301 на основной домен.
 **Plans**: TBD
 

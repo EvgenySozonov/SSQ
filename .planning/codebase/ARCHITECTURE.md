@@ -2,7 +2,7 @@
 
 > Этот док — снапшот-обзор, **не конкурирующий источник истины**: текущая структура сайта,
 > карта URL↔файл — [README.md](../../README.md) (секция «Карта URL↔файл»);
-> архитектурные решения — [docs/adr/](../../docs/adr/). Прошлый Astro-каркас снят 2026-12-09
+> архитектурные решения — [docs/adr](../../docs/adr/). Прошлый Astro-каркас снят 2026-12-09
 > ([ADR-003](../../docs/adr/site/adr003-static-website-no-build.md)); описание Astro-версии этой карты
 > — в git-истории файла (до коммита `fbfa67e`).
 
@@ -30,12 +30,12 @@ CGI-форма заявок. Стили — Design OS: значения в DTCG 
 | Страницы | статические HTML, общие хедер/футер | `www/**/*.html` |
 | Стили | utility-слой + AYOCIN-классы (`.card`, `.price-row`, `.field`, `.band-*`) | [`www/styles/app.css`](../../www/styles/app.css), подключает сгенерированные токены |
 | Токены | источник — DTCG JSON; [`www/styles/tokens.css`](../../www/styles/tokens.css) генерируется, руками не править | `design-os/tokens/*.json` → Style Dictionary |
-| CGI | прием POST, honeypot, rate-limit, доставка в Telegram Bot API (только stdlib) | [www/cgi-bin/contact.py](../../www/cgi-bin/contact.py) |
-| Гейты | 5 линтеров Design OS + ручные проверки qa.md | `design-os/`, [docs/qa.md](../../docs/qa.md) |
+| Форма | прием POST, honeypot, rate-limit, пересылка заявки в контур, резерв — Telegram | [www/api/contact.js](../../www/api/contact.js) |
+| Гейты | 5 линтеров Design OS + ручные проверки qa.md | `design-os/`, [docs/common/qa.md](../../docs/common/qa.md) |
 
 ## Data Flow (форма заявки)
 
-1. `/contacts/` → статический HTML; форма: `data-endpoint="/cgi-bin/contact.py"`,
+1. `/contacts/` → статический HTML; форма: `data-endpoint="/api/contact"`,
    `data-phone`, `data-phone-href`; honeypot-поле `website`; инлайн-валидация
    (имя, телефон, согласие 152-ФЗ).
 2. CGI `contact.py`: parse → honeypot (заполнен → маскированный 200 `{ok:true}`) →
@@ -45,7 +45,7 @@ CGI-форма заявок. Стили — Design OS: значения в DTCG 
    заявки нет; при сбое клиент показывает телефон напрямую.
 
 Безопасность CGI: Origin-гейт, XFF-резолв, лимиты длины — [ADR-004](../../docs/adr/site/adr004-form-cgi-security.md);
-чеклист выката — [docs/security-checklist.md](../../docs/security-checklist.md).
+чеклист выката — [docs/common/security-checklist.md](../../docs/common/security-checklist.md).
 
 ## Constraints
 
@@ -59,4 +59,4 @@ CGI-форма заявок. Стили — Design OS: значения в DTCG 
 
 Смежные доки карты: [STACK.md](STACK.md), [STRUCTURE.md](STRUCTURE.md), [CONVENTIONS.md](CONVENTIONS.md),
 [INTEGRATIONS.md](INTEGRATIONS.md), [TESTING.md](TESTING.md), [CONCERNS.md](CONCERNS.md);
-C4-модель — [docs/architecture/c4/](../../docs/architecture/c4/README.md).
+C4-модель — [docs/architecture/site/c4/README.md](../../docs/architecture/site/c4/README.md).

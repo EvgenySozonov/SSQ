@@ -68,7 +68,7 @@ Breadcrumb + заголовочный блок + цена:
 
 ### Посадочные направления (батч 3)
 
-**Эталон:** [www/services/elektromontazh/index.html:2](../../../www/services/elektromontazh/index.html) — эталон паттерна «Навигатор» (patterns.md:13,16).
+**Эталон:** [www/services/elektromontazh/index.html](../../../www/services/elektromontazh/index.html) — эталон паттерна «Навигатор» (patterns.md:13,16).
 
 nav-оглавление с price-row (вхождения «от» сидят и в `<b>`, и в `<span>` секции — правятся оба):
 ```html
