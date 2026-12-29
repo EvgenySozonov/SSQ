@@ -29,7 +29,7 @@ Caddy (TLS, reverse-proxy) → `api` → `postgres` + `admin` (статика Vi
 3. **Откат вручную:** `ssh deploy@31.128.47.93 <sha>` с нужным тегом. Схема БД откатом не откатывается —
    миграции пишутся по принципу expand/contract.
 
-Файлы на сервере — копии из репозитория (`/opt/ssq/compose.prod.yml`, `Caddyfile`, `bin/deploy`, `bin/backup`).
+Файлы на сервере — копии из репозитория (`/opt/ssq/compose.prod.yml`, `Caddyfile`, `bin/deploy`, `bin/backup.sh`).
 **Изменили `infra/*` — переустановите их на сервер** (`rsync` + `install -o root -g deploy`), иначе деплой
 поднимет старые версии. `deploy.sh` сам пересоздаёт `caddy`: Caddyfile примонтирован файлом, при замене
 меняется inode и работающий Caddy продолжает читать старый конфиг.
