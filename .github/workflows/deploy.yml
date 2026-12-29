@@ -28,8 +28,9 @@ jobs:
 
       - id: meta
         run: |
-          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/ssq-platform-api"
-          echo "image=$image" >> "$GITHUB_OUTPUT"
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          echo "image=ghcr.io/$owner/ssq-platform-api" >> "$GITHUB_OUTPUT"
+          echo "admin_image=ghcr.io/$owner/ssq-platform-admin" >> "$GITHUB_OUTPUT"
           echo "tag=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-buildx-action@v3
@@ -46,6 +47,16 @@ jobs:
           file: apps/api/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Собрать и опубликовать образ кабинета
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/admin/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.admin_image }}:${{ steps.meta.outputs.tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -87,7 +98,12 @@ jobs:
         if: env.stale != '1'
         run: |
           for i in $(seq 1 12); do
-            if curl -fsS --max-time 5 https://api.smart-square.ru/healthz; then exit 0; fi
+            api=0; admin=0
+            curl -fsS --max-time 5 https://api.smart-square.ru/healthz >/dev/null && api=1
+            curl -fsS --max-time 5 -o /dev/null https://admin.smart-square.ru/ && admin=1
+            if [ "$api" = 1 ] && [ "$admin" = 1 ]; then
+              echo "api и кабинет отвечают"; exit 0
+            fi
             sleep 5
           done
           echo "healthz не отвечает"; exit 1

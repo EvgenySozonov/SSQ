@@ -9,3 +9,23 @@ api.smart-square.ru {
 		format console
 	}
 }
+
+# Кабинет сотрудников: статика из контейнера admin, /v1 — в API.
+# Админка ходит относительными путями, поэтому её origin и API для браузера — один хост.
+admin.smart-square.ru {
+	encode zstd gzip
+
+	@api path /v1/*
+	handle @api {
+		reverse_proxy api:3000
+	}
+
+	handle {
+		reverse_proxy admin:80
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

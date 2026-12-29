@@ -8,6 +8,5 @@ coverage
 .env
 .env.*
 !.env.example
-apps/admin
 *.log
 .DS_Store

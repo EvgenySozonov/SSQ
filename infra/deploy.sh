@@ -11,6 +11,7 @@ LOCK="$APP_DIR/deploy.lock"
 LAST_GOOD="$APP_DIR/last-good-tag"
 TOKEN_FILE="$APP_DIR/ghcr.token"
 REGISTRY_IMAGE="${REGISTRY_IMAGE:-ghcr.io/evgenysozonov/ssq-platform-api}"
+REGISTRY_IMAGE_ADMIN="${REGISTRY_IMAGE_ADMIN:-ghcr.io/evgenysozonov/ssq-platform-admin}"
 
 log() { printf '%s deploy: %s\n' "$(date -u +%FT%TZ)" "$*"; }
 
@@ -34,9 +35,10 @@ fi
 
 cd "$APP_DIR"
 export API_IMAGE="$REGISTRY_IMAGE:$tag"
+export ADMIN_IMAGE="$REGISTRY_IMAGE_ADMIN:$tag"
 
-log "выкат $API_IMAGE"
-docker compose -f "$COMPOSE" --env-file "$ENV_FILE" pull api
+log "выкат $API_IMAGE и $ADMIN_IMAGE"
+docker compose -f "$COMPOSE" --env-file "$ENV_FILE" pull api admin
 docker compose -f "$COMPOSE" --env-file "$ENV_FILE" up -d --remove-orphans
 
 health() {
@@ -45,22 +47,27 @@ health() {
     >/dev/null 2>&1
 }
 
+# Кабинет проверяется снаружи: TLS и проксирование /v1 делает общий Caddy.
+admin_health() {
+  curl -fsS -o /dev/null --max-time 5 https://admin.smart-square.ru/
+}
+
 ok=""
 for _ in $(seq 1 24); do
   sleep 5
-  if health; then ok=1; break; fi
+  if health && admin_health; then ok=1; break; fi
 done
 
 if [[ -z "$ok" ]]; then
   log "healthcheck не прошёл"
-  docker compose -f "$COMPOSE" --env-file "$ENV_FILE" logs --tail=100 api || true
+  docker compose -f "$COMPOSE" --env-file "$ENV_FILE" logs --tail=100 api admin || true
   if [[ -n "$previous" && "$previous" != "$tag" ]]; then
     log "откат на $previous"
-    API_IMAGE="$REGISTRY_IMAGE:$previous" docker compose -f "$COMPOSE" --env-file "$ENV_FILE" up -d api || true
+    API_IMAGE="$REGISTRY_IMAGE:$previous" ADMIN_IMAGE="$REGISTRY_IMAGE_ADMIN:$previous" docker compose -f "$COMPOSE" --env-file "$ENV_FILE" up -d api admin || true
     rolled=""
     for _ in $(seq 1 12); do
       sleep 5
-      if health; then rolled=1; break; fi
+      if health && admin_health; then rolled=1; break; fi
     done
     if [[ -n "$rolled" ]]; then
       log "откат на $previous поднялся"
