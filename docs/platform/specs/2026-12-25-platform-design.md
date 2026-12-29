@@ -187,40 +187,21 @@ infra/             docker-compose, CI, деплой
 
 ## 8. Схема БД (первый срез)
 
-PostgreSQL, schema на модуль: `identity`, `leads`, `clients`, `projects`, `audit`. Остальные модули добавляют свои схемы по мере появления.
+PostgreSQL, schema на модуль: `identity`, `leads`, `clients`, `projects`, `audit`, `platform`.
+Фактическая схема — [schema.md](schema.md): генерируется из живой базы
+(`node infra/schema-doc.mjs` в репозитории `ssq-platform`), руками не править. Здесь — только решения,
+которые генератор не покажет.
 
-```
-identity.users(id uuid pk, email citext unique, password_hash, status, created_at)
-identity.roles(id, code unique, title)
-identity.permissions(id, code unique)
-identity.role_permissions(role_id, permission_id)
-identity.user_roles(user_id, role_id, scope text default 'all')
-identity.client_users(user_id pk, client_id uuid)       -- ссылка без FK в clients
-identity.sessions(id uuid pk, user_id, refresh_hash, user_agent, expires_at, revoked_at)
-
-leads.leads(id uuid pk, source, name, phone_raw, phone_norm, email, message, status,
-            owner_user_id, consent_at timestamptz,
-            converted_client_id uuid, converted_project_id uuid,
-            created_at, updated_at)
-leads.lead_events(id bigserial pk, lead_id, kind, from_status, to_status,
-                  actor_user_id, comment, created_at)
-
-clients.clients(id uuid pk, kind, display_name, inn, note, created_at)
-clients.contacts(id uuid pk, client_id, full_name, phone, email, role, is_primary)
-
-projects.projects(id uuid pk, client_id, title, address, status,
-                  started_on date, planned_finish_on date, created_at)
-projects.project_members(project_id, user_id, role, added_at, primary key (project_id, user_id))
-projects.project_stages(id uuid pk, project_id, title, sort, weight, plan_start, plan_finish)
-
-audit.audit_log(id bigserial pk, actor_user_id, action, entity, entity_id,
-                before jsonb, after jsonb, ip inet, created_at)
-
-platform.outbox(id bigserial pk, aggregate, aggregate_id, event, payload jsonb,
-                created_at, processed_at, attempts)
-```
-
-Индексы: `leads(status, created_at desc)`, `leads(phone_norm)`, `projects(client_id)`, `audit_log(entity, entity_id, created_at desc)`, `sessions(user_id)`. Междоменных FK нет — по [ADR-014](../../adr/platform/ADR-014-operational-monolith.md).
+- **Ключи ролей и прав — `code` (текст), а не суррогатный `id`.** Права ссылаются строкой кода,
+  миграции не требуют пересчёта идентификаторов, а сид остаётся идемпотентным.
+- **Телефон хранится дважды:** `phone_raw` — как ввёл человек, `phone_norm` — 11 цифр с `7`.
+  Поиск дублей идёт по нормализованному, индекс `leads_phone_idx`; так же в `clients.contacts`.
+- **ИНН и паспортные данные** — в `clients.clients(inn)`; шифрование на уровне приложения появится
+  вместе с модулем документов, сейчас колонка открытая — ограничение зафиксировано.
+- **Междоменных FK нет:** модуль ссылается на чужой идентификатор значением ([ADR-014](../../adr/platform/ADR-014-operational-monolith.md)).
+  Проверяется генератором: в конце [schema.md](schema.md) строка «FK: N, из них межсхемных: 0».
+- **Служебные таблицы:** `platform.schema_migrations` (версии применённых миграций) и `platform.outbox`
+  (доменные события, воркер забирает необработанные).
 
 ## 9. Первый срез: заявки и права
 
