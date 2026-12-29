@@ -28,6 +28,11 @@ npm run dev:api           # http://localhost:3000, Swagger — /docs
 3. **Откат вручную:** `ssh deploy@31.128.47.93 <sha>` с нужным тегом. Схема БД откатом не откатывается —
    миграции пишутся по принципу expand/contract.
 
+Файлы на сервере — копии из репозитория (`/opt/ssq/compose.prod.yml`, `Caddyfile`, `bin/deploy`, `bin/backup`).
+**Изменили `infra/*` — переустановите их на сервер** (`rsync` + `install -o root -g deploy`), иначе деплой
+поднимет старые версии. `deploy.sh` сам пересоздаёт `caddy`: Caddyfile примонтирован файлом, при замене
+меняется inode и работающий Caddy продолжает читать старый конфиг.
+
 Секреты — только `/opt/ssq/.env` (640 root:deploy) и GitHub Secrets (`DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`).
 `DOCS_ENABLED=false` в production закрывает `/docs` и схему OpenAPI.
 

@@ -41,6 +41,10 @@ log "выкат $API_IMAGE и $ADMIN_IMAGE"
 docker compose -f "$COMPOSE" --env-file "$ENV_FILE" pull api admin
 docker compose -f "$COMPOSE" --env-file "$ENV_FILE" up -d --remove-orphans
 
+# Caddyfile монтируется в контейнер файлом: замена файла на хосте меняет inode,
+# и работающий Caddy продолжает видеть старую версию. Пересоздание читает актуальную.
+docker compose -f "$COMPOSE" --env-file "$ENV_FILE" up -d --force-recreate caddy >/dev/null
+
 health() {
   docker compose -f "$COMPOSE" --env-file "$ENV_FILE" exec -T api \
     node -e "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" \
