@@ -8,7 +8,7 @@ TDD-спека, React-компонент, HTML-эталон и инструкц�
 
 1. **Сначала прочитай, потом код.** Для секции `<section-id>`:
    `sections/<section-id>/spec.md`, `data-shape.ts`, `sample-data.ts`, `tests.md`.
-   Контекст: [ADR-011](../../../docs/adr/site/ADR-011-design-os-product-plan.md),
+   Контекст: [ADR-011](../../../docs/adr/site/adr011-design-os-product-plan.md),
    указатели дизайн-системы: [design-system/README.md](../design-system/README.md).
 2. **Задай уточняющие вопросы** до кода. Если данных не хватает (контент, цены,
    состояния) — спроси владельца; НЕ додумывай и не пиши заглушки (мотив ADR-011).

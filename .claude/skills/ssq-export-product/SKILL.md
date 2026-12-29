@@ -5,7 +5,7 @@ description: "Сборка handoff-пакета design-os/product-plan/ по п�
 
 # Экспорт пакета / конвертация в HTML (Export)
 
-Правила: [ADR-011](../../../docs/adr/site/ADR-011-design-os-product-plan.md); структура
+Правила: [ADR-011](../../../docs/adr/site/adr011-design-os-product-plan.md); структура
 пакета — [product-plan/README.md](../../../design-os/product-plan/README.md).
 Аналог `/export-product` Builder Methods. Требование: секции уже прошли
 `ssq-section-spec` → `ssq-design-screen`.

@@ -5,7 +5,7 @@ description: "Спека секции SSQ-site по процессу Design OS �
 
 # Спецификация секции (Section Design, этап 1 из 2)
 
-Правила процесса: [ADR-011](../../../docs/adr/site/ADR-011-design-os-product-plan.md),
+Правила процесса: [ADR-011](../../../docs/adr/site/adr011-design-os-product-plan.md),
 структура пакета и маппинг фаз — [design-os/product-plan/README.md](../../../design-os/product-plan/README.md).
 Роль в процессе: аналоги команд `/shape-section` + `/sample-data` Builder Methods.
 

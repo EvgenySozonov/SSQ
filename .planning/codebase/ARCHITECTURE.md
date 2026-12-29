@@ -3,7 +3,7 @@
 > Этот док — снапшот-обзор, **не конкурирующий источник истины**: текущая структура сайта,
 > карта URL↔файл — [README.md](../../README.md) (секция «Карта URL↔файл»);
 > архитектурные решения — [docs/adr/](../../docs/adr/). Прошлый Astro-каркас снят 2026-12-09
-> ([ADR-003](../../docs/adr/ADR-003-static-website-no-build.md)); описание Astro-версии этой карты
+> ([ADR-003](../../docs/adr/site/adr003-static-website-no-build.md)); описание Astro-версии этой карты
 > — в git-истории файла (до коммита `fbfa67e`).
 
 Обновлено: 2026-12-17.
@@ -11,14 +11,14 @@
 ## System Overview
 
 Сайт — 16 собранных HTML-страниц в `www/`, без сборки: правка файла = правка сайта
-([ADR-003](../../docs/adr/ADR-003-static-website-no-build.md)). Единственный динамический контур —
+([ADR-003](../../docs/adr/site/adr003-static-website-no-build.md)). Единственный динамический контур —
 CGI-форма заявок. Стили — Design OS: значения в DTCG `design-os/tokens/*.json`, прод-CSS
-генерируется Style Dictionary ([ADR-006](../../docs/adr/ADR-006-design-os.md)).
+генерируется Style Dictionary ([ADR-006](../../docs/adr/site/adr006-design-os.md)).
 
 - **Карта URL↔файл** — [README.md](../../README.md), секция «Карта URL↔файл» (16 страниц: `/`,
   обзор услуг, 2 направления, 9 услуг, контакты, политика ПДн, портфолио noindex).
 - **Хедер/футер** скопированы в каждую страницу; паритет принуждает `lint-parity`
-  (гейты Design OS, [ADR-008](../../docs/adr/ADR-008-quality-gates.md)).
+  (гейты Design OS, [ADR-008](../../docs/adr/site/adr008-quality-gates.md)).
 - **Контактные данные** — inline в HTML (телефон, endpoint `data-endpoint`,
   `data-phone`/`data-phone-href` на форме); контракт — скилл
   [ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md).
@@ -44,16 +44,16 @@ CGI-форма заявок. Стили — Design OS: значения в DTCG 
 3. Ответы: 200 `{ok:true}` / 400 `{ok:false, error}` / 502 `{ok:false}` — тихой потери
    заявки нет; при сбое клиент показывает телефон напрямую.
 
-Безопасность CGI: Origin-гейт, XFF-резолв, лимиты длины — [ADR-004](../../docs/adr/ADR-004-form-cgi-security.md);
+Безопасность CGI: Origin-гейт, XFF-резолв, лимиты длины — [ADR-004](../../docs/adr/site/adr004-form-cgi-security.md);
 чеклист выката — [docs/security-checklist.md](../../docs/security-checklist.md).
 
 ## Constraints
 
-- В проде Beget Shared нет Node: только статика + Python CGI, stdlib-only ([ADR-001](../../docs/adr/ADR-001-beget-hosting-rsync-deploy.md)).
+- В проде Beget Shared нет Node: только статика + Python CGI, stdlib-only ([ADR-001](../../docs/adr/site/adr001-beget-hosting-rsync-deploy.md)).
 - Секреты Telegram-токена вне docroot: `/home/<user>/.env-ssq`; `.env` не в git.
 - Node/npm — только dev-only контур Design OS (`design-os/`, вне git).
 - Правки токенов — через `npm run tokens:build && npm run tokens:deploy` + semver-бамп
-  CHANGELOG ([ADR-006](../../docs/adr/ADR-006-design-os.md)); generated (`tokens.css`,
+  CHANGELOG ([ADR-006](../../docs/adr/site/adr006-design-os.md)); generated (`tokens.css`,
   Storybook-сборка, C4 JSON) руками не править.
 - Все анимации уважают `prefers-reduced-motion`.
 

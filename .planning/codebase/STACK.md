@@ -2,7 +2,7 @@
 
 > Снапшот карты (2026-12-17), не конкурирующий источник истины: текущая истина о стеке —
 > [README.md](../../README.md) (карта URL↔файл) + [docs/adr/](../../docs/adr/).
-> Astro-стек снят 2026-12-09 ([ADR-003](../../docs/adr/ADR-003-static-website-no-build.md));
+> Astro-стек снят 2026-12-09 ([ADR-003](../../docs/adr/site/adr003-static-website-no-build.md));
 > описание Astro-версии — в git-истории этого файла.
 
 ## Прод
@@ -17,8 +17,8 @@
 ## Dev-only (Design OS, вне git — `design-os/node_modules`)
 
 - Node/npm для контура Design OS: DTCG-токены → Style Dictionary 5 → [`www/styles/tokens.css`](../../www/styles/tokens.css)
-  (`npm run tokens:build && npm run tokens:deploy`, [ADR-006](../../docs/adr/ADR-006-design-os.md)).
-- Пять линтеров-гейтов python-stdlib (`npm run lint`, [ADR-008](../../docs/adr/ADR-008-quality-gates.md)).
+  (`npm run tokens:build && npm run tokens:deploy`, [ADR-006](../../docs/adr/site/adr006-design-os.md)).
+- Пять линтеров-гейтов python-stdlib (`npm run lint`, [ADR-008](../../docs/adr/site/adr008-quality-gates.md)).
 - Storybook 8.6.19 (html-vite) — витрина сниппетов на прод-CSS.
 - Изменение токенов = правка DTCG + регенерация + semver-бамп CHANGELOG.
 

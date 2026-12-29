@@ -104,7 +104,7 @@ Acceptance REQUIREMENTS.md: «процедура добавления напра
 ## Сверки D-06 / D-08
 
 - **D-06:** карта URL↔файл не дублируется в новых доках — `docs/how-site-works.md` отсутствует (test ! -f — ok), карта живёт в [README.md](../../../README.md) (секция `site-map:begin`, есть), регенерируется [.claude/helpers/site-map-build.cjs](../../../.claude/helpers/site-map-build.cjs); вывод `--check` основного дерева после снятия изоляции: «--check: ок (16 страниц, sitemap актуален)», exit 0
-- **D-08:** [docs/adr/ADR-003-static-website-no-build.md](../../../docs/adr/ADR-003-static-website-no-build.md) остаётся строкой-указателем на скилл (строка 20), никаких правок ADR этим планом не выполнено — `git diff docs/adr/ADR-003-…` пуст
+- **D-08:** [docs/adr/site/adr003-static-website-no-build.md](../../../docs/adr/site/adr003-static-website-no-build.md) остаётся строкой-указателем на скилл (строка 20), никаких правок ADR этим планом не выполнено — `git diff docs/adr/ADR-003-…` пуст
 
 ## Decisions Made
 

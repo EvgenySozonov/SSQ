@@ -2,7 +2,7 @@
 
 > Снапшот карты (2026-12-17); Astro-версия (2026-10-27, vitest/Playwright-наборы) — в
 > git-истории файла. Текущий контракт — [docs/qa.md](../../docs/qa.md) и
-> [ADR-008](../../docs/adr/ADR-008-quality-gates.md).
+> [ADR-008](../../docs/adr/site/adr008-quality-gates.md).
 
 ## Автоматические гейты (пять линтеров Design OS, python stdlib)
 

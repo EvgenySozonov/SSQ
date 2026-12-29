@@ -1,13 +1,13 @@
 # Назначение файла
 
 - Описание информации о продукте, целях продукта, его пользователях и функциональности.
-- См. также: [README.md](../../README.md) (секция «Карта URL↔файл») — маршруты; [adr/ADR-003-static-website-no-build.md](../adr/site/ADR-003-static-website-no-build.md) — каркас; [design-system/index.md](design-system/index.md) — дизайн-система AYOCIN; [.planning/ROADMAP.md](../../.planning/ROADMAP.md) — порядок реализации (фазы).
+- См. также: [README.md](../../README.md) (секция «Карта URL↔файл») — маршруты; [adr/adr003-static-website-no-build.md](../adr/site/adr003-static-website-no-build.md) — каркас; [design-system/index.md](design-system/index.md) — дизайн-система AYOCIN; [.planning/ROADMAP.md](../../.planning/ROADMAP.md) — порядок реализации (фазы).
 
 # Описание
 
 - Продукт: полнофункциональный многостраничный сайт компании «Умный квадрат» (SSQ) — услуги разработки умных домов и электромонтажа. Список услуг со временем расширится.
 - Русский язык. Действующая дизайн-тема — AYOCIN (cream/espresso); канон — [design-system/index.md](design-system/index.md).
-- Первая версия сайта (одностраничная визитка, [example/index.html](../../example/index.html)) сохранена как референс. Производственный сайт — статические страницы `www/` без сборки (с 2026-12-09; см. [adr/ADR-003-static-website-no-build.md](../adr/site/ADR-003-static-website-no-build.md)).
+- Первая версия сайта (одностраничная визитка, [example/index.html](../../example/index.html)) сохранена как референс. Производственный сайт — статические страницы `www/` без сборки (с 2026-12-09; см. [adr/adr003-static-website-no-build.md](../adr/site/adr003-static-website-no-build.md)).
 
 # Цели сайта
 
@@ -26,7 +26,7 @@
 
 - **Направление 1. Электромонтаж** (`/services/elektromontazh/`) — разводка электрики, щиты, освещение и т.д.; пять отдельных страниц услуг.
 - **Направление 2. Умный дом** (`/services/umniy-dom/`) — автоматизация, KNX и т.д.; четыре отдельные страницы услуг.
-- Новое направление (например, «Солнечные панели») добавляется по процедуре скилла [ssq-add-service-content](../../.claude/skills/ssq-add-service-content/SKILL.md): новые HTML-страницы в `www/services/`, карточка на `/services/` и при необходимости блок на главной. Автогенерации из JSON в текущем каркасе нет ([ADR-003](../adr/site/ADR-003-static-website-no-build.md)).
+- Новое направление (например, «Солнечные панели») добавляется по процедуре скилла [ssq-add-service-content](../../.claude/skills/ssq-add-service-content/SKILL.md): новые HTML-страницы в `www/services/`, карточка на `/services/` и при необходимости блок на главной. Автогенерации из JSON в текущем каркасе нет ([ADR-003](../adr/site/adr003-static-website-no-build.md)).
 
 Правило контента: направления и услуги — статические HTML-страницы; статьи-обоснования — место будущего блога. Общие хедер, футер и контакты синхронно обновляются во всех затронутых HTML.
 
@@ -34,7 +34,7 @@
 
 - **Действующие маршруты — 16 HTML-страниц:** главная, обзор услуг, два направления, девять страниц услуг, контакты, политика ПДн и портфолио (вне навигации, `noindex`). Полная карта — секция «Карта URL↔файл» [README.md](../../README.md).
 - **Будущие маршруты:** цены, калькулятор, блог, о компании, отзывы и новые направления. Их добавление — ручное создание HTML и обновление ссылок; до появления файла маршрут не считается существующим.
-- Форма заявки → функция Vercel `api/contact.js` → API контура (`POST /v1/leads`), резерв — Telegram ([ADR-016](../adr/site/ADR-016-site-form-proxy-to-api.md)).
+- Форма заявки → функция Vercel `api/contact.js` → API контура (`POST /v1/leads`), резерв — Telegram ([ADR-016](../adr/site/adr016-site-form-proxy-to-api.md)).
 - Согласие на обработку ПДн (чекбокс + политика) — обязательное требование 152-ФЗ.
 
 # Критерии успеха первого релиза

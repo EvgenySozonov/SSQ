@@ -1,6 +1,6 @@
 # ADR-002: Заявки — Python CGI (stdlib) → Telegram; CRM отсутствует
 
-- **Статус**: Superseded → [ADR-012](ADR-012-vercel-hosting.md) (2026-12-22: CGI-доставка заявок закрывается, форма уходит на внешний сервис)
+- **Статус**: Superseded → [ADR-012](adr012-vercel-hosting.md) (2026-12-22: CGI-доставка заявок закрывается, форма уходит на внешний сервис)
 - **Дата**: 2026-10-16 / 2026-10-17
 
 ## Контекст
@@ -17,12 +17,12 @@ CRV на старте нет; заявки должны реально дост�
   2026-10-17.
 - Доставка: Telegram Bot API. Адрес эндпоинта — `/cgi-bin/contact.py`,
   эндпоинт жил в репо (`www/cgi-bin/contact.py`; файл удалён при переходе на
-  [ADR-012](ADR-012-vercel-hosting.md) и [ADR-013](ADR-013-form-vercel-function-telegram.md))
+  [ADR-012](adr012-vercel-hosting.md) и [ADR-013](adr013-form-vercel-function-telegram.md))
   и уходит в деплой вместе с `www/`.
 - Секреты: `/home/<user>/.env-ssq` вне docroot (путь задаёт `SSQ_ENV_PATH`,
   env-vars приоритетнее); в git не попадают никогда — только [`.env.example`](../../../.env.example).
 - Полный контракт формы (поля, honeypot, rate-limit, 400/502) — скилл
-  ssq-form-cgi; безопасность — [ADR-004](ADR-004-form-cgi-security.md).
+  ssq-form-cgi; безопасность — [ADR-004](adr004-form-cgi-security.md).
 
 ## Последствия
 

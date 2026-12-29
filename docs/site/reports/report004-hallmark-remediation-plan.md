@@ -1,6 +1,6 @@
 # План устранения замечаний аудита Hallmark — план работ
 
-Дата: 2026-12-24. Основание: [аудит главной по чек-листу Hallmark](2026-12-24-hallmark-audit-landing.md).
+Дата: 2026-12-24. Основание: [аудит главной по чек-листу Hallmark](report003-hallmark-audit-landing.md).
 Объект: [www/index.html](../../../www/index.html), [www/styles/app.css](../../../www/styles/app.css),
 токены [design-os/tokens/](../../../design-os/tokens).
 
@@ -103,7 +103,7 @@
 ## Чего в плане нет и почему
 
 - Не трогаем токены AYOCIN, шрифты и палитру: аудит не нашёл для этого оснований.
-- Не берём из Hallmark stamp, темы и его `tokens.css` — конфликт с [ADR-005](../../adr/site/ADR-005-design-system-ayocin.md).
+- Не берём из Hallmark stamp, темы и его `tokens.css` — конфликт с [ADR-005](../../adr/site/adr005-design-system-ayocin.md).
 - Не меняем hero-фото и фото процесса: это отдельные решения, уже принятые.
 - Не переписываем тексты: контент владельца (`copy: verbatim`).
 

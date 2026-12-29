@@ -1,6 +1,6 @@
 # docs/platform — операционный контур
 
-Backend и фронты системы (репозиторий `ssq-platform`, два репозитория — см. [ADR-015](../adr/platform/ADR-015-two-repos-three-deploys.md)):
+Backend и фронты системы (репозиторий `ssq-platform`, два репозитория — см. [ADR-015](../adr/platform/adr015-two-repos-three-deploys.md)):
 
 - [docs/adr/platform/](../adr/platform/) — архитектурные решения контура (ADR-014+);
 - [specs/](specs/) — проектный документ контура и спеки;

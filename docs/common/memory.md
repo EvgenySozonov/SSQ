@@ -11,24 +11,24 @@
 
 | ADR | Решение | Статус |
 |---|---|---|
-| [ADR-001](../adr/site/ADR-001-beget-hosting-rsync-deploy.md) | Хостинг Beget Shared, деплой rsync; Vercel/Node-контур отклонены | Accepted |
-| [ADR-002](../adr/site/ADR-002-form-cgi-python-telegram.md) | Заявки: Python CGI (stdlib) → Telegram; CRM нет, адаптер на будущее | Accepted |
-| [ADR-003](../adr/site/ADR-003-static-website-no-build.md) | Многостраничная статика `www/` без сборки; Astro снят; git-история не переписывается | Accepted (supersedes «Astro-стек», 2026-10-16) |
-| [ADR-004](../adr/site/ADR-004-form-cgi-security.md) | Безопасность CGI: rate-limit XFF, Origin-гейт, лимиты длины, /tmp fail-open | Accepted |
-| [ADR-005](../adr/site/ADR-005-design-system-ayocin.md) | Дизайн-система AYOCIN; канон в docs/design-system; единого design.md нет | Accepted |
-| [ADR-006](../adr/site/ADR-006-design-os.md) | Design OS: DTCG → Style Dictionary → tokens.css, 5 линтеров, Storybook, os.json | Accepted (в части educational — честно помечено) |
-| [ADR-007](../adr/site/ADR-007-agent-permissions.md) | Политика прав агентов: allow/ask/deny, секреты вне git никогда | Accepted |
-| [ADR-008](../adr/site/ADR-008-quality-gates.md) | Контроль качества: линтеры Design OS + чеклисты qa.md + Playwright MCP + security:scan | Accepted (актуализировано 2026-12-09) |
-| [ADR-009](../adr/site/ADR-009-react-postponed.md) | React/фреймворк клиента — только после названной причины | Accepted |
-| [ADR-010](../adr/site/ADR-010-c4-docs.md) | Архдок — C4 в Structurizr DSL (модель требует ревизии после снятия Astro) | Accepted |
-| [ADR-011](../adr/site/ADR-011-design-os-product-plan.md) | Design OS — процесс «логика → код» по модели Builder Methods: спека секции + TS data-shape до React-компонента; двухрежимный пакет (React / HTML-эталон); Product Planning остаётся у GSD | Accepted |
-| [ADR-012](../adr/site/ADR-012-vercel-hosting.md) | Хостинг Vercel вместо Beget (ADR-001/002/004 superseded); форма — внешний сервис, выбор при реализации | Accepted (в части формы superseded ADR-013) |
-| [ADR-013](../adr/site/ADR-013-form-vercel-function-telegram.md) | Форма заявок: серверная функция Vercel [api/contact.js](../../www/api/contact.js) → Telegram; внешний форм-сервис отклонён (нет нативного Telegram, ломает JSON-контракт клиента) | Accepted |
-| [ADR-014](../adr/platform/ADR-014-operational-monolith.md) | Операционный контур: модульный монолит с границами под выделение сервисов — schema на модуль, outbox, UUIDv7, OpenAPI `/v1`; микросервисы отклонены | Accepted |
-| [ADR-015](../adr/platform/ADR-015-two-repos-three-deploys.md) | Два репозитория (`SSQ-site`, `ssq-platform`) и три независимых деплоя; React для кабинета и ЛК клиента; документация — в `SSQ-site/docs` по группам | Accepted |
-| [ADR-016](../adr/site/ADR-016-site-form-proxy-to-api.md) | Форма сайта: прокси в `POST /v1/leads` контура, Telegram — резервный канал | Accepted |
-| [ADR-017](../adr/platform/ADR-017-vps-docker-deploy.md) | Хостинг контура: VPS Beget (РФ), Docker Compose, Caddy вместо nginx, образы из GHCR, деплой forced-command ключом | Accepted |
-| [ADR-018](../adr/platform/ADR-018-vps-perimeter-security.md) | Периметр VPS: security-заголовки статики кабинета, запрет forwarding в sshd, fail2ban, принятые риски (beget-agent, сидовые учётки) | Accepted |
+| [ADR-001](../adr/site/adr001-beget-hosting-rsync-deploy.md) | Хостинг Beget Shared, деплой rsync; Vercel/Node-контур отклонены | Accepted |
+| [ADR-002](../adr/site/adr002-form-cgi-python-telegram.md) | Заявки: Python CGI (stdlib) → Telegram; CRM нет, адаптер на будущее | Accepted |
+| [ADR-003](../adr/site/adr003-static-website-no-build.md) | Многостраничная статика `www/` без сборки; Astro снят; git-история не переписывается | Accepted (supersedes «Astro-стек», 2026-10-16) |
+| [ADR-004](../adr/site/adr004-form-cgi-security.md) | Безопасность CGI: rate-limit XFF, Origin-гейт, лимиты длины, /tmp fail-open | Accepted |
+| [ADR-005](../adr/site/adr005-design-system-ayocin.md) | Дизайн-система AYOCIN; канон в docs/design-system; единого design.md нет | Accepted |
+| [ADR-006](../adr/site/adr006-design-os.md) | Design OS: DTCG → Style Dictionary → tokens.css, 5 линтеров, Storybook, os.json | Accepted (в части educational — честно помечено) |
+| [ADR-007](../adr/site/adr007-agent-permissions.md) | Политика прав агентов: allow/ask/deny, секреты вне git никогда | Accepted |
+| [ADR-008](../adr/site/adr008-quality-gates.md) | Контроль качества: линтеры Design OS + чеклисты qa.md + Playwright MCP + security:scan | Accepted (актуализировано 2026-12-09) |
+| [ADR-009](../adr/site/adr009-react-postponed.md) | React/фреймворк клиента — только после названной причины | Accepted |
+| [ADR-010](../adr/site/adr010-c4-docs.md) | Архдок — C4 в Structurizr DSL (модель требует ревизии после снятия Astro) | Accepted |
+| [ADR-011](../adr/site/adr011-design-os-product-plan.md) | Design OS — процесс «логика → код» по модели Builder Methods: спека секции + TS data-shape до React-компонента; двухрежимный пакет (React / HTML-эталон); Product Planning остаётся у GSD | Accepted |
+| [ADR-012](../adr/site/adr012-vercel-hosting.md) | Хостинг Vercel вместо Beget (ADR-001/002/004 superseded); форма — внешний сервис, выбор при реализации | Accepted (в части формы superseded ADR-013) |
+| [ADR-013](../adr/site/adr013-form-vercel-function-telegram.md) | Форма заявок: серверная функция Vercel [api/contact.js](../../www/api/contact.js) → Telegram; внешний форм-сервис отклонён (нет нативного Telegram, ломает JSON-контракт клиента) | Accepted |
+| [ADR-014](../adr/platform/adr014-operational-monolith.md) | Операционный контур: модульный монолит с границами под выделение сервисов — schema на модуль, outbox, UUIDv7, OpenAPI `/v1`; микросервисы отклонены | Accepted |
+| [ADR-015](../adr/platform/adr015-two-repos-three-deploys.md) | Два репозитория (`SSQ-site`, `ssq-platform`) и три независимых деплоя; React для кабинета и ЛК клиента; документация — в `SSQ-site/docs` по группам | Accepted |
+| [ADR-016](../adr/site/adr016-site-form-proxy-to-api.md) | Форма сайта: прокси в `POST /v1/leads` контура, Telegram — резервный канал | Accepted |
+| [ADR-017](../adr/platform/adr017-vps-docker-deploy.md) | Хостинг контура: VPS Beget (РФ), Docker Compose, Caddy вместо nginx, образы из GHCR, деплой forced-command ключом | Accepted |
+| [ADR-018](../adr/platform/adr018-vps-perimeter-security.md) | Периметр VPS: security-заголовки статики кабинета, запрет forwarding в sshd, fail2ban, принятые риски (beget-agent, сидовые учётки) | Accepted |
 
 Удалённые устаревшие записи (Astro-стек «вариант A», ESLint-гейты, «Ночная медь»,
 lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории этого файла.
@@ -49,7 +49,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   17 таблиц с данными), следующий запуск 2026-12-29 03:32 UTC.
 - **Offsite-копия в S3 Beget отложена до конца разработки** (решение владельца): `rclone` не
   установлен, скрипт пишет в лог «rclone не установлен» и завершается успешно. Долг остаётся
-  открытым в [ADR-017](../adr/platform/ADR-017-vps-docker-deploy.md); факты для возобновления
+  открытым в [ADR-017](../adr/platform/adr017-vps-docker-deploy.md); факты для возобновления
   (endpoint `https://s3.ru1.storage.beget.cloud`, `region ru1`, `provider Other`, `acl private`,
   бакет `beget-ssq` создаётся только из панели, ключи — на бакет) записаны там же.
 
@@ -141,7 +141,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   превью пересобраны.
 
 ## 2026-12-24. Главная: лестница зазоров, смета без карточек, крупная цифра гарантии
-- Пакет 3 плана по [аудиту Hallmark](../site/reports/2026-12-24-hallmark-remediation-plan.md):
+- Пакет 3 плана по [аудиту Hallmark](../site/reports/report004-hallmark-remediation-plan.md):
   зазоры между секциями перестали быть одинаковыми — 144 / 120 / 160 / 128 / 160 px
   (добавлены классы `.mt-30` и `.mt-40` на шкале `--spacing`); смысл: разная ступень отделяет
   разные смыслы, а не «ещё одна секция».
@@ -153,7 +153,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   записаны в [guidelines.md](design-system/guidelines.md).
 
 ## 2026-12-24. «Как идёт работа» v8c: один сигнал на hover, скрим под читаемость
-- Пакет 2 плана по [аудиту Hallmark](../site/reports/2026-12-24-hallmark-remediation-plan.md):
+- Пакет 2 плана по [аудиту Hallmark](../site/reports/report004-hallmark-remediation-plan.md):
   у карточек снят зум фото (`scale(1.1)`) и смена цвета текста на hover — остался только
   ролл заголовка по буквам. Причина: правило «один сигнал на элемент, обратная связь
   не на изображении»; фото и текст теперь неподвижны.
@@ -168,7 +168,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   тесты и превью-эталон синхронизированы, три скриншота превью пересобраны.
 
 ## 2026-12-24. Класс-слой: альфа-литералы → color-mix, шаг 4px, :active у ссылок
-- Пакет 1 плана по [аудиту Hallmark](../site/reports/2026-12-24-hallmark-remediation-plan.md): в
+- Пакет 1 плана по [аудиту Hallmark](../site/reports/report004-hallmark-remediation-plan.md): в
   [app.css](../../www/styles/app.css) четыре цвета с альфой переведены на `color-mix` с существующими
   токенами (`--color-bg` 70% и 18%, `--color-text-muted` 70%, `--color-espresso-surface` 18%);
   дублирующие блоки `@supports` удалены — проект и так зависит от `color-mix` (скрим `.pflow-card::after`).
@@ -265,7 +265,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   проверяемые стандарты работы (фикс-смета, фотофиксация, документация, гарантия
   3 года) — формулировки в [content/strategy.md](../site/content/strategy.md).
 - Секции «Работы» и «Отзывы» — скрываются при пустых данных; цены без
-  подтверждения — «по смете» (маркер price-value в [ADR-006](../adr/site/ADR-006-design-os.md)).
+  подтверждения — «по смете» (маркер price-value в [ADR-006](../adr/site/adr006-design-os.md)).
 
 ## 2026-10-16. Контент ведёт владелец сам
 - Через git/Markdown — CMS не нужна. Тексты в [content/strategy.md](../site/content/strategy.md)

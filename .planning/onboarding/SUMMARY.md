@@ -16,7 +16,7 @@
 - Existing ADR/PRD/SPEC/RFC candidates: 14 файлов, 13 классификаций (1 ADR, 1 PRD, 4 SPEC, 7 DOC-групп — 8 DOC-файлов, отчёт приёмки учтён); ingest датирован 2026-10-27. С 2026-12-12 архитектурные решения живут в docs/adr/ (ADR-001…010) — при новом ingest классифицировать их заново.
 
 ## Owner Resolutions (2026-10-27)
-- lines.json contract: `{ slug, title, tagline, order }` (accentColor отклонён) — историческое: контракт снят вместе с Astro-каркасом (superseded [docs/adr/ADR-003-static-website-no-build.md](../../docs/adr/ADR-003-static-website-no-build.md), 2026-12-09)
+- lines.json contract: `{ slug, title, tagline, order }` (accentColor отклонён) — историческое: контракт снят вместе с Astro-каркасом (superseded [docs/adr/site/adr003-static-website-no-build.md](../../docs/adr/site/adr003-static-website-no-build.md), 2026-12-09)
 - React вне первого релиза: калькулятор/фильтр — фазы v1.1+, React-инфраструктуры нет; действует (DEC-react-deferred)
 - Метрика успеха: «Готов к выкату» (см. .planning/PROJECT.md; актуализирована под статический каркас 2026-12-16)
 

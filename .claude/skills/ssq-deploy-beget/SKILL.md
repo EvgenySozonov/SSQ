@@ -6,13 +6,13 @@ description: "Деплой SSQ-site на Beget Shared: rsync www/ по SSH, от
 # Деплой SSQ-site на Beget Shared
 
 > ⚠️ **DEPRECATED (2026-12-22)**: ADR-001 Superseded →
-> [ADR-012](../../../docs/adr/site/ADR-012-vercel-hosting.md) — хостинг переезжает на Vercel,
+> [ADR-012](../../../docs/adr/site/adr012-vercel-hosting.md) — хостинг переезжает на Vercel,
 > rsync-деплой и CGI-контур закрываются. Актуальный скилл деплоя —
 > [ssq-deploy-vercel](../ssq-deploy-vercel/SKILL.md). Оставшееся ниже верно только
 > до завершения миграции (Beget обслуживает прод на переходный период).
 
-Источники решений: [ADR-001](../../../docs/adr/site/ADR-001-beget-hosting-rsync-deploy.md) (Beget Shared,
-rsync-деплой) и [ADR-003](../../../docs/adr/site/ADR-003-static-website-no-build.md) (снятие Astro,
+Источники решений: [ADR-001](../../../docs/adr/site/adr001-beget-hosting-rsync-deploy.md) (Beget Shared,
+rsync-деплой) и [ADR-003](../../../docs/adr/site/adr003-static-website-no-build.md) (снятие Astro,
 сайт = статика `www/`).
 Карта страниц — README (секция «Карта URL↔файл», генерируется `site-map-build.cjs`); добавление страниц — скилл [ssq-add-service-content](../ssq-add-service-content/SKILL.md).
 
@@ -58,7 +58,7 @@ CGI для `.py` в панели Beget был включён при первом
 
 Эндпоинт — часть `www/` и уходит в деплой вместе с ним
 (`www/cgi-bin/contact.py` + `.htaccess` с `AddHandler cgi-script .py` +
-`ExecCGI`). Файл удалён при переходе на Vercel — [ADR-012](../../../docs/adr/site/ADR-012-vercel-hosting.md),
+`ExecCGI`). Файл удалён при переходе на Vercel — [ADR-012](../../../docs/adr/site/adr012-vercel-hosting.md),
 действует функция [www/api/contact.js](../../../www/api/contact.js). Полный контракт эндпоинта
 (валидация, honeypot, rate-limit, доставка в Telegram, 400/502) — в скилле
 [ssq-form-cgi](../ssq-form-cgi/SKILL.md).

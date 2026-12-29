@@ -105,7 +105,7 @@ human_verification: # harvest 01-08-SUMMARY (D-09, сценарии а–г)
 | [functional-admin.md](../../../.claude/agents/functional-admin.md) | субагент «функциональный администратор» | ✓ VERIFIED | существует, упомянут в README:81 |
 | [01-07-control-run-report.md](01-07-control-run-report.md) | отчёт контрольного прогона | ✓ VERIFIED | гейты 1–4, изоляция, строка ожидания приёмки |
 | `screens/01-04…01-08` | скрин-материал приёмки (D-12) | ✓ VERIFIED | 32+18+6+12+28 png |
-| [ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md) | строка-указатель на скилл (D-08) | ✓ VERIFIED | строка 20 — ссылка на SKILL.md, других правок нет |
+| [ADR-003](../../../docs/adr/site/adr003-static-website-no-build.md) | строка-указатель на скилл (D-08) | ✓ VERIFIED | строка 20 — ссылка на SKILL.md, других правок нет |
 | `README` секция `site-map:begin` | карта URL↔файл генерируется | ✓ VERIFIED | `--check` зелёный; how-site-works.md отсутствует (D-06) |
 
 ### Key Link Verification

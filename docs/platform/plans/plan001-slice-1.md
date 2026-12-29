@@ -1,14 +1,16 @@
 # Срез 1 контура — заявки и права. План реализации
 
+**Дата:** 2026-12-25
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Рабочий контур с входом, ролями и правами, заявками с сайта, конвертацией заявки в клиента и проект, журналом действий и админкой на четыре экрана.
 
-**Architecture:** Модульный монолит в `apps/api` (Fastify + PostgreSQL, schema на модуль, outbox), админка `apps/admin` на React + Vite, контракт OpenAPI `/v1`, прокси формы на сайте. Рамки — [ADR-014](../../adr/platform/ADR-014-operational-monolith.md), [ADR-015](../../adr/platform/ADR-015-two-repos-three-deploys.md).
+**Architecture:** Модульный монолит в `apps/api` (Fastify + PostgreSQL, schema на модуль, outbox), админка `apps/admin` на React + Vite, контракт OpenAPI `/v1`, прокси формы на сайте. Рамки — [ADR-014](../../adr/platform/adr014-operational-monolith.md), [ADR-015](../../adr/platform/adr015-two-repos-three-deploys.md).
 
 **Tech Stack:** Node.js ≥ 24, TypeScript strict, Fastify 5, zod, Kysely, PostgreSQL, argon2, jose, Vitest, Testcontainers, React 19, Vite, TanStack Query, React Router.
 
-**Spec:** [2026-12-25-platform-design.md](../specs/2026-12-25-platform-design.md), тестовые данные — [2026-12-25-seed-data.md](../specs/2026-12-25-seed-data.md).
+**Spec:** [spec001-platform-design.md](../specs/spec001-platform-design.md), тестовые данные — [spec002-seed-data.md](../specs/spec002-seed-data.md).
 
 ## Global Constraints
 
@@ -185,7 +187,7 @@
 - Produces: `seed(db: Kysely<DB>): Promise<void>`; фиксированные UUIDv7 из `data.ts`; повторный вызов не меняет количество строк.
 
 - [ ] **Step 1:** Тест: после двух запусков `seed` количество пользователей 4, клиентов 3, заявок 3, проектов 3.
-- [ ] **Step 2:** Перенести данные из [seed-data](../specs/2026-12-25-seed-data.md): 4 пользователя, 3 клиента с контактами, 3 заявки, 3 проекта с участниками и этапами, клиентский доступ.
+- [ ] **Step 2:** Перенести данные из [seed-data](../specs/spec002-seed-data.md): 4 пользователя, 3 клиента с контактами, 3 заявки, 3 проекта с участниками и этапами, клиентский доступ.
 - [ ] **Step 3:** PASS; Commit `feat(seed): тестовые данные`.
 
 ---
@@ -208,7 +210,7 @@
 ### Task 12: админка — заявки и пользователи
 
 **Files:**
-- Create: `apps/admin/src/screens/{leads-list.tsx,lead-card.tsx,users.tsx}`, [`docs/platform/specs/2026-12-25-admin-screens.md`](../specs/2026-12-25-admin-screens.md)
+- Create: `apps/admin/src/screens/{leads-list.tsx,lead-card.tsx,users.tsx}`, [`docs/platform/specs/spec003-admin-screens.md`](../specs/spec003-admin-screens.md)
 - Modify: `apps/admin/src/routes.tsx`
 
 **Interfaces:**
@@ -227,7 +229,7 @@
 
 **Files:**
 - Modify: `SSQ-site/www/api/contact.js`, `SSQ-site/tests/contact.test.cjs`, `SSQ-site/.env.example` (упоминание `SSQ_API_URL`, `SITE_KEY`)
-- Create: [`docs/adr/site/ADR-016-site-form-proxy-to-api.md`](../../adr/site/ADR-016-site-form-proxy-to-api.md) (в репозитории сайта)
+- Create: [`docs/adr/site/adr016-site-form-proxy-to-api.md`](../../adr/site/adr016-site-form-proxy-to-api.md) (в репозитории сайта)
 
 **Interfaces:**
 - Consumes: `POST /v1/leads` контура (`{ name, phone, email, message, source, consent, honeypot }`).
@@ -242,7 +244,7 @@
 ### Task 14: гейты и сценарии приёмки
 
 **Files:**
-- Create: `apps/api/test/acceptance.test.ts`, [`docs/platform/specs/2026-12-25-slice-1-acceptance.md`](../specs/2026-12-25-slice-1-acceptance.md)
+- Create: `apps/api/test/acceptance.test.ts`, [`docs/platform/specs/spec004-slice-1-acceptance.md`](../specs/spec004-slice-1-acceptance.md)
 
 **Interfaces:**
 - Consumes: сид и все маршруты.

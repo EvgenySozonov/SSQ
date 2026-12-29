@@ -25,7 +25,7 @@
 
 # Форма (критичная функция — проверять каждый раз после правок)
 
-Контур: `/api/contact` → Telegram ([ADR-013](../adr/site/ADR-013-form-vercel-function-telegram.md)).
+Контур: `/api/contact` → Telegram ([ADR-013](../adr/site/adr013-form-vercel-function-telegram.md)).
 Автотесты контура без секретов: `node tests/contact.test.cjs` (10 проверок: валидация,
 honeypot, Origin, rate-limit, 502 при сбое Telegram, 500 без переменных окружения).
 Локальный `python3 -m http.server` функцию не исполняет — доставку проверяем на preview/prod.

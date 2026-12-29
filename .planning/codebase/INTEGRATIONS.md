@@ -15,7 +15,7 @@
 - Сценарий: POST `/cgi-bin/contact.py` (JSON) → honeypot → rate-limit (10/IP/час) →
   валидация (name ≤ 100, phone → `7XXXXXXXXXX`, comment ≤ 1000, `agree`) → sendMessage.
   Honeypot заполнен → маскированный 200 `{ok:true}` без доставки; лимит/валидация →
-  400 `{ok:false, error}`; отказ доставки → 502 `{ok:false}` ([ADR-004](../../docs/adr/ADR-004-form-cgi-security.md))
+  400 `{ok:false, error}`; отказ доставки → 502 `{ok:false}` ([ADR-004](../../docs/adr/site/adr004-form-cgi-security.md))
 
 Клиент: инлайн-скрипт в [www/contacts/index.html](../../www/contacts/index.html) — `fetch(data-endpoint)`.
 
@@ -36,7 +36,7 @@
 
 - CI нет. Деплой вручную: rsync `www/` по SSH на Beget (гейты/откат/секреты —
   скилл [ssq-deploy-beget](../../.claude/skills/ssq-deploy-beget/SKILL.md),
-  [ADR-001](../../docs/adr/ADR-001-beget-hosting-rsync-deploy.md)); rollback обратным rsync
+  [ADR-001](../../docs/adr/site/adr001-beget-hosting-rsync-deploy.md)); rollback обратным rsync
   из `~/releases/backup-<timestamp>/`. Выкатывать сборку не нужно — содержимое `www/` и есть прод.
 
 ## Environment Configuration

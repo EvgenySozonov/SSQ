@@ -14,7 +14,7 @@
 
 ## Нейминг
 
-- Доки вне структуры — `[тема] — [тип].md`; страницы `www/` — `index.html` по каталогам маршрутов; изображения — kebab-case JPG в `www/images/`.
+- Доки вне структуры — `[тип][NNN]-[тема].md` (`spec001-platform-design.md`, `adr017-vps-docker-deploy.md`), дата в имени файла не ставится (дата — строкой `Дата:` внутри); страницы `www/` — `index.html` по каталогам маршрутов; изображения — kebab-case JPG в `www/images/`.
 - Python CGI ([`www/cgi-bin/contact.py`](../../www/cgi-bin/contact.py)) — PEP 8 `snake_case`, константы `UPPER_SNAKE`, типизированные сигнатуры.
 - HTML-страницы — русские тексты; e2e/manual-сценарии завязаны на тексты лейблов (тексты лейблов = часть контракта формы).
 
