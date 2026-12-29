@@ -1,6 +1,6 @@
 # ADR-011: Design OS — процесс планирования секций «логика → код» (по модели Builder Methods)
 
-- **Статус**: Accepted (расширяет [ADR-006](ADR-006-design-os.md); каркасов не переворачивает — [ADR-003](ADR-003-static-website-no-build.md), [ADR-009](ADR-009-react-postponed.md) остаются)
+- **Статус**: Accepted (расширяет [ADR-006](adr006-design-os.md); каркасов не переворачивает — [ADR-003](adr003-static-website-no-build.md), [ADR-009](adr009-react-postponed.md) остаются)
 - **Дата**: 2026-12-19
 - **Референс**: [Design OS Builder Methods](https://github.com/buildermethods/design-os) — Brian Casel, MIT; исследовано по репо (README, docs/, .claude/commands/) 2026-12-19
 
@@ -34,7 +34,7 @@ one-shot/посекционно, TS-контракты, компоненты, TD
      как есть — их модель.
    - *Режим статики* (сайт SSQ): агент конвертирует компонент в HTML-эталон под AYOCIN
      (класс-слой `app.css` уже Tailwind-подобен); правки `www/` — только по контуру
-     гейтов [ADR-008](ADR-008-quality-gates.md); прод-выкат — вне этого контура.
+     гейтов [ADR-008](adr008-quality-gates.md); прод-выкат — вне этого контура.
 4. Пакет — dev-слой `design-os/product-plan/`; в прод не выкатывается, sitemap/
    линтеры сайта не затрагивает. Токены пакета НЕ дублируются — ссылки на
    `design-os/tokens/` (один источник значений).

@@ -1,7 +1,7 @@
 # План реализации сайта «Умный квадрат» (первый релиз)
 
 > **Исторический Astro-план, не исполнять.** Реализация шла по планам Phase 1
-> (.planning/phases/01-…); Astro-каркас снят 2026-12-09 ([ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md)),
+> (.planning/phases/01-…); Astro-каркас снят 2026-12-09 ([ADR-003](../../../docs/adr/site/adr003-static-website-no-build.md)),
 > действующий план — [.planning/ROADMAP.md](../../ROADMAP.md). Документ сохранён как исторический.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
@@ -12,7 +12,7 @@
 
 **Tech Stack:** Astro 5, TypeScript strict, Tailwind CSS v4, zod (сборка через Astro), React (остров), Python 3 stdlib (CGI на хостинге), rsync.
 
-**Spec:** [`docs/specs/ssq-site-stack-design.md`](../../../docs/specs/ssq-site-stack-design.md) (план ссылается на неё; тексты копирайта — docs/content/strategy.md, дизайн — `docs/design.md`).
+**Spec:** [`docs/specs/spec001-ssq-site-stack-design.md`](../../../docs/specs/spec001-ssq-site-stack-design.md) (план ссылается на неё; тексты копирайта — docs/content/strategy.md, дизайн — `docs/design.md`).
 
 ## Global Constraints
 
@@ -917,7 +917,7 @@ git add -A && git commit -m "feat: контакты и клиент формы (
 ```python
 #!/usr/bin/env python3
 """CGI-эндпоинт формы «Умный квадрат» — только stdlib (без venv/Passenger).
-Контракт ответов: docs/specs/ssq-site-stack-design.md §6.2."""
+Контракт ответов: docs/specs/spec001-ssq-site-stack-design.md §6.2."""
 import hashlib, json, os, re, sys, time, urllib.request
 from urllib.parse import parse_qs
 

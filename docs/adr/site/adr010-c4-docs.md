@@ -14,7 +14,7 @@ Mermaid и C4.
   [c4/](../../architecture/common/README.md) — 5 видов (Context, Containers,
   FormFlow, Production, DeployPipeline).
 - Docker принят **только как тулинг C4** (Lite); dev-runtime сайта остаётся
-  без Node ([ADR-003](ADR-003-static-website-no-build.md)).
+  без Node ([ADR-003](adr003-static-website-no-build.md)).
 
 ## Последствия
 

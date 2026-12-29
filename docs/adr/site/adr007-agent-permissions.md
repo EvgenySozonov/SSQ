@@ -24,9 +24,9 @@
 
 - Осознанные компромиссы: `rm -r` без `-f` проходит обычный prompt;
   обфусцированный доступ к секретам deny-правилами не покрыт — компенсируется
-  контрактом агента (os.json → agentContract, [ADR-006](ADR-006-design-os.md)).
+  контрактом агента (os.json → agentContract, [ADR-006](adr006-design-os.md)).
 - `npm install` вне allow: изменение supply-chain — осознанный шаг
   владельца (дважды легализован: 2026-11-17 vitest/zod, 2026-12-11
   Style Dictionary/Storybook).
 - Доказательства политики: отчёт приёмки
-  [reports/2026-10-18-отчет-приемки-в-репо.md](../../site/reports/2026-10-18-отчет-приемки-в-репо.md).
+  [reports/report001-acceptance-report-in-repo.md](../../site/reports/report001-acceptance-report-in-repo.md).

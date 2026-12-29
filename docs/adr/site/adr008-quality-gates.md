@@ -6,14 +6,14 @@
 ## Контекст
 
 Astro-гейты (vitest, ESLint, astro check, playwright-тесты формы) умерли
-вместе с каркасом 2026-12-09 ([ADR-003](ADR-003-static-website-no-build.md)).
+вместе с каркасом 2026-12-09 ([ADR-003](adr003-static-website-no-build.md)).
 Нужен контроль качества без сборки, посильный владельцу и агентам.
 
 ## Решение
 
 - **Основной слой автоматического принуждения** — линтеры Design OS
   (`cd design-os && npm run lint`, 5 гейтов: токены-синхрон, хардкод цветов,
-  паритет хедера/футера, adoption, anatomy) — [ADR-006](ADR-006-design-os.md).
+  паритет хедера/футера, adoption, anatomy) — [ADR-006](adr006-design-os.md).
 - **Ручной слой** — чеклисты [qa.md](../../common/qa.md): страницы глазами, 400px без
   горизонтального скролла, `prefers-reduced-motion`, форма (каждая правка
   полностью).
@@ -22,7 +22,7 @@ Astro-гейты (vitest, ESLint, astro check, playwright-тесты формы)
 - **Безопасность перед релизом** — claude-security:scan; CONFIRMED-находки =
   блокер выката.
 - Автотесты CGI (`tests/test_contact.py`) удалены с каркасом: дым-тест заявки
-  — только из прода ([ADR-002](ADR-002-form-cgi-python-telegram.md)).
+  — только из прода ([ADR-002](adr002-form-cgi-python-telegram.md)).
 
 ## Последствия
 

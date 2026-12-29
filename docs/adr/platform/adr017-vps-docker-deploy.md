@@ -1,16 +1,16 @@
 # ADR-017: Хостинг контура — VPS Beget, Docker Compose, Caddy, сборка в CI
 
-- **Статус**: Accepted (2026-12-28); состояние выката — см. [план](../../platform/plans/2026-12-28-vps-rollout.md)
+- **Статус**: Accepted (2026-12-28); состояние выката — см. [план](../../platform/plans/plan002-vps-rollout.md)
 - **Дата**: 2026-12-28
-- **Связано**: [ADR-014](ADR-014-operational-monolith.md) (монолит, Docker), [ADR-015](ADR-015-two-repos-three-deploys.md) (три деплоя, хостинг не выбран), [ADR-016](../site/ADR-016-site-form-proxy-to-api.md) (форма сайта → API)
+- **Связано**: [ADR-014](adr014-operational-monolith.md) (монолит, Docker), [ADR-015](adr015-two-repos-three-deploys.md) (три деплоя, хостинг не выбран), [ADR-016](../site/adr016-site-form-proxy-to-api.md) (форма сайта → API)
 
 ## Контекст
 
-- [ADR-015](ADR-015-two-repos-three-deploys.md) оставил открытым вопрос хостинга API и кабинетов; [проектный документ](../../platform/specs/2026-12-25-platform-design.md), п. 11–12 предполагал VPS с nginx и Docker, п. 12.6 — выбор провайдера.
+- [ADR-015](adr015-two-repos-three-deploys.md) оставил открытым вопрос хостинга API и кабинетов; [проектный документ](../../platform/specs/spec001-platform-design.md), п. 11–12 предполагал VPS с nginx и Docker, п. 12.6 — выбор провайдера.
 - Владелец приобрёл VPS: `31.128.47.93`, Beget (AS198610), Россия, Ubuntu 26.04 LTS, 2 vCPU, 1.9 ГиБ RAM, диск 29 ГБ, без swap.
-- Ограничение [п. 10](../../platform/specs/2026-12-25-platform-design.md): ПДн клиентов и заявок — на серверах в РФ (152-ФЗ). Размещение в РФ выполнено.
+- Ограничение [п. 10](../../platform/specs/spec001-platform-design.md): ПДн клиентов и заявок — на серверах в РФ (152-ФЗ). Размещение в РФ выполнено.
 - Ресурсы малы: на этой машине помещаются Node API и PostgreSQL; MinIO, Chromium (PDF-воркер) и мониторинг — нет.
-- Сайт остаётся на Vercel ([ADR-012](../site/ADR-012-vercel-hosting.md)); контур — на VPS; домен `smart-square.ru`, DNS — reg.ru.
+- Сайт остаётся на Vercel ([ADR-012](../site/adr012-vercel-hosting.md)); контур — на VPS; домен `smart-square.ru`, DNS — reg.ru.
 
 ## Решение
 

@@ -6,7 +6,7 @@ description: "Добавление нового направления или у
 # Добавление направления/услуги на сайт SSQ-site
 
 Роль-исполнитель — субагент «функциональный администратор» ([`.claude/agents/functional-admin.md`](../../../.claude/agents/functional-admin.md)).
-Решение «расширение — вручную, без сборки»: [ADR-003](../../../docs/adr/site/ADR-003-static-website-no-build.md).
+Решение «расширение — вручную, без сборки»: [ADR-003](../../../docs/adr/site/adr003-static-website-no-build.md).
 Контекст фазы процедур: [01-CONTEXT.md](../../../.planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md) (D-05…D-08).
 
 ## Шаг 0. Контекст и образцы (обязательно до правок)

@@ -8,7 +8,7 @@
 - Находка 2 (скролл @400px) — **исправлена**: `@media (max-width: 520px)` скрывает
   `.site-head__nav a` и `.site-head__social`, остаётся «Меню» (оверлей содержит nav и телефон).
   Проверено Playwright по срезу 340–560px: overflow 0 везде (до исправления на 340px было +88px, на 400px +28px).
-  Снимок и снимок ошибок формы: [`2026-11-03-usability-fix-example-check.png`](2026-11-03-usability-fix-example-check.png) рядом с отчётом.
+  Снимок и снимок ошибок формы: [`shot002-usability-fix-example-check.png`](shot002-usability-fix-example-check.png) рядом с отчётом.
 - Находка 3 (ошибки формы) — **исправлена**: inline-сообщения `.field-error`
   (обычный регистр, что не так + что делать), fallback-телефон в тексте ошибки,
   фокус на первое невалидное поле, снятие ошибки при вводе, `role="alert"`.
@@ -45,5 +45,5 @@
 - Шкала 0–4: nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
 
 ## Приложение
-- Скриншот шапки на 400px: [`2026-11-02-usability-review-example-400px-header.png`](2026-11-02-usability-review-example-400px-header.png) (рядом с отчётом).
+- Скриншот шапки на 400px: [`shot001-usability-review-example-400px-header.png`](shot001-usability-review-example-400px-header.png) (рядом с отчётом).
 - Ревью выполнено по коду + живое измерение через Playwright (file:// запрещён сервером браузера — пример поднят на localhost).

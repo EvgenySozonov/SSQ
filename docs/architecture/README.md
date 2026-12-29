@@ -6,4 +6,4 @@
 | [platform/](platform/README.md) | C4-модель операционного контура: контейнеры, модули API, потоки данных (появится при проектировании) |
 | [common/](common/README.md) | сквозные схемы, общие для продуктов (пока пусто) |
 
-Решения, которые эти модели фиксируют, — в [docs/adr/](../adr/README.md). Рендер: Structurizr Lite (Docker, только тулинг — [ADR-010](../adr/site/ADR-010-c4-docs.md)).
+Решения, которые эти модели фиксируют, — в [docs/adr/](../adr/README.md). Рендер: Structurizr Lite (Docker, только тулинг — [ADR-010](../adr/site/adr010-c4-docs.md)).

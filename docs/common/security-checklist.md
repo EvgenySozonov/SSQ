@@ -14,7 +14,7 @@
 
 ## 2. Серверная функция `/api/contact` (при правках доставки)
 
-Контракт целиком — [ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md); реализация — [api/contact.js](../../www/api/contact.js); решение — [ADR-013](../adr/site/ADR-013-form-vercel-function-telegram.md). Здесь только чек-пункты:
+Контракт целиком — [ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md); реализация — [api/contact.js](../../www/api/contact.js); решение — [ADR-013](../adr/site/adr013-form-vercel-function-telegram.md). Здесь только чек-пункты:
 
 - [ ] Метод только `POST`; остальные → `405`.
 - [ ] Origin проверяется: домены сайта и preview `*.vercel.app`; чужой → `403`.
@@ -38,9 +38,9 @@
 ## 4. Деплой на Vercel (перед push в `main`)
 
 - [ ] Источник выката — `www/` (статика) + `api/` (функции); секретных файлов в `www/` нет.
-- [ ] Секреты формы — только Environment Variables Vercel, не в файлах репозитория ([ADR-007](../adr/site/ADR-007-agent-permissions.md), [ADR-013](../adr/site/ADR-013-form-vercel-function-telegram.md)).
+- [ ] Секреты формы — только Environment Variables Vercel, не в файлах репозитория ([ADR-007](../adr/site/adr007-agent-permissions.md), [ADR-013](../adr/site/adr013-form-vercel-function-telegram.md)).
 - [ ] Push в `main` = прод; изменения, ломающие форму, проверяются на preview-деплое до merge.
-- [ ] Порядок и откат — скилл [ssq-deploy-vercel](../../.claude/skills/ssq-deploy-vercel/SKILL.md). Beget-контур снят ([ADR-012](../adr/site/ADR-012-vercel-hosting.md)).
+- [ ] Порядок и откат — скилл [ssq-deploy-vercel](../../.claude/skills/ssq-deploy-vercel/SKILL.md). Beget-контур снят ([ADR-012](../adr/site/adr012-vercel-hosting.md)).
 
 ## 5. 152-ФЗ (блокер выката формы)
 
@@ -55,7 +55,7 @@
 
 ## 7. Закрытые и принятые риски из CONCERNS.md (проверять статус на каждом релизе)
 
-История первичного аудита — [.planning/codebase/CONCERNS.md](../../.planning/codebase/CONCERNS.md); решения — [ADR-004](../adr/site/ADR-004-form-cgi-security.md) (CGI-контур, архив). Пункты ниже закрыты в CGI-реализации и перенесены по смыслу в функцию `/api/contact`: XFF-резолв у Vercel не нужен (IP приходит из платформы), Origin-гейт и лимиты длины живут в [api/contact.js](../../www/api/contact.js). Статусы на 2026-10-29:
+История первичного аудита — [.planning/codebase/CONCERNS.md](../../.planning/codebase/CONCERNS.md); решения — [ADR-004](../adr/site/adr004-form-cgi-security.md) (CGI-контур, архив). Пункты ниже закрыты в CGI-реализации и перенесены по смыслу в функцию `/api/contact`: XFF-резолв у Vercel не нужен (IP приходит из платформы), Origin-гейт и лимиты длины живут в [api/contact.js](../../www/api/contact.js). Статусы на 2026-10-29:
 
 - [x] `X-Forwarded-For` спуфится → rate-limit обходится. **Закрыто 2026-10-29** для CGI; на Vercel IP приходит из платформы (`x-forwarded-for` ставит сама платформа), левые записи клиента не учитываются.
 - [x] Нет проверки `Origin`/`Referer`. **Закрыто 2026-10-29**: строгий гейт в `origin_violation()` (пустой/чужой → 400); переопределение для отладки — `SSQ_FORM_ALLOWED_ORIGINS`.
@@ -72,4 +72,4 @@
 
 ## 9. Историческая справка (2026-12-09, не релизное доказательство)
 
-До снятия старого каркаса существовали Python-тесты `site/tests/test_contact.py` и Playwright-сценарий `site/e2e/form.spec.ts`; они удалены вместе с каталогом `site/` 2026-12-09. Названия тестов в записях аудита от 2026-10-29 описывают только прошлое состояние и не заменяют текущие пять гейтов Design OS, ручные проверки [qa.md](qa.md) и прод-смок из блока 8 ([ADR-008](../adr/site/ADR-008-quality-gates.md)).
+До снятия старого каркаса существовали Python-тесты `site/tests/test_contact.py` и Playwright-сценарий `site/e2e/form.spec.ts`; они удалены вместе с каталогом `site/` 2026-12-09. Названия тестов в записях аудита от 2026-10-29 описывают только прошлое состояние и не заменяют текущие пять гейтов Design OS, ручные проверки [qa.md](qa.md) и прод-смок из блока 8 ([ADR-008](../adr/site/adr008-quality-gates.md)).

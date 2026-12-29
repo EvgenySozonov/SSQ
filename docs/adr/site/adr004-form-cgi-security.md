@@ -1,12 +1,12 @@
 # ADR-004: Безопасность CGI-формы — 4 закрытых риска
 
-- **Статус**: Superseded → [ADR-012](ADR-012-vercel-hosting.md) (2026-12-22: CGI-контур закрывается; риски переосмысляются под внешний сервис форм)
+- **Статус**: Superseded → [ADR-012](adr012-vercel-hosting.md) (2026-12-22: CGI-контур закрывается; риски переосмысляются под внешний сервис форм)
 - **Дата**: 2026-10-29
 
 ## Контекст
 
 Аудит рисков (CONCERNS.md, 2026-10-29) выявил 4 открытых риска формы заявок
-[ADR-002](ADR-002-form-cgi-python-telegram.md). Решения владельца «по одному
+[ADR-002](adr002-form-cgi-python-telegram.md). Решения владельца «по одному
 вопросу», синхронно в спеке §6.2, скилле ssq-form-cgi и коде.
 
 ## Решение
@@ -28,4 +28,4 @@
 
 - Статус каждого риска — [security-checklist.md](../../common/security-checklist.md) блок 7.
 - Перед каждым выкатом — claude-security:scan; CONFIRMED-находки блокируют
-  ([ADR-008](ADR-008-quality-gates.md)).
+  ([ADR-008](adr008-quality-gates.md)).

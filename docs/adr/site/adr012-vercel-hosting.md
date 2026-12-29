@@ -1,12 +1,12 @@
 # ADR-012: Хостинг Vercel вместо Beget; форма — внешний сервис
 
-- **Статус**: Accepted; **в части выбора доставки формы superseded** → [ADR-013](ADR-013-form-vercel-function-telegram.md) (2026-12-24)
+- **Статус**: Accepted; **в части выбора доставки формы superseded** → [ADR-013](adr013-form-vercel-function-telegram.md) (2026-12-24)
 - **Дата**: 2026-12-22
-- **Supersedes**: [ADR-001](ADR-001-beget-hosting-rsync-deploy.md) (хостинг Beget + rsync-деплой), [ADR-002](ADR-002-form-cgi-python-telegram.md) (доставка заявок через CGI), [ADR-004](ADR-004-form-cgi-security.md) (безопасность CGI)
+- **Supersedes**: [ADR-001](adr001-beget-hosting-rsync-deploy.md) (хостинг Beget + rsync-деплой), [ADR-002](adr002-form-cgi-python-telegram.md) (доставка заявок через CGI), [ADR-004](adr004-form-cgi-security.md) (безопасность CGI)
 
 ## Контекст
 
-Сайт — многостраничная статика `www/` без сборки ([ADR-003](ADR-003-static-website-no-build.md)).
+Сайт — многостраничная статика `www/` без сборки ([ADR-003](adr003-static-website-no-build.md)).
 Решение от 2026-12-22 владельца: Beget Shared не устраивает, и уход обусловлен
 тремя факторами одновременно:
 
@@ -27,11 +27,11 @@
 - rsync-деплой и CGI-контур закрываются; скилл ssq-deploy-beget и CGI-часть
   ssq-form-cgi подлежат переработке (правило docs-truth — синхронно с ADR).
 - **Форма заявок**: JS-отправка на внешний сервис форм; выбор конкретного
-  сервиса — при реализации. **Реализовано иначе** — см. [ADR-013](ADR-013-form-vercel-function-telegram.md):
+  сервиса — при реализации. **Реализовано иначе** — см. [ADR-013](adr013-form-vercel-function-telegram.md):
   серверная функция Vercel [api/contact.js](../../../www/api/contact.js) → Telegram Bot API (сравнение cost/юрисдикция/интеграция). Отправка в
   Telegram сохраняется как требование к уведомлениям (см. Последствия).
 - Секреты формы: токен/ключи — в настройках Vercel (env) и/или внешнего
-  сервиса, вне git ([ADR-007](ADR-007-agent-permissions.md)).
+  сервиса, вне git ([ADR-007](adr007-agent-permissions.md)).
 
 ## Последствия
 
@@ -40,7 +40,7 @@
 - Приём заявок через CGI прекращается: контактная форма на `/contacts/` и
   CTA-формы переключаются на внешний сервис в рамках отдельной задачи
   переезда; на окно переезда форма может быть недоступна.
-- Honeypot/rate-limit/Origin-контроль [ADR-004](ADR-004-form-cgi-security.md)
+- Honeypot/rate-limit/Origin-контроль [ADR-004](adr004-form-cgi-security.md)
   переосмысляются под выбранный сервис форм при реализации.
 - Секреты из `~/.env-ssq` на Beget перестают использоваться; Telegram-токен
   переезжает в новый контур доставки.

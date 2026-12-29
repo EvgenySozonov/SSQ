@@ -8,7 +8,7 @@
 После выноса токенов в www/styles/tokens.css (2026-12-10) владелец заказал
 «полный индустриальный стек»; из трёх режимов выбран учебный (агент-первый и
 enterprise отклонены). Дизайн-док:
-[specs/2026-12-11-design-os-design.md](../../site/specs/2026-12-11-design-os-design.md).
+[specs/spec002-design-os-design.md](../../site/specs/spec002-design-os-design.md).
 
 ## Решение
 

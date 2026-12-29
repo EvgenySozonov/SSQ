@@ -5,16 +5,16 @@
 
 ## Контекст
 
-- Сайт — статика без сборки ([ADR-003](../site/ADR-003-static-website-no-build.md)), деплой на Vercel ([ADR-012](../site/ADR-012-vercel-hosting.md)); единственный серверный код — функция формы ([ADR-013](../site/ADR-013-form-vercel-function-telegram.md)).
+- Сайт — статика без сборки ([ADR-003](../site/adr003-static-website-no-build.md)), деплой на Vercel ([ADR-012](../site/adr012-vercel-hosting.md)); единственный серверный код — функция формы ([ADR-013](../site/adr013-form-vercel-function-telegram.md)).
 - Контур — Node.js + PostgreSQL, два фронта: внутренний кабинет сотрудников и личный кабинет клиента.
-- [ADR-009](../site/ADR-009-react-postponed.md) требует названной причины для появления UI-фреймворка.
+- [ADR-009](../site/adr009-react-postponed.md) требует названной причины для появления UI-фреймворка.
 - Группировка артефактов документации — `common / site / platform` ([docs/README.md](../../README.md)).
 
 ## Решение
 
 - **Репозиторий `SSQ-site`** — только сайт: `www/` (статика, без сборки), `design-os/`, `docs/`. Сборки нет.
 - **Репозиторий `ssq-platform`** — операционный контур, npm workspaces (примечание 2026-12-28: pnpm не применяется — в репозитории `package-lock.json` и npm-скрипты):
-  - `apps/api` — backend (см. [ADR-014](ADR-014-operational-monolith.md));
+  - `apps/api` — backend (см. [ADR-014](adr014-operational-monolith.md));
   - `apps/admin` — внутренний кабинет сотрудников (React + Vite);
   - `apps/portal` — личный кабинет клиента (React + Vite);
   - `packages/contracts` — OpenAPI и сгенерированные TS-типы;

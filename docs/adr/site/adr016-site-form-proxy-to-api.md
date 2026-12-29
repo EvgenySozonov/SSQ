@@ -2,12 +2,12 @@
 
 - **Статус**: Accepted
 - **Дата**: 2026-12-25
-- **Связано**: [ADR-013](ADR-013-form-vercel-function-telegram.md) (уточняется, не отменяется), [ADR-014](../platform/ADR-014-operational-monolith.md), [ADR-015](../platform/ADR-015-two-repos-three-deploys.md)
+- **Связано**: [ADR-013](adr013-form-vercel-function-telegram.md) (уточняется, не отменяется), [ADR-014](../platform/adr014-operational-monolith.md), [ADR-015](../platform/adr015-two-repos-three-deploys.md)
 
 ## Контекст
 
-- Появился операционный контур ([ADR-015](../platform/ADR-015-two-repos-three-deploys.md)): заявка должна становиться записью в БД, а не только сообщением в Telegram — иначе воронка, клиенты и проекты строятся на ручном переносе.
-- Сайт — статика на Vercel; функция [`www/api/contact.js`](../../../www/api/contact.js) уже принимает форму, валидирует, отсекает ботов и шлёт в Telegram ([ADR-013](ADR-013-form-vercel-function-telegram.md)).
+- Появился операционный контур ([ADR-015](../platform/adr015-two-repos-three-deploys.md)): заявка должна становиться записью в БД, а не только сообщением в Telegram — иначе воронка, клиенты и проекты строятся на ручном переносе.
+- Сайт — статика на Vercel; функция [`www/api/contact.js`](../../../www/api/contact.js) уже принимает форму, валидирует, отсекает ботов и шлёт в Telegram ([ADR-013](adr013-form-vercel-function-telegram.md)).
 - Контур живёт на внешнем сервере, сайт — на Vercel: браузерный прямой POST на `api.` потребовал бы CORS, публичного API и отказа от текущего Origin-гейта.
 
 ## Решение

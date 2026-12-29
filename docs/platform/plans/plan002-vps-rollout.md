@@ -1,14 +1,16 @@
 # Выкат контура на VPS — API и PostgreSQL. План реализации
 
+**Дата:** 2026-12-28
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** API контура и PostgreSQL работают на VPS Beget по `https://api.smart-square.ru` с TLS, автоматическим деплоем из GitHub Actions, откатом по тегу и ежедневным бэкапом. Кабинет и ЛК в этот заход не выкатываются.
 
-**Architecture:** Docker Compose (`caddy`, `api`, `postgres`) на одном сервере; образ API собирается в GitHub Actions и публикуется в GHCR; деплой — SSH-ключом с forced command. Рамки — [ADR-017](../../adr/platform/ADR-017-vps-docker-deploy.md), [ADR-014](../../adr/platform/ADR-014-operational-monolith.md), [ADR-015](../../adr/platform/ADR-015-two-repos-three-deploys.md), [ADR-016](../../adr/site/ADR-016-site-form-proxy-to-api.md).
+**Architecture:** Docker Compose (`caddy`, `api`, `postgres`) на одном сервере; образ API собирается в GitHub Actions и публикуется в GHCR; деплой — SSH-ключом с forced command. Рамки — [ADR-017](../../adr/platform/adr017-vps-docker-deploy.md), [ADR-014](../../adr/platform/adr014-operational-monolith.md), [ADR-015](../../adr/platform/adr015-two-repos-three-deploys.md), [ADR-016](../../adr/site/adr016-site-form-proxy-to-api.md).
 
 **Tech Stack:** Ubuntu 26.04 LTS, Docker Engine + Compose v2, Caddy 2, Node.js 24, PostgreSQL 18, GitHub Actions, GHCR, rclone (S3 Beget).
 
-**Spec:** [2026-12-25-platform-design.md](../specs/2026-12-25-platform-design.md) (п. 10–11), [ADR-017](../../adr/platform/ADR-017-vps-docker-deploy.md).
+**Spec:** [spec001-platform-design.md](../specs/spec001-platform-design.md) (п. 10–11), [ADR-017](../../adr/platform/adr017-vps-docker-deploy.md).
 
 ## Global Constraints
 
@@ -124,7 +126,7 @@
 
 - [ ] **Step 1:** `systemctl enable --now ssq-backup.timer`; ручной прогон `backup.sh`, в `/var/backups/ssq` появился dump.
 - [ ] **Step 2:** `pg_restore --list` на дампе; восстановление в контейнер `postgres-test` (порт не публикуется) — таблицы на месте.
-- [ ] **Step 3:** Offsite: rclone-remote `s3:beget-ssq` с ключами Beget S3 (только в `/root/.config/rclone/rclone.conf`, 600); проверка `rclone ls s3:beget-ssq/backups/`. **Отложено до конца разработки** (решение владельца 2026-12-29) — долг 1 в [ADR-017](../../adr/platform/ADR-017-vps-docker-deploy.md); там же endpoint, регион и порядок возобновления.
+- [ ] **Step 3:** Offsite: rclone-remote `s3:beget-ssq` с ключами Beget S3 (только в `/root/.config/rclone/rclone.conf`, 600); проверка `rclone ls s3:beget-ssq/backups/`. **Отложено до конца разработки** (решение владельца 2026-12-29) — долг 1 в [ADR-017](../../adr/platform/adr017-vps-docker-deploy.md); там же endpoint, регион и порядок возобновления.
 
 ### Task 8: Переключение формы сайта
 
@@ -132,12 +134,12 @@
 
 - [ ] **Step 1:** Vercel (Production): `SSQ_API_URL=https://api.smart-square.ru`, `SITE_KEY` = значение из `/opt/ssq/.env`; redeploy.
 - [ ] **Step 2:** Сквозной сценарий: отправка формы на `smart-square.ru` → `201`; заявка в БД; уведомление в Telegram; повторная отправка без согласия ПДн → `400`, в БД ничего не появилось.
-- [ ] **Step 3:** Проверка резерва: временно `SSQ_API_URL` указывает на несуществующий хост → ответ формы успешен, сообщение в Telegram пришло (поведение [ADR-016](../../adr/site/ADR-016-site-form-proxy-to-api.md)); вернуть значение.
+- [ ] **Step 3:** Проверка резерва: временно `SSQ_API_URL` указывает на несуществующий хост → ответ формы успешен, сообщение в Telegram пришло (поведение [ADR-016](../../adr/site/adr016-site-form-proxy-to-api.md)); вернуть значение.
 
 ### Task 9: Документация и память
 
 **Files:**
-- Modify: [ADR-017](../../adr/platform/ADR-017-vps-docker-deploy.md) (статус → Accepted), [docs/adr/platform/README.md](../../adr/platform/README.md), [docs/platform/plans/README.md](README.md), [2026-12-25-platform-design.md](../specs/2026-12-25-platform-design.md) (п. 11 — пометить superseded: Caddy вместо nginx, домен `smart-square.ru`; п. 12.6 — закрыт), [ADR-015](../../adr/platform/ADR-015-two-repos-three-deploys.md) (npm workspaces вместо pnpm), [ADR-014](../../adr/platform/ADR-014-operational-monolith.md) (зафиксировать известное расхождение: воркер outbox живёт в процессе API, отдельный процесс — не сделано), [docs/common/memory.md](../../common/memory.md), README репозитория контура (как выкатить, откатить, восстановить)
+- Modify: [ADR-017](../../adr/platform/adr017-vps-docker-deploy.md) (статус → Accepted), [docs/adr/platform/README.md](../../adr/platform/README.md), [docs/platform/plans/README.md](README.md), [spec001-platform-design.md](../specs/spec001-platform-design.md) (п. 11 — пометить superseded: Caddy вместо nginx, домен `smart-square.ru`; п. 12.6 — закрыт), [ADR-015](../../adr/platform/adr015-two-repos-three-deploys.md) (npm workspaces вместо pnpm), [ADR-014](../../adr/platform/adr014-operational-monolith.md) (зафиксировать известное расхождение: воркер outbox живёт в процессе API, отдельный процесс — не сделано), [docs/common/memory.md](../../common/memory.md), README репозитория контура (как выкатить, откатить, восстановить)
 - Create: запись в [docs/common/memory.md](../../common/memory.md)
 
 - [ ] **Step 1:** ADR-017 — статус Accepted; указатель в [docs/adr/platform/README.md](../../adr/platform/README.md).

@@ -9,7 +9,7 @@
 
 Направления и услуги — существующие и связанные статические маршруты
 `/services/<направление>/<услуга>/` на каркасе `www/` без сборки
-([ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md)). Скоуп:
+([ADR-003](../../../docs/adr/site/adr003-static-website-no-build.md)). Скоуп:
 
 - **Выравнивание 11 страниц** (9 услуг + 2 посадочных направления + обзор
   `/services/`) к эталону паттернов — форма к эталону, содержимое сохраняется.
@@ -78,9 +78,9 @@
 **Downstream agents MUST read these before planning or implementing.**
 
 ### Каркас и решения
-- `docs/adr/ADR-003-static-website-no-build.md` — статика `www/`, правка файла = правка сайта, расширение вручную
-- `docs/adr/ADR-008-quality-gates.md` — пять гейтов Design OS + ручной слой приёмки
-- `docs/adr/ADR-005-design-system-ayocin.md` — тема AYOCIN, канон дизайн-системы
+- `docs/adr/site/adr003-static-website-no-build.md` — статика `www/`, правка файла = правка сайта, расширение вручную
+- `docs/adr/site/adr008-quality-gates.md` — пять гейтов Design OS + ручной слой приёмки
+- `docs/adr/site/adr005-design-system-ayocin.md` — тема AYOCIN, канон дизайн-системы
 - `docs/how-site-works.md` — удалён 2026-12-19; карта URL↔файл — README
   (секция «Карта URL↔файл», генерируется `site-map-build.cjs`), не процедура
 

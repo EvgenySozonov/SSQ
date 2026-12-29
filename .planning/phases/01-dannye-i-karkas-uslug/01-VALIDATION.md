@@ -23,7 +23,7 @@ created: "2026-12-21"
 
 | Property | Value |
 |----------|-------|
-| **Framework** | Нет unit-фреймворка: 5 python-линтеров Design OS + node-хелперы + grep-свёрки (vitest/автотесты сняты с Astro, [ADR-008](../../../docs/adr/ADR-008-quality-gates.md)) |
+| **Framework** | Нет unit-фреймворка: 5 python-линтеров Design OS + node-хелперы + grep-свёрки (vitest/автотесты сняты с Astro, [ADR-008](../../../docs/adr/site/adr008-quality-gates.md)) |
 | **Config file** | design-os/package.json (`lint`), os.json (anatomy); нового конфига не требуется |
 | **Quick run command** | `cd design-os && npm run lint` |
 | **Full suite command** | `cd design-os && npm run lint` + `node .claude/helpers/site-map-build.cjs --check` + линкер HREF + `node .claude/helpers/md-link-check.cjs <файл>` + grep-свёрки цен |

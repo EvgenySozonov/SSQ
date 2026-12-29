@@ -33,7 +33,7 @@ description: "Дизайн-система SSQ (тема AYOCIN) и Design OS: д
 ## Гейты после правок
 
 - страницы открываются локально (`cd www && python3 -m http.server 8000`);
-- `cd design-os && npm run lint` — пять гейтов Design OS зелёные ([ADR-008](../../../docs/adr/site/ADR-008-quality-gates.md));
+- `cd design-os && npm run lint` — пять гейтов Design OS зелёные ([ADR-008](../../../docs/adr/site/adr008-quality-gates.md));
 - чек-лист [docs/common/qa.md](../../../docs/common/qa.md): 400px без h-скролла,
   `prefers-reduced-motion`, ссылки живые;
 - правки формы — чек-лист «Форма» из qa.md целиком.

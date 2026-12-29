@@ -78,10 +78,10 @@
 - [docs/design-system/patterns.md](../../../docs/design-system/patterns.md) — эталон секций (canonical)
 - [.planning/ROADMAP.md](../../ROADMAP.md) — Phase 2 SC-1…4 (канон структуры, «Работы/Отзывы скрыты»)
 - [01-CONTEXT.md](../01-dannye-i-karkas-uslug/01-CONTEXT.md) — контекст Phase 1 (правило цен, содержимого)
-- [ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md) — статический каркас
-- [ADR-005](../../../docs/adr/ADR-005-design-system-ayocin.md) — тема AYOCIN
-- [ADR-006](../../../docs/adr/ADR-006-design-os.md) — токены + 5 линтеров
-- [ADR-008](../../../docs/adr/ADR-008-quality-gates.md) — гейты + ручной слой приёмки
+- [ADR-003](../../../docs/adr/site/adr003-static-website-no-build.md) — статический каркас
+- [ADR-005](../../../docs/adr/site/adr005-design-system-ayocin.md) — тема AYOCIN
+- [ADR-006](../../../docs/adr/site/adr006-design-os.md) — токены + 5 линтеров
+- [ADR-008](../../../docs/adr/site/adr008-quality-gates.md) — гейты + ручной слой приёмки
 - [docs/memory.md](../../../docs/memory.md) — честный копирайтинг (средний уровень достоверности)
 - [.planning/WINDOWS.md](../../WINDOWS.md) — cross-wave ledger (WR-01, deferred наблюдения)
 - [.planning/REQUIREMENTS.md](../../REQUIREMENTS.md) — REQ-premium-positioning scope

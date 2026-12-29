@@ -2,7 +2,7 @@
 
 ## Overview
 
-Каркас v1.0 переписан под статический сайт в `www/` без сборки ([ADR-003](../docs/adr/ADR-003-static-website-no-build.md), карта — README секция «Карта URL↔файл»); прежний Astro-план фаз 1–4 частично исполнен и затем снят вместе с каркасом — его планы Phase 1 сохранены ниже как executed history, но сама фаза не принята: acceptance двух требований остаётся открытым и требует перепланирования. Дальше: перепланирование Phase 1 под ручное HTML-расширение, затем премиальная главная/страницы релиза на теме AYOCIN ([ADR-005](../docs/adr/ADR-005-design-system-ayocin.md)), затем правовой гейт 152-ФЗ и rsync-выкат ([ADR-001](../docs/adr/ADR-001-beget-hosting-rsync-deploy.md)) с реальной доставкой заявок в Telegram. Калькулятор, фильтр портфолио, фото и блог остаются за пределами v1.0 как будущие фазы (без React-инфраструктуры — DEC-react-deferred).
+Каркас v1.0 переписан под статический сайт в `www/` без сборки ([ADR-003](../docs/adr/site/adr003-static-website-no-build.md), карта — README секция «Карта URL↔файл»); прежний Astro-план фаз 1–4 частично исполнен и затем снят вместе с каркасом — его планы Phase 1 сохранены ниже как executed history, но сама фаза не принята: acceptance двух требований остаётся открытым и требует перепланирования. Дальше: перепланирование Phase 1 под ручное HTML-расширение, затем премиальная главная/страницы релиза на теме AYOCIN ([ADR-005](../docs/adr/site/adr005-design-system-ayocin.md)), затем правовой гейт 152-ФЗ и rsync-выкат ([ADR-001](../docs/adr/site/adr001-beget-hosting-rsync-deploy.md)) с реальной доставкой заявок в Telegram. Калькулятор, фильтр портфолио, фото и блог остаются за пределами v1.0 как будущие фазы (без React-инфраструктуры — DEC-react-deferred).
 
 ## Phases
 
@@ -18,14 +18,14 @@
 ## Phase Details
 
 ### Phase 1: Данные и каркас услуг
-**Goal**: Направления и услуги — существующие и связанные статические маршруты `/services/<направление>/<услуга>/`; добавление третьего направления — документированная ручная процедура, ноль «каркаса» (сборки нет — [ADR-003](../docs/adr/ADR-003-static-website-no-build.md)).
+**Goal**: Направления и услуги — существующие и связанные статические маршруты `/services/<направление>/<услуга>/`; добавление третьего направления — документированная ручная процедура, ноль «каркаса» (сборки нет — [ADR-003](../docs/adr/site/adr003-static-website-no-build.md)).
 **Depends on**: текущие 16 страниц `www/` (реализация ниже под Astro снята; acceptance в текущем каркасе не закрыт)
 **Requirements**: REQ-services-lines-hierarchy, REQ-growth-extensibility ([.planning/REQUIREMENTS.md](REQUIREMENTS.md))
 **Success Criteria** (what must be TRUE):
   1. `/services/` ведёт на посадочные обоих направлений; каждое посадочное — на все свои страницы услуг; битых внутренних ссылок нет (линкер).
   2. Процедура добавления направления описана в скилле [ssq-add-service-content](../.claude/skills/ssq-add-service-content/SKILL.md) (страницы по образцам, карточки, цены «по смете», карта) и воспроизводима.
   3. UAT по [docs/test-case.md](../docs/test-case.md) пройден для страниц услуг текущей реализации (не унаследован от Astro-планов).
-**Progress**: 3/3 планов исполнено (Astro-каркас, снят) — `Awaiting UAT / superseded implementation`; фаза не принята, перепланирование после [ADR-003](../docs/adr/ADR-003-static-website-no-build.md) — спланировано 2026-12-21: 5 новых планов (01-04…01-08, ниже).
+**Progress**: 3/3 планов исполнено (Astro-каркас, снят) — `Awaiting UAT / superseded implementation`; фаза не принята, перепланирование после [ADR-003](../docs/adr/site/adr003-static-website-no-build.md) — спланировано 2026-12-21: 5 новых планов (01-04…01-08, ниже).
 
 Plans (executed history — не отмечать принятой):
 **Wave 1**
@@ -98,7 +98,7 @@ Plans:
 Plans:
 - [ ] 04-01: TBD
 
-**Примечания**: Действия владельца, без которых фаза не стартует: реквизиты ИП и реальные контакты, токены Telegram-бота, включение CGI в панели Beget, DNS/301 smart-sq.ru. Контракт CGI — [ADR-002](../docs/adr/ADR-002-form-cgi-python-telegram.md), безопасность — [ADR-004](../docs/adr/ADR-004-form-cgi-security.md).
+**Примечания**: Действия владельца, без которых фаза не стартует: реквизиты ИП и реальные контакты, токены Telegram-бота, включение CGI в панели Beget, DNS/301 smart-sq.ru. Контракт CGI — [ADR-002](../docs/adr/site/adr002-form-cgi-python-telegram.md), безопасность — [ADR-004](../docs/adr/site/adr004-form-cgi-security.md).
 
 ## Progress
 
