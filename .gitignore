@@ -9,7 +9,7 @@
 .env-ssq
 
 # python bytecode артефакты CGI
-www/cgi-bin/__pycache__/
+ssq-site/www/cgi-bin/__pycache__/
 tmp/
 # Structurizr Lite runtime artifacts
 /docs/architecture/site/c4/.structurizr/
@@ -27,10 +27,10 @@ task1-acceptance.png
 .hallmark/
 
 # Design OS (учебный стек, dev-only)
-design-os/node_modules/
-design-os/build/
-design-os/storybook-static/
-design-os/storybook-dev.log
+ssq-site/design-os/node_modules/
+ssq-site/design-os/build/
+ssq-site/design-os/storybook-static/
+ssq-site/design-os/storybook-dev.log
 # транслированный код TDD-раннера product-plan (ADR-011)
 .build-tmp/
 # vercel link (проект ssq-site-www); .env/.env-ssq уже закрыты выше

@@ -9,17 +9,21 @@
 ## Текущая структура
 
 ```text
-www/                     # прод: 16 HTML-страниц + styles/ + images/ + cgi-bin/
-example/                 # одностраничный референс-макет (read-only, не деплоится)
-design-os/               # Design OS: DTCG-токены, Style Dictionary, линтеры, Storybook, governance
-docs/                    # PRD, qa, security-checklist, test-case, ux-patterns, adr/, design-system/, architecture/c4/
+ssq-site/www/            # прод: 16 HTML-страниц + styles/ + images/ + api/
+ssq-site/example/        # одностраничный референс-макет (read-only, не деплоится)
+ssq-site/design-os/      # Design OS: DTCG-токены, Style Dictionary, линтеры, Storybook, governance
+ssq-site/tools/          # telegram-check.cjs и прочие скрипты сайта
+ssq-site/tests/          # тесты формы (contact.test.cjs)
+platform/                # контур: apps/ (api, admin), packages/, infra/ (Docker, деплой)
+docs/                    # документация обоих продуктов: common/, site/, platform/, adr/, architecture/
 .claude/                 # правила (.claude/rules), скиллы, hooks, helpers, settings
 .planning/               # GSD: PROJECT/REQUIREMENTS/ROADMAP/STATE, codebase/ (эта карта), phases/, archive/
 .trail/                  # граф кода (cache/generated) и learnings (immutable past: не редактировать)
 ```
 
 Полная карта URL↔файл — [README.md](../../README.md) (секция «Карта URL↔файл»); решения —
-[docs/adr](../../docs/adr/) (ADR-001…010).
+[docs/adr](../../docs/adr/) (ADR-001…019; монорепо — [ADR-019](../../docs/adr/common/adr019-monorepo-ssq.md)).
+Снапшот соответствует монорепо с 2026-12-31.
 
 ## Что где описано
 
@@ -28,6 +32,6 @@ docs/                    # PRD, qa, security-checklist, test-case, ux-patterns, 
 | Карта сайта | секция «Карта URL↔файл» [README.md](../../README.md); форма — скилл ssq-form-cgi; деплой — скилл ssq-deploy-beget |
 | Продукт, аудитория, структура услуг | [docs/common/product.md](../../docs/common/product.md) |
 | Дизайн-система AYOCIN | [docs/common/design-system/index.md](../../docs/common/design-system/index.md) |
-| Design OS (токены, гейты) | [design-os/README.md](../../design-os/README.md) |
+| Design OS (токены, гейты) | [ssq-site/design-os/README.md](../../ssq-site/design-os/README.md) |
 | C4-модель | [docs/architecture/site/c4/README.md](../../docs/architecture/site/c4/README.md) |
 | Форма/CGI контракт | [.claude/skills/ssq-form-cgi/SKILL.md](../../.claude/skills/ssq-form-cgi/SKILL.md) |

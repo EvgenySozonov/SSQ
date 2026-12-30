@@ -6,7 +6,7 @@
 
 **Telegram Bot API (единственная внешняя интеграция):**
 - Назначение: доставка заявок с `/contacts/` в чат компании
-- Реализация: [www/api/contact.js](../../www/api/contact.js) — функция Vercel: заявка уходит в
+- Реализация: [ssq-site/www/api/contact.js](../../ssq-site/www/api/contact.js) — функция Vercel: заявка уходит в
   `POST /v1/leads` контура (заголовок `X-Site-Key`, таймаут 5 с), при отказе — в
   Telegram Bot API `sendMessage` резервным каналом ([ADR-016](../../docs/adr/site/adr016-site-form-proxy-to-api.md))
 - Auth: Vercel Environment Variables — `SSQ_API_URL`, `SITE_KEY` (контур),
@@ -17,7 +17,7 @@
   ошибке Telegram. Honeypot заполнен → маскированный 200 `{ok:true}` без доставки; лимит/валидация →
   400 `{ok:false, error}`; чужой Origin → 403; оба канала отказали → 502 `{ok:false}` ([ADR-004](../../docs/adr/site/adr004-form-cgi-security.md), [skill ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md))
 
-Клиент: инлайн-скрипт в [www/contacts/index.html](../../www/contacts/index.html) — `fetch(data-endpoint)`.
+Клиент: инлайн-скрипт в [ssq-site/www/contacts/index.html](../../ssq-site/www/contacts/index.html) — `fetch(data-endpoint)`.
 
 ## Data Storage
 
@@ -55,6 +55,6 @@
 ## Webhooks & Callbacks
 
 **Incoming:** `POST /api/contact` — функция Vercel
-([www/api/contact.js](../../www/api/contact.js), [ADR-013](../../docs/adr/site/adr013-form-vercel-function-telegram.md));
+([ssq-site/www/api/contact.js](../../ssq-site/www/api/contact.js), [ADR-013](../../docs/adr/site/adr013-form-vercel-function-telegram.md));
 CGI на Beget снят ([ADR-012](../../docs/adr/site/adr012-vercel-hosting.md))
 **Outgoing:** только Telegram Bot API sendMessage

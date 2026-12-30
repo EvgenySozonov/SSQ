@@ -2,7 +2,7 @@
 
 **Назначение:** единая карта фактического пути пользователя по 16 статическим HTML-страницам — экраны, рёбра переходов, состояния формы и разрывы пути. Актуальная карта URL ↔ файл — секция «Карта URL↔файл» [README.md](../../README.md); маршруты/каркас — [adr/adr003-static-website-no-build.md](../adr/site/adr003-static-website-no-build.md).
 
-**Скоп документа — флоу и состояния.** Каталог UI-паттернов не здесь: токены — [www/styles/tokens.css](../../www/styles/tokens.css), дизайн-система AYOCIN — [design-system/index.md](design-system/index.md).
+**Скоп документа — флоу и состояния.** Каталог UI-паттернов не здесь: токены — [ssq-site/www/styles/tokens.css](../../ssq-site/www/styles/tokens.css), дизайн-система AYOCIN — [design-system/index.md](design-system/index.md).
 
 **Канон — не здесь.** Документ описывает фактическое поведение кода и помечает планы ⏳. Канонические источники:
 
@@ -22,8 +22,8 @@
 |---|---|---|
 | Добавлен/удалён маршрут | § Экраны + § Рёбра переходов | `find www -name "index.html" | sort` |
 | Правка хедера/футера/меню | § Рёбра переходов | `grep -rn "href" www --include=index.html` + гейт `lint-parity` |
-| Правка формы или [api/contact.js](../../www/api/contact.js) | § Состояния формы — только ссылка на контракт, без его дублирования | [qa.md](qa.md), «Форма» + [security-checklist.md](security-checklist.md) |
-| Добавлена/удалена страница услуги | § Экраны + § Путь заявки | `find www/services -name "index.html" | sort` |
+| Правка формы или [api/contact.js](../../ssq-site/www/api/contact.js) | § Состояния формы — только ссылка на контракт, без его дублирования | [qa.md](qa.md), «Форма» + [security-checklist.md](security-checklist.md) |
+| Добавлена/удалена страница услуги | § Экраны + § Путь заявки | `find ssq-site/www/services -name "index.html" | sort` |
 | `/portfolio/` встроен в навигацию | § Путь заявки + § Разрывы | `grep -rn 'href="/portfolio/"' www --include=index.html` |
 | Смена темы/токенов | Сюда не заносить — только [design-system/index.md](design-system/index.md) | [design-system/tokens.md](design-system/tokens.md) |
 
@@ -51,14 +51,14 @@ graph LR
 
 | Маршрут | Статус | Файл | Вход через |
 |---|---|---|---|
-| `/` | есть | [www/index.html](../../www/index.html) | логотип любой страницы, прямой URL |
-| `/services/` | есть | [www/services/index.html](../../www/services/index.html) | хедер/футер, главная |
-| `/services/elektromontazh/` | есть | [www/services/elektromontazh/index.html](../../www/services/elektromontazh/index.html) | `/services/`, главная, пять страниц услуг направления |
-| `/services/umniy-dom/` | есть | [www/services/umniy-dom/index.html](../../www/services/umniy-dom/index.html) | `/services/`, главная, четыре страницы услуг направления |
-| `/services/<направление>/<услуга>/` | 9 страниц есть | 5 файлов в [www/services/elektromontazh/](../../www/services/elektromontazh) и 4 в [www/services/umniy-dom/](../../www/services/umniy-dom) | заголовки услуг на странице направления, прямой URL |
-| `/contacts/` | есть | [www/contacts/index.html](../../www/contacts/index.html) | хедер/футер, CTA главной, направлений и услуг |
-| `/portfolio/` | есть, осознанно вне навигации | [www/portfolio/index.html](../../www/portfolio/index.html) | только прямой URL; `noindex, nofollow` |
-| `/legal/privacy/` | есть; реквизиты и срок хранения ⏳ | [www/legal/privacy/index.html](../../www/legal/privacy/index.html) | футер и согласие в форме |
+| `/` | есть | [ssq-site/www/index.html](../../ssq-site/www/index.html) | логотип любой страницы, прямой URL |
+| `/services/` | есть | [ssq-site/www/services/index.html](../../ssq-site/www/services/index.html) | хедер/футер, главная |
+| `/services/elektromontazh/` | есть | [ssq-site/www/services/elektromontazh/index.html](../../ssq-site/www/services/elektromontazh/index.html) | `/services/`, главная, пять страниц услуг направления |
+| `/services/umniy-dom/` | есть | [ssq-site/www/services/umniy-dom/index.html](../../ssq-site/www/services/umniy-dom/index.html) | `/services/`, главная, четыре страницы услуг направления |
+| `/services/<направление>/<услуга>/` | 9 страниц есть | 5 файлов в [ssq-site/www/services/elektromontazh/](../../ssq-site/www/services/elektromontazh) и 4 в [ssq-site/www/services/umniy-dom/](../../ssq-site/www/services/umniy-dom) | заголовки услуг на странице направления, прямой URL |
+| `/contacts/` | есть | [ssq-site/www/contacts/index.html](../../ssq-site/www/contacts/index.html) | хедер/футер, CTA главной, направлений и услуг |
+| `/portfolio/` | есть, осознанно вне навигации | [ssq-site/www/portfolio/index.html](../../ssq-site/www/portfolio/index.html) | только прямой URL; `noindex, nofollow` |
+| `/legal/privacy/` | есть; реквизиты и срок хранения ⏳ | [ssq-site/www/legal/privacy/index.html](../../ssq-site/www/legal/privacy/index.html) | футер и согласие в форме |
 | 404 | отсутствует | — | неверные URL обрабатывает хостинг без отдельной страницы сайта |
 
 ## Рёбра переходов
@@ -69,18 +69,18 @@ graph LR
 |---|---|---|
 | Хедер любой страницы | логотип → `/`; «Услуги» → `/services/`; «Контакты» и CTA → `/contacts/`; телефон → `tel:` | общий хедер в каждом из 16 HTML |
 | Футер любой страницы | `/services/`, `/contacts/`, `/legal/privacy/` | общий футер в каждом из 16 HTML |
-| Главная | `/contacts/`, `/services/`, обе страницы направлений, `tel:` | [www/index.html](../../www/index.html) |
-| `/services/` | обе страницы направлений | [www/services/index.html](../../www/services/index.html) |
-| Страница направления | якоря услуг, отдельные страницы услуг, `/contacts/` | [Электромонтаж](../../www/services/elektromontazh/index.html), [Умный дом](../../www/services/umniy-dom/index.html) |
-| Страница услуги | родительское направление через «Все услуги направления»; `/contacts/` через CTA | пример: [razvodka-elektriki/index.html](../../www/services/elektromontazh/razvodka-elektriki/index.html) |
-| `/contacts/` | `tel:`, `/legal/privacy/` из чекбокса согласия | [www/contacts/index.html](../../www/contacts/index.html) |
-| `/portfolio/` | стандартные хедер/футер; отдельных кейсов и фильтра нет | [www/portfolio/index.html](../../www/portfolio/index.html) |
+| Главная | `/contacts/`, `/services/`, обе страницы направлений, `tel:` | [ssq-site/www/index.html](../../ssq-site/www/index.html) |
+| `/services/` | обе страницы направлений | [ssq-site/www/services/index.html](../../ssq-site/www/services/index.html) |
+| Страница направления | якоря услуг, отдельные страницы услуг, `/contacts/` | [Электромонтаж](../../ssq-site/www/services/elektromontazh/index.html), [Умный дом](../../ssq-site/www/services/umniy-dom/index.html) |
+| Страница услуги | родительское направление через «Все услуги направления»; `/contacts/` через CTA | пример: [razvodka-elektriki/index.html](../../ssq-site/www/services/elektromontazh/razvodka-elektriki/index.html) |
+| `/contacts/` | `tel:`, `/legal/privacy/` из чекбокса согласия | [ssq-site/www/contacts/index.html](../../ssq-site/www/contacts/index.html) |
+| `/portfolio/` | стандартные хедер/футер; отдельных кейсов и фильтра нет | [ssq-site/www/portfolio/index.html](../../ssq-site/www/portfolio/index.html) |
 
 Проверка осознанной сироты: `grep -rn 'href="/portfolio/"' www --include=index.html` — ожидаемо пусто.
 
 ## Состояния формы заявки
 
-Реализация — форма и инлайн-`<script>` в [www/contacts/index.html](../../www/contacts/index.html):1-2. Контракт полей, honeypot, rate-limit, доставки и кодов 400/502 — [ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md); ниже только фактические состояния UI. Проверка — [qa.md](qa.md), раздел «Форма», и прод-смок из [security-checklist.md](security-checklist.md).
+Реализация — форма и инлайн-`<script>` в [ssq-site/www/contacts/index.html](../../ssq-site/www/contacts/index.html):1-2. Контракт полей, honeypot, rate-limit, доставки и кодов 400/502 — [ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md); ниже только фактические состояния UI. Проверка — [qa.md](qa.md), раздел «Форма», и прод-смок из [security-checklist.md](security-checklist.md).
 
 | Состояние | Триггер | Фактическое поведение | Привязка к HTML/JS |
 |---|---|---|---|

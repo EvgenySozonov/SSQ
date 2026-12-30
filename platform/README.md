@@ -1,8 +1,9 @@
-# ssq-platform — операционный контур «Умного квадрата»
+# platform — операционный контур «Умного квадрата»
 
-Модульный монолит (API), внутренний кабинет и ЛК клиента. Решения — в репозитории сайта:
-`SSQ-site/docs/adr/platform/` (ADR-014, ADR-015, ADR-017), проектный документ — `SSQ-site/docs/platform/specs/`,
-план выката — `SSQ-site/docs/platform/plans/2026-12-28-vps-rollout.md`.
+Модульный монолит (API), внутренний кабинет и ЛК клиента. Решения — в докax монорепо:
+[`docs/adr/platform/`](../docs/adr/platform/) (ADR-014, ADR-015, ADR-017), проектный документ —
+[`spec001-platform-design.md`](../docs/platform/specs/spec001-platform-design.md),
+план выката — [`plan002-vps-rollout.md`](../docs/platform/plans/plan002-vps-rollout.md).
 
 ## Запуск
 
@@ -39,7 +40,7 @@ Caddy (TLS, reverse-proxy) → `api` → `postgres` + `admin` (статика Vi
 
 ## Гейт схемы БД
 
-Документ схемы ([`schema.md`](../SSQ-site/docs/platform/specs/schema.md) в репозитории сайта) сверяется с миграциями:
+Документ схемы ([`schema.md`](../docs/platform/specs/schema.md), ER-диаграмма — [`schema_erd.md`](../docs/platform/specs/schema_erd.md)) сверяется с миграциями:
 
 ```bash
 npm run schema:gate     # чистая база → миграции → diff документа; код 1 при расхождении

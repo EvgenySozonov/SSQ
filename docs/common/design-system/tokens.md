@@ -1,7 +1,7 @@
 # Токены — роли и a11y
 
-Источники значений с 2026-12-11 — DTCG-файлы `design-os/tokens/*.json`; в
-[../../www/styles/tokens.css](../../../www/styles/tokens.css) они попадают генерацией
+Источники значений с 2026-12-11 — DTCG-файлы `ssq-site/design-os/tokens/*.json`; в
+[../../ssq-site/www/styles/tokens.css](../../../ssq-site/www/styles/tokens.css) они попадают генерацией
 (Style Dictionary; НЕ редактировать от руки). Здесь — только роли, соответствие референсу AYOCIN и
 a11y-примечания. Названия токенов при смене темы не меняются.
 
@@ -62,7 +62,7 @@ Gradient — в коде сайта токенов нет (не реализов
 
 ## --dur-micro и механика
 
-`--dur-micro` (`0.12s`, [motion](../../../design-os/tokens/motion.json)) — первый
+`--dur-micro` (`0.12s`, [motion](../../../ssq-site/design-os/tokens/motion.json)) — первый
 токен, добавленный по пайплайну Design OS (бывший неявный fallback в app.css).
 
 ## Остальное в tokens.css (не править от руки)

@@ -18,7 +18,7 @@
     "check": "npm run lint && npm run typecheck && npm test",
     "schema:gate": "node infra/schema-gate.mjs",
     "schema:update": "node infra/schema-gate.mjs --update",
-    "schema:doc": "node infra/schema-doc.mjs --out ../SSQ-site/docs/platform/specs/schema.md"
+    "schema:doc": "node infra/schema-doc.mjs --out ../docs/platform/specs/schema.md"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

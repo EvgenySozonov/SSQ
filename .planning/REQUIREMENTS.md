@@ -16,7 +16,7 @@
 - **Phase:** Phase 2.
 
 ## REQ-leads-telegram-form
-- **Description:** Заявки — главный KPI: сообщения с формы → Telegram, звонки, повторные визиты. CTA первого экрана — «Бесплатный выезд для замера». Форма → [`www/api/contact.js`](../www/api/contact.js) (функция Vercel → API контура, резерв — Telegram; [ADR-016](../docs/adr/site/adr016-site-form-proxy-to-api.md)); позже — CRM заменой тела эндпоинта контура (адаптер).
+- **Description:** Заявки — главный KPI: сообщения с формы → Telegram, звонки, повторные визиты. CTA первого экрана — «Бесплатный выезд для замера». Форма → [`ssq-site/www/api/contact.js`](../ssq-site/www/api/contact.js) (функция Vercel → API контура, резерв — Telegram; [ADR-016](../docs/adr/site/adr016-site-form-proxy-to-api.md)); позже — CRM заменой тела эндпоинта контура (адаптер).
 - **Acceptance:** Форма реально доставляет заявки в Telegram (прод-smoke).
 - **Scope:** конверсия, форма заявки.
 - **Phase:** Phase 4.
@@ -28,7 +28,7 @@
 - **Phase:** Phase 1.
 
 ## REQ-growth-extensibility
-- **Description:** Рост вместе с компанией: новое направление (например, «Солнечные панели») добавляется документированным ручным процессом — новые HTML-страницы в `www/services/` по образцу существующих, карточка на `/services/`, общий хедер/футер синхронно.
+- **Description:** Рост вместе с компанией: новое направление (например, «Солнечные панели») добавляется документированным ручным процессом — новые HTML-страницы в `ssq-site/www/services/` по образцу существующих, карточка на `/services/`, общий хедер/футер синхронно.
 - **Acceptance:** процедура добавления направления описана в скилле [.claude/skills/ssq-add-service-content/SKILL.md](../.claude/skills/ssq-add-service-content/SKILL.md) и воспроизводима без правок «каркаса» (его нет — правки файла = правки сайта). (Superseded, 2026-12-09: «новая запись в `lines.json`, каркас строит раздел автоматически».)
 - **Scope:** расширяемость каркаса.
 - **Phase:** Phase 1.

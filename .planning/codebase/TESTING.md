@@ -6,7 +6,7 @@
 
 ## Автоматические гейты (пять линтеров Design OS, python stdlib)
 
-Запуск: `cd design-os && npm run lint` (вход — [design-os/README.md](../../design-os/README.md)):
+Запуск: `cd ssq-site/design-os && npm run lint` (вход — [ssq-site/design-os/README.md](../../ssq-site/design-os/README.md)):
 
 1. `lint-tokens` — синхрон DTCG ↔ сгенерированного `tokens.css`, идемпотентность, манифест `os.json`
 2. `lint-visual` — запрет хардкода цветов в HTML
@@ -30,7 +30,7 @@
 
 ## Unit-тесты CGI
 
-В текущем каркасе unit-набора для [`www/api/contact.js`](../../www/api/contact.js) нет (набор снят вместе с `site/`;
+В текущем каркасе unit-набора для [`ssq-site/www/api/contact.js`](../../ssq-site/www/api/contact.js) нет (набор снят вместе с `site/`;
 история — git). Ручной чек-лист «Форма» в [docs/common/qa.md](../../docs/common/qa.md) — действующий контракт.
 Возврат тестов — отдельное решение ([.planning/ROADMAP.md](../ROADMAP.md), Phase 1+).
 

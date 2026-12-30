@@ -91,4 +91,4 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 Last session: 2026-12-24T07:22:43.223Z
 Stopped at: context exhaustion at 100% (2026-12-24)
-Resume file: .planning/phases/02-premialnaya-glavnaya/02-CONTEXT.md
+Resume file: .planning/phases/02-site-premialnaya-glavnaya/02-CONTEXT.md

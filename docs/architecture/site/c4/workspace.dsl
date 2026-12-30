@@ -8,7 +8,7 @@ workspace {
 
     ssq = softwareSystem "Сайт «Умный квадрат»" {
       static = container "Статические страницы" "16 собранных HTML-страниц в www/: правка файла = правка сайта, сборки нет (ADR-003)" "HTML/CSS (без сборки)"
-      tokens = container "Design OS (токены)" "DTCG JSON → Style Dictionary → сгенерированный www/styles/tokens.css, 5 линтеров-гейтов (ADR-006)" "DTCG JSON + npm (dev-only)"
+      tokens = container "Design OS (токены)" "DTCG JSON → Style Dictionary → сгенерированный ssq-site/www/styles/tokens.css, 5 линтеров-гейтов (ADR-006)" "DTCG JSON + npm (dev-only)"
       form = container "contact.py" "CGI-эндпоинт формы: валидация, honeypot, rate-limit, доставка в Telegram" "Python 3 stdlib"
     }
 

@@ -7,9 +7,9 @@
 
 - DTCG-источник: [design-os/tokens/](../../tokens/) (primitive.color.json,
   semantic.json, typography.json, radius.json, motion.json, layout.json).
-- Сборка: `cd design-os && npm run tokens:build && npm run tokens:deploy`
+- Сборка: `cd ssq-site/design-os && npm run tokens:build && npm run tokens:deploy`
   → деплой в [www/styles/tokens.css](../../../www/styles/tokens.css).
-- Правила использования токенов в разметке: [.claude/rules/style-tokens.md](../../../.claude/rules/style-tokens.md).
+- Правила использования токенов в разметке: [.claude/rules/style-tokens.md](../../../../.claude/rules/style-tokens.md).
 
 ## Класс-слой (классы, которыми верстаются секции)
 
@@ -17,8 +17,8 @@
   (Tailwind-подобные утилиты + компонентные классы `shell`, `band`, `band-day`,
   `band-espresso`, `card`, `btn`/`btn-primary`/`btn-secondary`/`btn-light`,
   `price-row`, `field`, `small-print`, `photo-frame`).
-- Карта классов и правил: [docs/common/design-system/guidelines.md](../../../docs/common/design-system/guidelines.md).
-- Эталоны паттернов (что у какого элемента сверять): [docs/common/design-system/patterns.md](../../../docs/common/design-system/patterns.md).
+- Карта классов и правил: [docs/common/design-system/guidelines.md](../../../../docs/common/design-system/guidelines.md).
+- Эталоны паттернов (что у какого элемента сверять): [docs/common/design-system/patterns.md](../../../../docs/common/design-system/patterns.md).
 - Каркас и anatomy страниц: [design-os/os.json](../../os.json) (гейт lint-anatomy).
 
 ## Ограничения

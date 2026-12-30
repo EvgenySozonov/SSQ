@@ -25,7 +25,7 @@
 - Разметка копирует референс-дизайн: карточки `#17191d` с левым бордером 3px меди `#c9a15a`, нумерация `01/02/03` моно-шрифтом, логотип-метка `SSQ //`.
 - Каждая секция главной — отдельный компонент, данные из `site/src/data/`.
 - `.env` в git не попадает (в .gitignore уже есть). Коммиты — частые, по одному на задачу с проверенными шагами; каждая строка `git commit` завершается `-m "Co-Authored-By: Claude Code <noreply@anthropic.com>"`.
-- Репозиторий в корне проекта; Astro — в `site/`; референс [`example/index.html`](../../../example/index.html) не трогаем. После Task 1 обновить `docs/architecture.md` (раздел «Структура»): `astro-pages/` → `site/`.
+- Репозиторий в корне проекта; Astro — в `site/`; референс [`ssq-site/example/index.html`](../../../ssq-site/example/index.html) не трогаем. После Task 1 обновить `docs/architecture.md` (раздел «Структура»): `astro-pages/` → `site/`.
 
 ## Review Focus
 

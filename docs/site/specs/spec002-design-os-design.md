@@ -17,15 +17,15 @@ Dictionary (npm install разрешён, dev-only); слой 2 — настоя
 ### Слой 1 — токен-пайплайн (реально работает)
 
 ```
-design-os/tokens/*.json          ← ИСТИНА в формате W3C DTCG
+ssq-site/design-os/tokens/*.json          ← ИСТИНА в формате W3C DTCG
   primitive.color.json           ← сырые значения (porcelain #fcf6ec, espresso #2e2521…)
   semantic.json                  ← роли (bg→porcelain, text/muted, danger, line…)
   typography.json, radius.json, layout.json, motion.json
   tailwind-base.json             ← механика Tailwind (--spacing, --text-*, --default-*)
                                    — генерируется вместе со всеми; помечена don't-edit
-design-os/tokens/config.mjs      ← Style Dictionary конфиг
+ssq-site/design-os/tokens/config.mjs      ← Style Dictionary конфиг
 → `npm run tokens:build` (в design-os/)
-→ [`www/styles/tokens.css`](../../../www/styles/tokens.css)          ← ГЕНЕРИРУЕМЫЙ артефакт (коммитится)
+→ [`ssq-site/www/styles/tokens.css`](../../../ssq-site/www/styles/tokens.css)          ← ГЕНЕРИРУЕМЫЙ артефакт (коммитится)
 ```
 
 - Tailwind-механика обязана попадать в генерацию: utilities app.css читают
@@ -46,7 +46,7 @@ design-os/tokens/config.mjs      ← Style Dictionary конфиг
   обёртка `@layer theme {}`); порядок генерации детерминирован структурой
   DTCG-файлов (группировка по ролям), не сортировкой по имени.
 - `tokens.css` теряет статус «ручного источника»: правки значений — только в
-  DTCG, CSS регенерируется. [`www/styles/app.css`](../../../www/styles/app.css) остаётся рукописным
+  DTCG, CSS регенерируется. [`ssq-site/www/styles/app.css`](../../../ssq-site/www/styles/app.css) остаётся рукописным
   (класс-слой не генерируется).
 - Миграция: единый ручной проход — DTCG-модель собирается ровно из текущих
   значений tokens.css (38 токенов + layout + механика), после миграции diff при
@@ -56,12 +56,12 @@ design-os/tokens/config.mjs      ← Style Dictionary конфиг
 
 - Storybook 8.6.19 (html-vite) в `design-os/`; `package.json` локальный, node_modules
   вне git; прод не трогается (www/ статичен как и был).
-- Превью историй подключает **те же** www/styles/tokens.css + `app.css` —
+- Превью историй подключает **те же** ssq-site/www/styles/tokens.css + `app.css` —
   сниппеты делят истину с прода, не дублируют стили. Файлы лежат за пределами
   project root сторибука → `viteFinal` добавляет `server.fs.allow` на корень
   репо (иначе Vite fs.strict отрежет ../www). Известный источник отладки —
   закладываем время.
-- `design-os/components/*.html` — сниппеты 11 паттернов из
+- `ssq-site/design-os/components/*.html` — сниппеты 11 паттернов из
   docs/design-system/patterns.md, помечены `status: educational` (живые страницы
   — истина, сниппеты — витрина).
 - Stories: per-pattern (.card, .btn-primary, .price-row, .band-day,
@@ -70,23 +70,23 @@ design-os/tokens/config.mjs      ← Style Dictionary конфиг
 ### Слой 2b — принудительные гейты (реально работают, python stdlib)
 
 ```
-design-os/lints/lint-visual.py    ← в 16 страницах запрещён хардкод: hex-цвета,
+ssq-site/design-os/lints/lint-visual.py    ← в 16 страницах запрещён хардкод: hex-цвета,
                                     px-радиусы вне токенов (allowlist: механика _tw не здесь)
-design-os/lints/lint-tokens.py    ← regen-дифф == 0 (см. выше)
-design-os/lints/lint-parity.py    ← хедер/футер идентичны во всех страницах
-design-os/lints/lint-adoption.py  ← % страниц, потребляющих var(--color-*) и классы
+ssq-site/design-os/lints/lint-tokens.py    ← regen-дифф == 0 (см. выше)
+ssq-site/design-os/lints/lint-parity.py    ← хедер/футер идентичны во всех страницах
+ssq-site/design-os/lints/lint-adoption.py  ← % страниц, потребляющих var(--color-*) и классы
                                     AYOCIN; пишет governance/ADOPTION.md
 ```
 
-Все вызываются одинаково: `design-os/lints/<файл>`; включаются в
+Все вызываются одинаково: `ssq-site/design-os/lints/<файл>`; включаются в
 [qa.md](../../common/qa.md) как обязательные гейты. Python stdlib — нет зависимостей.
 
 ### Слой 3 — governance и манифест (educational, кроме os.json)
 
-- [`design-os/os.json`](../../../design-os/os.json) — машиночитаемый манифест: пути истины, зоны, гейты,
+- [`ssq-site/design-os/os.json`](../../../ssq-site/design-os/os.json) — машиночитаемый манифест: пути истины, зоны, гейты,
   agent-contract (какой файл для какой правки). Реально потребляется скиллом
   `ssq-design-system` и любыми агентами.
-- [`design-os/governance/GOVERNANCE.md`](../../../design-os/governance/GOVERNANCE.md) — роли (Владелец = approver, агенты =
+- [`ssq-site/design-os/governance/GOVERNANCE.md`](../../../ssq-site/design-os/governance/GOVERNANCE.md) — роли (Владелец = approver, агенты =
   исполнители), процесс правки токена → status: educational
 - `CHANGELOG.md` — semver дизайн-системы, старт `1.0.0` (реально ведётся)
 - `ADOPTION.md` — генерируемая метрика (реально)
@@ -96,8 +96,8 @@ design-os/lints/lint-adoption.py  ← % страниц, потребляющих
 ## Движение истины (после миграции)
 
 ```
-правка значения  →  design-os/tokens/*.json  →  npm run tokens:build
-                 →  www/styles/tokens.css    →  lint-tokens + lint-visual
+правка значения  →  ssq-site/design-os/tokens/*.json  →  npm run tokens:build
+                 →  ssq-site/www/styles/tokens.css    →  lint-tokens + lint-visual
                  →  CHANGELOG (semver)       →  commit
 правка паттерна  →  живая страница (эталон)  →  сниппет в components/ (витрина)
 ```

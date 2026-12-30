@@ -5,7 +5,7 @@
  * таблица в README и sitemap.xml генерируются из него (не пишутся руками).
  *
  * Использование:
- *   node .claude/helpers/site-map-build.cjs              # обновить README + www/sitemap.xml
+ *   node .claude/helpers/site-map-build.cjs              # обновить README + ssq-site/www/sitemap.xml
  *   node .claude/helpers/site-map-build.cjs --check      # гейт: расхождение → exit 1
  *   node .claude/helpers/site-map-build.cjs --sitemap-only   # только sitemap.xml
  *
@@ -34,7 +34,7 @@ function resolveRoot() {
 const CHECK = process.argv.includes("--check");
 const SITEMAP_ONLY = process.argv.includes("--sitemap-only");
 const root = resolveRoot();
-const WWW = path.join(root, "www");
+const WWW = path.join(root, "ssq-site", "www");
 const README = path.join(root, "README.md");
 const SITEMAP = path.join(WWW, "sitemap.xml");
 const DOMAIN_FALLBACK = "https://smart-square.ru";
@@ -65,7 +65,7 @@ function toRel(abs) {
 }
 // /services/eX/index.html → /services/eX/; /index.html → /
 function toUrl(rel) {
-  const sub = rel.replace(/^www\//, "");
+  const sub = rel.replace(/^ssq-site\/www\//, "");
   if (sub === "index.html") return "/";
   return "/" + sub.replace(/\/index\.html$/, "") + "/";
 }
@@ -86,7 +86,7 @@ function pageMeta(abs) {
 
 const pages = collectPages().map(pageMeta);
 if (pages.length === 0) {
-  console.error("[site-map-build] www/**/index.html не найдены — проверьте www/");
+  console.error("[site-map-build] ssq-site/www/**/index.html не найдены — проверьте ssq-site/www/");
   process.exitCode = 1;
   process.exit(process.exitCode);
 }
@@ -95,8 +95,8 @@ const domain = pages.find((p) => p.domain !== DOMAIN_FALLBACK)?.domain || DOMAIN
 // --- генерация блока README ---
 
 function pagePathFromUrl(url) {
-  if (url === "/") return "www/index.html";
-  return "www" + url + "index.html";
+  if (url === "/") return "ssq-site/www/index.html";
+  return "ssq-site/www" + url + "index.html";
 }
 
 function buildBlock() {

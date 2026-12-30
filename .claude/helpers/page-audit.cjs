@@ -24,7 +24,7 @@ const net = require('net');
 const { spawn } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '../..');
-const WWW = path.join(ROOT, 'www');
+const WWW = path.join(ROOT, 'ssq-site', 'www');
 const WEIGHT_LIMIT = 400 * 1024; // 400 КБ
 const CONTRAST_NORMAL = 4.5;
 const CONTRAST_LARGE = 3.0;

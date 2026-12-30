@@ -1,4 +1,4 @@
-# Usability-review example/index.html — отчёт
+# Usability-review ssq-site/example/index.html — отчёт
 Дата: 2026-11-02 · Метод: эвристики Нильсена, ssq-usability-heuristics · Ширины: desktop (код/DOM), ~400px (Playwright)
 
 ## Итог

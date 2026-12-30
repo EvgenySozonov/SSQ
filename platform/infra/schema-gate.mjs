@@ -8,7 +8,7 @@
 // Чистая база обязательна: в рабочей базе разработчика схема может отличаться от миграций
 // (ручные alter, недокатанная миграция), и гейт перестал бы ей врать.
 //
-//   node infra/schema-gate.mjs                 # сверить с ../SSQ-site/docs/platform/specs/schema.md
+//   node infra/schema-gate.mjs                 # сверить с ../docs/platform/specs/schema.md
 //   node infra/schema-gate.mjs --doc <путь>
 //   node infra/schema-gate.mjs --update        # перезаписать документ после осознанной миграции
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -22,7 +22,7 @@ const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);
   return i > -1 ? process.argv[i + 1] : undefined;
 };
-const doc = resolve(arg('doc') ?? join(repo, '..', 'SSQ-site', 'docs', 'platform', 'specs', 'schema.md'));
+const doc = resolve(arg('doc') ?? join(repo, '..', 'docs', 'platform', 'specs', 'schema.md'));
 const update = process.argv.includes('--update');
 
 const sh = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: 'utf8', ...opts }).trim();

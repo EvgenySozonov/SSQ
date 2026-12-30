@@ -7,7 +7,7 @@ description: "Добавление нового направления или у
 
 Роль-исполнитель — субагент «функциональный администратор» ([`.claude/agents/functional-admin.md`](../../../.claude/agents/functional-admin.md)).
 Решение «расширение — вручную, без сборки»: [ADR-003](../../../docs/adr/site/adr003-static-website-no-build.md).
-Контекст фазы процедур: [01-CONTEXT.md](../../../.planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md) (D-05…D-08).
+Контекст фазы процедур: [01-CONTEXT.md](../../../.planning/phases/01-site-dannye-i-karkas-uslug/01-CONTEXT.md) (D-05…D-08).
 
 ## Шаг 0. Контекст и образцы (обязательно до правок)
 
@@ -15,7 +15,7 @@ description: "Добавление нового направления или у
    (секция `site-map:begin`); пересоздать и сверить: `node .claude/helpers/site-map-build.cjs --check`.
 2. Эталон формы страниц — [docs/common/design-system/patterns.md](../../../docs/common/design-system/patterns.md).
 3. Гейты и ручные проверки — [docs/common/qa.md](../../../docs/common/qa.md); пять линтеров Design OS
-   — `cd design-os && npm run lint`.
+   — `cd ssq-site/design-os && npm run lint`.
 4. Ценовое правило: без подтверждённой владельцем цифры — только «по смете»
    (правило честного копирайтинга, D-01). Формы «от N ₽» на новых страницах запрещены.
 5. Определи операцию: **A. добавить услугу** в существующее направление, или
@@ -32,31 +32,31 @@ description: "Добавление нового направления или у
   бесплатный выезд для замера.»), canonical (включая слаг), `<h1>`, `<html lang="ru">` остаётся.
   Образцы:
   - страница услуги — соседняя услуга того же направления;
-  - посадочная направления — [`www/services/elektromontazh/index.html`](../../../www/services/elektromontazh/index.html);
-  - обзорная — [`www/services/index.html`](../../../www/services/index.html).
+  - посадочная направления — [`ssq-site/www/services/elektromontazh/index.html`](../../../ssq-site/www/services/elektromontazh/index.html);
+  - обзорная — [`ssq-site/www/services/index.html`](../../../ssq-site/www/services/index.html).
 - Содержимое (тексты услуг) берётся из того, что дал владелец, без сочинительства;
   при нехватке текста — стоп и вопрос владельцу, заглушки не писать.
 - Цены — «по смете» во всех ценовых слотах («price-row», «small-print»).
-- Фото: если у владельца есть изображения — `www/images/<слаг>.jpg`, `alt` осмысленный;
+- Фото: если у владельца есть изображения — `ssq-site/www/images/<слаг>.jpg`, `alt` осмысленный;
   иначе секции с фото не добавлять (без фото лучше заглушки).
 
 ## Операция A. Добавить услугу в существующее направление
 
-Образец-ориентир: [`www/services/elektromontazh/index.html`](../../../www/services/elektromontazh/index.html) (оглавление + секции услуг).
+Образец-ориентир: [`ssq-site/www/services/elektromontazh/index.html`](../../../ssq-site/www/services/elektromontazh/index.html) (оглавление + секции услуг).
 
-1. **Новая страница**: `www/services/<напр>/<слаг>/index.html` — копия соседней услуги направления
+1. **Новая страница**: `ssq-site/www/services/<напр>/<слаг>/index.html` — копия соседней услуги направления
    с заменой title/description/canonical/h1/lead/цены.
-2. **Посадочная направления** `www/services/<напр>/index.html` — добавить:
+2. **Посадочная направления** `ssq-site/www/services/<напр>/index.html` — добавить:
    - `<li>` в `<nav>`-оглавление («Что вы ищете?») с якорной ссылкой на новую секцию;
    - `<section id="<слаг>">` в списке секций услуг (по образцу соседней секции).
-3. **Главная** [`www/index.html`](../../../www/index.html) — карточку направления в блоке «Ориентиры по ценам»
+3. **Главная** [`ssq-site/www/index.html`](../../../ssq-site/www/index.html) — карточку направления в блоке «Ориентиры по ценам»
    дополнить `price-row` (услуга — «по смете»).
 4. Обзорная `/services/` — правится только при появлении услуг без направления (не этот случай).
 
 ## Операция B. Добавить направление
 
-1. **Посадочная направления** `www/services/<слаг>/index.html` — копия
-   [`www/services/elektromontazh/index.html`](../../../www/services/elektromontazh/index.html) с заменой title/description/canonical/h1/lead.
+1. **Посадочная направления** `ssq-site/www/services/<слаг>/index.html` — копия
+   [`ssq-site/www/services/elektromontazh/index.html`](../../../ssq-site/www/services/elektromontazh/index.html) с заменой title/description/canonical/h1/lead.
    Навигатор-оглавление (`<nav>` «Что вы ищете?») — оставить пустым списком
    до добавления услуг.
 2. **Обзорная `/services/`** — добавить карточку направления по образцу существующих.
@@ -66,14 +66,14 @@ description: "Добавление нового направления или у
 ## Шаг N. Карта сайта и sitemap (после всех правок страниц)
 
 ```bash
-node .claude/helpers/site-map-build.cjs        # обновляет README-карту + www/sitemap.xml
+node .claude/helpers/site-map-build.cjs        # обновляет README-карту + ssq-site/www/sitemap.xml
 ```
 
 ## Гейты (последовательность)
 
-1. `cd design-os && npm run lint` — 5 линтеров (токены-синхрон, хардкод цветов, паритет хедера/футера, adoption, контракт структуры).
+1. `cd ssq-site/design-os && npm run lint` — 5 линтеров (токены-синхрон, хардкод цветов, паритет хедера/футера, adoption, контракт структуры).
 2. `node .claude/helpers/site-map-build.cjs --check` — карта README и sitemap свежие.
-3. qa-чек-лист [docs/common/qa.md](../../../docs/common/qa.md) «Глобальные проверки» п.1–2: сервер `cd www && python3 -m http.server 8000`, все внутренние ссылки живые
+3. qa-чек-лист [docs/common/qa.md](../../../docs/common/qa.md) «Глобальные проверки» п.1–2: сервер `cd ssq-site/www && python3 -m http.server 8000`, все внутренние ссылки живые
    (`grep -rn 'href="/' www --include=index.html` — каждая ссылка ведёт на существующий файл).
 4. Изменённые `.md` — линкер `node .claude/helpers/md-link-check.cjs <файл>`.
 5. Скриншоты до/после: локальный сервер + Playwright MCP (скилл webapp-testing), desktop (~1280px) и мобильная (~400px) ширины; прикладываются к отчёту.

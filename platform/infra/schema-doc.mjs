@@ -3,7 +3,7 @@
 // Источник истины — миграции apps/api/src/migrations; документ отражает фактическое состояние.
 //
 //   DATABASE_URL=postgres://ssq:ssq@localhost:5433/ssq \
-//     node infra/schema-doc.mjs --out ../SSQ-site/docs/platform/specs/schema.md
+//     node infra/schema-doc.mjs --out ../docs/platform/specs/schema.md
 //
 // Руками файл не править: пояснения к решениям — в проектном документе, ссылка на него в шапке.
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -80,7 +80,7 @@ const lines = [
   '# Схема БД контура',
   '',
   '> Документ генерируется из живой базы, руками не править. Регенерация:',
-  '> `cd ../ssq-platform && DATABASE_URL=postgres://ssq:ssq@localhost:5433/ssq node infra/schema-doc.mjs --out ../SSQ-site/docs/platform/specs/schema.md`',
+  '> `cd platform && DATABASE_URL=postgres://ssq:ssq@localhost:5433/ssq node infra/schema-doc.mjs --out ../docs/platform/specs/schema.md`',
   '',
   'Источник истины — миграции `apps/api/src/migrations/*.sql` в репозитории `ssq-platform`;',
   'правила границ (schema на модуль, без междоменных FK) и пояснения к ключам — в [проектном документе](spec001-platform-design.md) (раздел 8).',

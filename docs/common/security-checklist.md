@@ -14,7 +14,7 @@
 
 ## 2. Серверная функция `/api/contact` (при правках доставки)
 
-Контракт целиком — [ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md); реализация — [api/contact.js](../../www/api/contact.js); решение — [ADR-013](../adr/site/adr013-form-vercel-function-telegram.md). Здесь только чек-пункты:
+Контракт целиком — [ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md); реализация — [api/contact.js](../../ssq-site/www/api/contact.js); решение — [ADR-013](../adr/site/adr013-form-vercel-function-telegram.md). Здесь только чек-пункты:
 
 - [ ] Метод только `POST`; остальные → `405`.
 - [ ] Origin проверяется: домены сайта и preview `*.vercel.app`; чужой → `403`.
@@ -24,13 +24,13 @@
 - [ ] Telegram недоступен / токен отозван → `502 {ok: false}` + телефон в тексте; тихая потеря заявки недопустима (kpi-функция).
 - [ ] Переменные окружения не заданы → `500` с текстом «не настроена доставка» (не молчаливый успех).
 - [ ] Текст в Telegram экранируется (`& < > "`), `parse_mode: HTML`, таймаут 8 с через `AbortController`.
-- [ ] `node tests/contact.test.cjs` — 10/10.
+- [ ] `node ssq-site/tests/contact.test.cjs` — 10/10.
 
 ## 3. Клиентская форма `/contacts/` и CTA (при правках формы)
 
 Ожидаемое поведение UI — [qa.md](qa.md), «Форма» (проверять после каждой правки). Безопасностные дополнения:
 
-- [ ] `novalidate` + собственная подсветка ошибок; состояния `idle → sending → ok / error` соответствуют инлайн-скрипту [www/contacts/index.html](../../www/contacts/index.html).
+- [ ] `novalidate` + собственная подсветка ошибок; состояния `idle → sending → ok / error` соответствуют инлайн-скрипту [ssq-site/www/contacts/index.html](../../ssq-site/www/contacts/index.html).
 - [ ] Клиентская валидация не заменяет серверные проверки из блока 2; эндпоинт в разметке — `/api/contact` (`data-endpoint`).
 - [ ] Телефон и `tel:` хранятся инлайн в HTML и синхронны на всех 16 страницах `www/`, включая видимые контакты, `data-phone`/`data-phone-href` формы и фоллбек ошибки.
 - [ ] Ошибка эндпоинта → видимый текст ошибки + телефон, не «тихая» потеря.
@@ -55,7 +55,7 @@
 
 ## 7. Закрытые и принятые риски из CONCERNS.md (проверять статус на каждом релизе)
 
-История первичного аудита — [.planning/codebase/CONCERNS.md](../../.planning/codebase/CONCERNS.md); решения — [ADR-004](../adr/site/adr004-form-cgi-security.md) (CGI-контур, архив). Пункты ниже закрыты в CGI-реализации и перенесены по смыслу в функцию `/api/contact`: XFF-резолв у Vercel не нужен (IP приходит из платформы), Origin-гейт и лимиты длины живут в [api/contact.js](../../www/api/contact.js). Статусы на 2026-10-29:
+История первичного аудита — [.planning/codebase/CONCERNS.md](../../.planning/codebase/CONCERNS.md); решения — [ADR-004](../adr/site/adr004-form-cgi-security.md) (CGI-контур, архив). Пункты ниже закрыты в CGI-реализации и перенесены по смыслу в функцию `/api/contact`: XFF-резолв у Vercel не нужен (IP приходит из платформы), Origin-гейт и лимиты длины живут в [api/contact.js](../../ssq-site/www/api/contact.js). Статусы на 2026-10-29:
 
 - [x] `X-Forwarded-For` спуфится → rate-limit обходится. **Закрыто 2026-10-29** для CGI; на Vercel IP приходит из платформы (`x-forwarded-for` ставит сама платформа), левые записи клиента не учитываются.
 - [x] Нет проверки `Origin`/`Referer`. **Закрыто 2026-10-29**: строгий гейт в `origin_violation()` (пустой/чужой → 400); переопределение для отладки — `SSQ_FORM_ALLOWED_ORIGINS`.
@@ -72,4 +72,4 @@
 
 ## 9. Историческая справка (2026-12-09, не релизное доказательство)
 
-До снятия старого каркаса существовали Python-тесты `site/tests/test_contact.py` и Playwright-сценарий `site/e2e/form.spec.ts`; они удалены вместе с каталогом `site/` 2026-12-09. Названия тестов в записях аудита от 2026-10-29 описывают только прошлое состояние и не заменяют текущие пять гейтов Design OS, ручные проверки [qa.md](qa.md) и прод-смок из блока 8 ([ADR-008](../adr/site/adr008-quality-gates.md)).
+До снятия старого каркаса существовали Python-тесты `site/ssq-site/tests/test_contact.py` и Playwright-сценарий `site/e2e/form.spec.ts`; они удалены вместе с каталогом `site/` 2026-12-09. Названия тестов в записях аудита от 2026-10-29 описывают только прошлое состояние и не заменяют текущие пять гейтов Design OS, ручные проверки [qa.md](qa.md) и прод-смок из блока 8 ([ADR-008](../adr/site/adr008-quality-gates.md)).
