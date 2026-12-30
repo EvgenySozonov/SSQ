@@ -24,8 +24,6 @@ if (!url) {
   process.exit(1);
 }
 
-const list = (rows) => rows.map((r) => `\`${r}\``).join(', ');
-
 const client = new Client({ connectionString: url });
 await client.connect();
 
