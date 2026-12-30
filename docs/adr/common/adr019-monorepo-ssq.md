@@ -18,17 +18,17 @@
 
 - Один репозиторий **SSQ** (бывший `ssq-site`). Раскладка:
   - `ssq-site/` — `www/`, `example/`, `design-os/`, `tools/`, `tests/`;
-  - `platform/` — `apps/`, `packages/`, `infra/` (влит `git subtree` с сохранением истории);
+  - `ssq-platform/` — `apps/`, `packages/`, `infra/` (влит `git subtree` с сохранением истории);
   - `docs/` — без переезда: `common/`, `site/`, `platform/`, `adr/`, `architecture/`;
   - `.planning/`, `.claude/`, `.trail/`, `CLAUDE.md`, `README.md` — в корне, одни на оба продукта.
 - Фазы GSD: каталоги `phases/NN-<продукт>-<слаг>` (`01-site-…`, `02-site-…`, далее `03-platform-…`). Номер первым — требование парсера `phase-id.cjs`; продукт — для группировки в имени.
-- CI: два независимых workflow с фильтрами путей — `ci-site` (`ssq-site/**`, `docs/**`, `.claude/**`) и `ci-platform` (`platform/**`); `deploy` реагирует на успех `ci-platform`.
-- Деплой не меняется по существу: Vercel — Root Directory `ssq-site/www`; GH Actions собирает образы из `platform/` и выкатывает на VPS по тегу.
-- Старый репозиторий `ssq-platform` архивируется (read-only), дальнейшая работа — только в монорепо.
+- CI: два независимых workflow с фильтрами путей — `ci-site` (`ssq-site/**`, `docs/**`, `.claude/**`) и `ci-platform` (`ssq-platform/**`); `deploy` реагирует на успех `ci-platform`.
+- Деплой не меняется по существу: Vercel — Root Directory `ssq-site/www`; GH Actions собирает образы из `ssq-platform/` и выкатывает на VPS по тегу.
+- Исходный репозиторий `ssq-platform` на GitHub архивируется (read-only); каталог в монорепо носит то же имя `ssq-platform/`, дальнейшая работа — только в монорепо.
 
 ## Последствия
 
-- Один `npm`-контекст контура (`platform/package.json`), один GSD-проект, один trail-граф, один набор правил.
+- Один `npm`-контекст контура (`ssq-platform/package.json`), один GSD-проект, один trail-граф, один набор правил.
 - Генератор схемы пишет в `docs/platform/specs/schema.md` без междоменных путей (`--out ../docs/…`).
 - Ссылки доков на код получают префикс `ssq-site/`; внутренние ссылки `docs/` не меняются.
 - Vercel: смена Root Directory — ручной шаг владельца до первого деплоя после переезда.

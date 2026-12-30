@@ -4,17 +4,17 @@ on:
   push:
     branches: [main]
     paths:
-      - "platform/**"
+      - "ssq-platform/**"
   pull_request:
     paths:
-      - "platform/**"
+      - "ssq-platform/**"
 
 jobs:
   quality:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: platform
+        working-directory: ssq-platform
     services:
       postgres:
         image: postgres:18
@@ -37,7 +37,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: platform/package-lock.json
+          cache-dependency-path: ssq-platform/package-lock.json
       - run: npm ci
       - name: lint
         run: npm run lint

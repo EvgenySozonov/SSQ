@@ -14,7 +14,7 @@ ssq-site/example/        # одностраничный референс-мак�
 ssq-site/design-os/      # Design OS: DTCG-токены, Style Dictionary, линтеры, Storybook, governance
 ssq-site/tools/          # telegram-check.cjs и прочие скрипты сайта
 ssq-site/tests/          # тесты формы (contact.test.cjs)
-platform/                # контур: apps/ (api, admin), packages/, infra/ (Docker, деплой)
+ssq-platform/           # контур: apps/ (api, admin), packages/, infra/ (Docker, деплой)
 docs/                    # документация обоих продуктов: common/, site/, platform/, adr/, architecture/
 .claude/                 # правила (.claude/rules), скиллы, hooks, helpers, settings
 .planning/               # GSD: PROJECT/REQUIREMENTS/ROADMAP/STATE, codebase/ (эта карта), phases/, archive/

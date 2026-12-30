@@ -32,7 +32,7 @@
 - Notion / Confluence — задачи и документация.
 - Jira — управление задачами проекта.
 - VSCode, ZED, XCode - просмотр и редактирование остальных файлов, IDE.
-- Проектные команды/гейты (см. также [docs/common/qa.md](docs/common/qa.md)): проверка ссылок в md — `node .claude/helpers/md-link-check.cjs <файл>`; линтеры Design OS — `cd ssq-site/design-os && npm run lint`; генерация токенов — `cd ssq-site/design-os && npm run tokens:build && npm run tokens:deploy`; локальный запуск сайта — `cd ssq-site/www && python3 -m http.server 8000`; схема БД контура — `cd platform && npm run schema:gate` (гейт в конце каждой фазы с миграциями; обновление документа — `npm run schema:update`); контекст кода — `trail ask "<вопрос>"`.
+- Проектные команды/гейты (см. также [docs/common/qa.md](docs/common/qa.md)): проверка ссылок в md — `node .claude/helpers/md-link-check.cjs <файл>`; линтеры Design OS — `cd ssq-site/design-os && npm run lint`; генерация токенов — `cd ssq-site/design-os && npm run tokens:build && npm run tokens:deploy`; локальный запуск сайта — `cd ssq-site/www && python3 -m http.server 8000`; схема БД контура — `cd ssq-platform && npm run schema:gate` (гейт в конце каждой фазы с миграциями; обновление документа — `npm run schema:update`); контекст кода — `trail ask "<вопрос>"`.
 - Сторонние дизайн-скиллы — справочные: `ui-ux-pro-max` (стоит глобально в `~/.claude/skills/`), `hallmark`, `frontend-design`. Из них берутся только идеи по стилям, палитрам, типографике и UX-эвристикам. Цвет, типографика и токены — только из `design-os` (тема AYOCIN), процесс секций — `ssq-design-system` / `ssq-design-screen`; расхождение со справочником решается в пользу проекта.
 
 # Правило нейминга файлов в проектах:
@@ -110,5 +110,5 @@
   (генерируется `site-map-build.cjs`),
   лог не-архитектурных решений — [docs/common/memory.md](docs/common/memory.md),
   архитектурные решения сайта — [docs/adr/site/](docs/adr/site/),
-  контура (каталог `platform/`) — [docs/adr/platform/](docs/adr/platform/);
+  контура (каталог `ssq-platform/`) — [docs/adr/platform/](docs/adr/platform/);
   карта групп документации — [docs/README.md](docs/README.md).

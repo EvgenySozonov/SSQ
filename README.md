@@ -32,7 +32,7 @@
 
 ```
 ssq-site/    сайт: www/ (статика на Vercel), example/, design-os/, tools/, tests/
-platform/    операционный контур: apps/ (api, admin), packages/, infra/ (Docker, деплой)
+ssq-platform/ операционный контур: apps/ (api, admin), packages/, infra/ (Docker, деплой)
 docs/        документация обоих продуктов: common/, site/, platform/, adr/, architecture/
 .planning/   GSD: фазы NN-site-…, NN-platform-…
 .claude/     правила, скиллы, хелперы   .trail/ — граф кода и learnings

@@ -43,8 +43,8 @@ jobs:
 
       - uses: docker/build-push-action@v6
         with:
-          context: platform
-          file: platform/apps/api/Dockerfile
+          context: ssq-platform
+          file: ssq-platform/apps/api/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
           cache-from: type=gha
@@ -53,8 +53,8 @@ jobs:
       - name: Собрать и опубликовать образ кабинета
         uses: docker/build-push-action@v6
         with:
-          context: platform
-          file: platform/apps/admin/Dockerfile
+          context: ssq-platform
+          file: ssq-platform/apps/admin/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.admin_image }}:${{ steps.meta.outputs.tag }}
           cache-from: type=gha
