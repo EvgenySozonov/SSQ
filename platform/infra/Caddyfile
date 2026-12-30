@@ -1,0 +1,42 @@
+# Прод-прокси контура. Сертификаты Let's Encrypt — автоматически.
+# Почта ACME не задана: Caddy выпустит сертификат без неё (напоминания о продлении не придут).
+
+api.smart-square.ru {
+	encode zstd gzip
+	reverse_proxy api:3000
+	log {
+		output stdout
+		format console
+	}
+}
+
+# Кабинет сотрудников: статика из контейнера admin, /v1 — в API.
+# Админка ходит относительными путями, поэтому её origin и API для браузера — один хост.
+admin.smart-square.ru {
+	encode zstd gzip
+
+	# /v1 проходит в API как есть: заголовки безопасности там ставит helmet,
+	# дублировать их здесь нельзя (двойной HSTS).
+	@api path /v1/*
+	handle @api {
+		reverse_proxy api:3000
+	}
+
+	# Статику отдаёт Caddy, поэтому защитные заголовки — здесь, а не в приложении.
+	handle {
+		header {
+			Strict-Transport-Security "max-age=31536000; includeSubDomains"
+			X-Content-Type-Options "nosniff"
+			X-Frame-Options "DENY"
+			Referrer-Policy "no-referrer"
+			Permissions-Policy "geolocation=(), microphone=(), camera=()"
+			Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		}
+		reverse_proxy admin:80
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}
