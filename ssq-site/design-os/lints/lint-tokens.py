@@ -10,7 +10,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]  # корень репо
+def _repo_root(start):
+    for cand in start.parents:
+        if (cand / ".git").exists():
+            return cand
+    return start.parents[2]
+
+
+ROOT = _repo_root(__import__("pathlib").Path(__file__).resolve())
 OS_JSON = Path(__file__).resolve().parents[1] / "os.json"
 
 
@@ -37,16 +44,16 @@ def main():
             fail(f"os.json → truth.{key}: нет файла {rel}")
 
     # 2. генерация идемпотентна
-    before = (ROOT / "design-os/build/tokens.css").read_text(encoding="utf-8")
+    before = (ROOT / "ssq-site/design-os/build/tokens.css").read_text(encoding="utf-8")
     build = subprocess.run(
         ["npm", "run", "tokens:build", "--silent"],
-        cwd=ROOT / "design-os",
+        cwd=ROOT / "ssq-site/design-os",
         capture_output=True,
         text=True,
     )
     if build.returncode != 0:
         fail(f"tokens:build упал:\n{build.stdout}\n{build.stderr}")
-    after = (ROOT / "design-os/build/tokens.css").read_text(encoding="utf-8")
+    after = (ROOT / "ssq-site/design-os/build/tokens.css").read_text(encoding="utf-8")
     if before != after:
         fail("tokens:build нестабилен: два прогона дают разный вывод")
 

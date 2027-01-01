@@ -9,8 +9,15 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-WWW = ROOT / "www"
+def _repo_root(start):
+    for cand in start.parents:
+        if (cand / ".git").exists():
+            return cand
+    return start.parents[2]
+
+
+ROOT = _repo_root(__import__("pathlib").Path(__file__).resolve())
+WWW = ROOT / "ssq-site/www"
 
 HEADER = re.compile(r"<header\b.*?</header>", re.S | re.I)
 FOOTER = re.compile(r"<footer\b.*?</footer>", re.S | re.I)

@@ -10,8 +10,15 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-WWW = ROOT / "www"
+def _repo_root(start):
+    for cand in start.parents:
+        if (cand / ".git").exists():
+            return cand
+    return start.parents[2]
+
+
+ROOT = _repo_root(__import__("pathlib").Path(__file__).resolve())
+WWW = ROOT / "ssq-site/www"
 REPORT = Path(__file__).resolve().parents[1] / "governance" / "ADOPTION.md"
 
 MARKERS = re.compile(

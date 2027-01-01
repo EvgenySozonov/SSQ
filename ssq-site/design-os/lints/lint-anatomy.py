@@ -15,7 +15,14 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+def _repo_root(start):
+    for cand in start.parents:
+        if (cand / ".git").exists():
+            return cand
+    return start.parents[2]
+
+
+ROOT = _repo_root(__import__("pathlib").Path(__file__).resolve())
 OS_JSON = Path(__file__).resolve().parents[1] / "os.json"
 
 
@@ -58,7 +65,7 @@ def main():
     markers = anatomy["markers"]
 
     if "--selftest" in sys.argv:
-        live = (ROOT / "www/index.html").read_text(encoding="utf-8")
+        live = (ROOT / "ssq-site/www/index.html").read_text(encoding="utf-8")
         broken = live.replace("band-day", "")
         if not broken or broken == live:
             fail("самопроверка не удалась: маркер не вырезан")
