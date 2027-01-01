@@ -50,7 +50,7 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | REQ-multipage-site | Phase 3 | Acceptance выполнен (16 страниц, битых внутренних ссылок нет; проверка 2027-01-01); фаза 3 открыта на `/pricing/`, `/about/`, 404 |
-| REQ-premium-positioning | Phase 2 | Частично: главная переработана; цены «от … ₽» не сняты (D-01 в [02-CONTEXT](phases/02-site-premialnaya-glavnaya/02-CONTEXT.md)) |
+| REQ-premium-positioning | Phase 2 | Частично: главная переработана, D-01 применён 2027-01-02 (все цены «по смете»); D-02…D-09 не сверены |
 | REQ-leads-telegram-form | Phase 4 | Pending |
 | REQ-services-lines-hierarchy | Phase 1 | Done — UAT 4/4 pass, 2026-12-22 ([01-UAT](phases/01-site-dannye-i-karkas-uslug/01-UAT.md)) |
 | REQ-growth-extensibility | Phase 1 | Done — процедура в скилле ssq-add-service-content, контрольный прогон 01-07 |

@@ -42,7 +42,7 @@ See: .planning/PROJECT.md (updated 2026-12-17)
 ## Current Position
 
 Phase 1 — Данные и каркас услуг: **принята** (8/8 планов, UAT 4/4, 2026-12-22 — [01-UAT](phases/01-site-dannye-i-karkas-uslug/01-UAT.md))
-Phase 2 — Премиальная главная: планирование; главная переработана 2026-12-23…25, решения [02-CONTEXT](phases/02-site-premialnaya-glavnaya/02-CONTEXT.md) применены частично
+Phase 2 — Премиальная главная: планирование; главная переработана 2026-12-23…25, D-01 применён 2027-01-02 (все 7 ориентиров «от … ₽» → «по смете»), остальные решения [02-CONTEXT](phases/02-site-premialnaya-glavnaya/02-CONTEXT.md) не проверены
 Status: Ready to plan
 Next action: применить D-01 (цены «по смете» вместо «от … ₽») и остальные решения 02-CONTEXT, затем `/gsd-plan-phase 2`; долги Phase 3 — 404, `/pricing/`, `/about/`
 
@@ -73,7 +73,7 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Phase 2] Не применён D-01: на главной остались ориентиры «от 800 ₽» / «от 1 800 ₽» вместо «по смете» — нарушает правило честного копирайтинга ([docs/site/content/strategy.md](../docs/site/content/strategy.md)).
+- [Phase 2] D-01 закрыт 2027-01-02: ориентиры «от … ₽» убраны с главной, все цены — «по смете». Остальные решения 02-CONTEXT (D-02…D-09) не сверены с кодом.
 - [Phase 3] Долги: 404-страница, `/pricing/`, `/about/`, SEO-база. `/portfolio/` переведён в честное пустое состояние 2027-01-01.
 - [Phase 4] Данные владельца — гейт фазы: реальные телефон/email/адрес/часы, реквизиты ИП (ФИО/ИНН/ОГРНИП), переменные окружения в панели Vercel (`SSQ_API_URL`, `SITE_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`), DNS 301 smart-sq.ru.
 
