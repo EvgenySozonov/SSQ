@@ -72,13 +72,17 @@ node .claude/helpers/site-map-build.cjs        # обновляет README-ка�
 ## Гейты (последовательность)
 
 1. `cd design-os && npm run lint` — 5 линтеров (токены-синхрон, хардкод цветов, паритет хедера/футера, adoption, контракт структуры).
+   - В чистом worktree (изоляция, свежий клон) `lint-tokens` падает: он читает [design-os/build/tokens.css](../../../design-os/build/tokens.css)
+     до генерации, а `design-os/build/` и `design-os/node_modules/` — в [.gitignore](../../../.gitignore). Зависимости **не ставим**;
+     скопировать проверенные артефакты основного дерева:
+     `cp -R design-os/node_modules <worktree>/design-os/ && cp design-os/build/{tokens,theme}.css <worktree>/design-os/build/`.
 2. `node .claude/helpers/site-map-build.cjs --check` — карта README и sitemap свежие.
 3. qa-чек-лист [docs/common/qa.md](../../../docs/common/qa.md) «Глобальные проверки» п.1–2: сервер `cd ssq-site/www && python3 -m http.server 8000`, все внутренние ссылки живые
    (`grep -rn 'href="/' www --include=index.html` — каждая ссылка ведёт на существующий файл).
 4. Изменённые `.md` — линкер `node .claude/helpers/md-link-check.cjs <файл>`.
 5. Скриншоты до/после: локальный сервер + Playwright MCP (скилл webapp-testing), desktop (~1280px) и мобильная (~400px) ширины; прикладываются к отчёту.
 6. Деплой НЕ выполнять — после приёмки владельцем выкат по скиллу
-   [ssq-deploy-beget](../ssq-deploy-beget/SKILL.md).
+   [ssq-deploy-vercel](../ssq-deploy-vercel/SKILL.md).
 
 ## Формат отчёта (для приёмки владельца)
 

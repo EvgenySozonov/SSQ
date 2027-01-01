@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 1
+open_count: 0
 waived_count: 0
-fixed_count: 0
+fixed_count: 1
 total_count: 1
-last_updated: 2026-12-21T20:34:34.877Z
+last_updated: 2027-01-01T20:54:50.788Z
 ---
 
 # Broken Windows Ledger
@@ -15,7 +15,7 @@ last_updated: 2026-12-21T20:34:34.877Z
 
 | id | phase | kind | file | line | description | status | reason | recorded_at | resolved_at |
 |----|-------|------|------|------|-------------|--------|--------|-------------|-------------|
-| 1 | 1 | deviation | .planning/phases/01-site-dannye-i-karkas-uslug/01-07-SUMMARY.md |  | Rule 3: lint-tokens в чистом worktree требует копирования существующих node_modules + build/tokens.css (без установок) | open |  | 2026-12-21T20:34:34.877Z |  |
+| 1 | 1 | deviation | .planning/phases/01-site-dannye-i-karkas-uslug/01-07-SUMMARY.md |  | Rule 3: lint-tokens в чистом worktree требует копирования существующих node_modules + build/tokens.css (без установок) | fixed | обход в скилле ssq-add-service-content (гейт 1): cp design-os/node_modules + build/{tokens,theme}.css | 2026-12-21T20:34:34.877Z | 2027-01-01T20:54:50.788Z |
 
 ````json
 [
@@ -26,10 +26,10 @@ last_updated: 2026-12-21T20:34:34.877Z
     "file": ".planning/phases/01-site-dannye-i-karkas-uslug/01-07-SUMMARY.md",
     "line": null,
     "description": "Rule 3: lint-tokens в чистом worktree требует копирования существующих node_modules + build/tokens.css (без установок)",
-    "status": "open",
-    "reason": "",
+    "status": "fixed",
+    "reason": "обход описан в скилле ssq-add-service-content (гейт 1): копирование design-os/node_modules и build/{tokens,theme}.css в чистый worktree вместо установки зависимостей",
     "recorded_at": "2026-12-21T20:34:34.877Z",
-    "resolved_at": null,
+    "resolved_at": "2027-01-01T20:54:50.788Z",
     "milestone": "v1.0"
   }
 ]
