@@ -54,7 +54,7 @@ test("ignores external URLs, mailto, anchors and paths in fenced code", (t) => {
       "[mail](mailto:missing@example.com)",
       "[anchor](#missing)",
       "```sh",
-      "`www/index.html`",
+      "`ssq-site/www/index.html`",
       "[broken](missing.md)",
       "```",
       "",
@@ -69,8 +69,8 @@ test("ignores external URLs, mailto, anchors and paths in fenced code", (t) => {
 
 test("finds an existing root-relative backtick file reference via --root", (t) => {
   const root = fixture(t);
-  write(root, "www/index.html", "<!doctype html>");
-  const doc = write(root, "docs/example.md", "`www/index.html`\n");
+  write(root, "ssq-site/www/index.html", "<!doctype html>");
+  const doc = write(root, "docs/example.md", "`ssq-site/www/index.html`\n");
 
   const result = run(root, [doc]);
 
@@ -98,8 +98,8 @@ test("recognizes existing backtick file references of any file type", (t) => {
 
 test("does not warn for a file reference that is already an active link", (t) => {
   const root = fixture(t);
-  write(root, "www/index.html", "<!doctype html>");
-  const doc = write(root, "docs/example.md", "[`www/index.html`](../www/index.html)\n");
+  write(root, "ssq-site/www/index.html", "<!doctype html>");
+  const doc = write(root, "docs/example.md", "[`ssq-site/www/index.html`](../ssq-site/www/index.html)\n");
 
   const result = run(root, [doc]);
 

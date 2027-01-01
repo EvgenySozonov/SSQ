@@ -25,7 +25,7 @@ design-os/tokens/*.json          ← ИСТИНА в формате W3C DTCG
                                    — генерируется вместе со всеми; помечена don't-edit
 design-os/tokens/config.mjs      ← Style Dictionary конфиг
 → `npm run tokens:build` (в design-os/)
-→ [`www/styles/tokens.css`](../../../www/styles/tokens.css)          ← ГЕНЕРИРУЕМЫЙ артефакт (коммитится)
+→ [`ssq-site/www/styles/tokens.css`](../../../ssq-site/www/styles/tokens.css)          ← ГЕНЕРИРУЕМЫЙ артефакт (коммитится)
 ```
 
 - Tailwind-механика обязана попадать в генерацию: utilities app.css читают
@@ -46,7 +46,7 @@ design-os/tokens/config.mjs      ← Style Dictionary конфиг
   обёртка `@layer theme {}`); порядок генерации детерминирован структурой
   DTCG-файлов (группировка по ролям), не сортировкой по имени.
 - `tokens.css` теряет статус «ручного источника»: правки значений — только в
-  DTCG, CSS регенерируется. [`www/styles/app.css`](../../../www/styles/app.css) остаётся рукописным
+  DTCG, CSS регенерируется. [`ssq-site/www/styles/app.css`](../../../ssq-site/www/styles/app.css) остаётся рукописным
   (класс-слой не генерируется).
 - Миграция: единый ручной проход — DTCG-модель собирается ровно из текущих
   значений tokens.css (38 токенов + layout + механика), после миграции diff при
@@ -56,7 +56,7 @@ design-os/tokens/config.mjs      ← Style Dictionary конфиг
 
 - Storybook 8.6.19 (html-vite) в `design-os/`; `package.json` локальный, node_modules
   вне git; прод не трогается (www/ статичен как и был).
-- Превью историй подключает **те же** www/styles/tokens.css + `app.css` —
+- Превью историй подключает **те же** ssq-site/www/styles/tokens.css + `app.css` —
   сниппеты делят истину с прода, не дублируют стили. Файлы лежат за пределами
   project root сторибука → `viteFinal` добавляет `server.fs.allow` на корень
   репо (иначе Vite fs.strict отрежет ../www). Известный источник отладки —
@@ -97,7 +97,7 @@ design-os/lints/lint-adoption.py  ← % страниц, потребляющих
 
 ```
 правка значения  →  design-os/tokens/*.json  →  npm run tokens:build
-                 →  www/styles/tokens.css    →  lint-tokens + lint-visual
+                 →  ssq-site/www/styles/tokens.css    →  lint-tokens + lint-visual
                  →  CHANGELOG (semver)       →  commit
 правка паттерна  →  живая страница (эталон)  →  сниппет в components/ (витрина)
 ```

@@ -65,7 +65,7 @@ closing-банд главной — самостоятельная секция,
 
 - Фото объектов и фото авторов — Phase 2.
 - Форма заявки внутри секции — не делается (форма — единственный экземпляр
-  на [contacts](../../../../www/contacts/index.html), паттерн «Форма заявки»).
+  на [contacts](../../../../ssq-site/www/contacts/index.html), паттерн «Форма заявки»).
 - Сбор/валидация отзывов, CMS, бэкенд — вне секции.
 - Полнотекстовое цитирование > 1 абзаца, рейтинги-звёзды — не в Phase 1 (вопрос
   владельцу ниже).
@@ -91,6 +91,6 @@ closing-банд главной — самостоятельная секция,
 
 ## Эталоны
 
-- Карточка: [www/services/index.html](../../../../www/services/index.html) (`.card`).
-- Кнопка: [www/contacts/index.html](../../../../www/contacts/index.html) (`.btn-primary`).
-- Метадата caps: [www/index.html](../../../../www/index.html) (`.small-print`).
+- Карточка: [www/services/index.html](../../../../ssq-site/www/services/index.html) (`.card`).
+- Кнопка: [www/contacts/index.html](../../../../ssq-site/www/contacts/index.html) (`.btn-primary`).
+- Метадата caps: [www/index.html](../../../../ssq-site/www/index.html) (`.small-print`).

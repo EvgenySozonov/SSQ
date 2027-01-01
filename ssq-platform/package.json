@@ -1,0 +1,29 @@
+{
+  "name": "ssq-platform",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:admin": "npm run dev -w apps/admin",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "schema:gate": "node infra/schema-gate.mjs",
+    "schema:update": "node infra/schema-gate.mjs --update",
+    "schema:doc": "node infra/schema-doc.mjs --out ../docs/platform/specs/schema.md"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript-eslint": "^8.77.0"
+  }
+}

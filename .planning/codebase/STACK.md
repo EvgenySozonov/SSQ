@@ -8,15 +8,15 @@
 ## Прод
 
 - **HTML/CSS без сборки**: 16 страниц в `www/`, правка файла = правка сайта.
-- **Стили**: [`www/styles/app.css`](../../www/styles/app.css) — utility-слой Tailwind (utilities на
-  сгенерированной `@layer theme`-механике из www/styles/tokens.css) + класс-слой
+- **Стили**: [`ssq-site/www/styles/app.css`](../../ssq-site/www/styles/app.css) — utility-слой Tailwind (utilities на
+  сгенерированной `@layer theme`-механике из ssq-site/www/styles/tokens.css) + класс-слой
   AYOCIN (`.card`, `.price-row`, `.band-*`, `.field`, `.btn`, `.small-print`).
-- **Форма**: [www/api/contact.js](../../www/api/contact.js) — функция Vercel, `POST /v1/leads` контура, резерв — Telegram Bot API ([ADR-016](../../docs/adr/site/adr016-site-form-proxy-to-api.md)).
+- **Форма**: [ssq-site/www/api/contact.js](../../ssq-site/www/api/contact.js) — функция Vercel, `POST /v1/leads` контура, резерв — Telegram Bot API ([ADR-016](../../docs/adr/site/adr016-site-form-proxy-to-api.md)).
 - Рантайм-зависимостей нет: vanilla JS (инлайн в контактах), stdlib-only CGI.
 
 ## Dev-only (Design OS, вне git — `design-os/node_modules`)
 
-- Node/npm для контура Design OS: DTCG-токены → Style Dictionary 5 → [`www/styles/tokens.css`](../../www/styles/tokens.css)
+- Node/npm для контура Design OS: DTCG-токены → Style Dictionary 5 → [`ssq-site/www/styles/tokens.css`](../../ssq-site/www/styles/tokens.css)
   (`npm run tokens:build && npm run tokens:deploy`, [ADR-006](../../docs/adr/site/adr006-design-os.md)).
 - Пять линтеров-гейтов python-stdlib (`npm run lint`, [ADR-008](../../docs/adr/site/adr008-quality-gates.md)).
 - Storybook 8.6.19 (html-vite) — витрина сниппетов на прод-CSS.

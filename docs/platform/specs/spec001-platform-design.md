@@ -189,7 +189,8 @@ infra/             docker-compose, CI, деплой
 
 PostgreSQL, schema на модуль: `identity`, `leads`, `clients`, `projects`, `audit`, `platform`.
 Фактическая схема — [schema.md](schema.md): генерируется из живой базы
-(`node infra/schema-doc.mjs` в репозитории `ssq-platform`), руками не править. Здесь — только решения,
+(`node infra/schema-doc.mjs` в репозитории `ssq-platform`), руками не править. ER-диаграмма
+связей — [schema_erd.md](schema_erd.md). Здесь — только решения,
 которые генератор не покажет.
 
 - **Ключи ролей и прав — `code` (текст), а не суррогатный `id`.** Права ссылаются строкой кода,

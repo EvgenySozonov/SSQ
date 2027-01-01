@@ -21,7 +21,7 @@ Astro-гейты (vitest, ESLint, astro check, playwright-тесты формы)
   скриншоты); финальный взгляд — владелец по скриншотам.
 - **Безопасность перед релизом** — claude-security:scan; CONFIRMED-находки =
   блокер выката.
-- Автотесты CGI (`tests/test_contact.py`) удалены с каркасом: дым-тест заявки
+- Автотесты CGI (`ssq-site/tests/test_contact.py`) удалены с каркасом: дым-тест заявки
   — только из прода ([ADR-002](adr002-form-cgi-python-telegram.md)).
 
 ## Последствия

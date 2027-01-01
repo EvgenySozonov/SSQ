@@ -101,7 +101,7 @@
 ### Task 5: CI — сборка и деплой
 
 **Files:**
-- Create: workflow `deploy` репозитория контура (`.github/workflows/deploy.yml`)
+- Create: workflow `deploy` репозитория контура ([.github/workflows/deploy.yml](../../../.github/workflows/deploy.yml))
 - Modify: workflow `ci` репозитория контура — не дублировать проверки: деплой только после зелёного `ci`
 
 **Interfaces:**
@@ -130,7 +130,7 @@
 
 ### Task 8: Переключение формы сайта
 
-**Files:** Vercel env (владелец или `vercel` CLI), при необходимости — [www/api/contact.js](../../../www/api/contact.js) (без изменений логики).
+**Files:** Vercel env (владелец или `vercel` CLI), при необходимости — [ssq-site/www/api/contact.js](../../../ssq-site/www/api/contact.js) (без изменений логики).
 
 - [ ] **Step 1:** Vercel (Production): `SSQ_API_URL=https://api.smart-square.ru`, `SITE_KEY` = значение из `/opt/ssq/.env`; redeploy.
 - [ ] **Step 2:** Сквозной сценарий: отправка формы на `smart-square.ru` → `201`; заявка в БД; уведомление в Telegram; повторная отправка без согласия ПДн → `400`, в БД ничего не появилось.

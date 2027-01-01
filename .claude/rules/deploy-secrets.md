@@ -2,7 +2,7 @@
 paths:
   - ".env"
   - ".env.example"
-  - "www/**"
+  - "ssq-site/www/**"
 ---
 
 # Деплой и секреты

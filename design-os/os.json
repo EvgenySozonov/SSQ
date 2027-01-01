@@ -6,8 +6,8 @@
     "tokensSource": "design-os/tokens/*.json",
     "tokensMachine": "design-os/tokens/tailwind-base.json",
     "tokensBundle": "design-os/build/tokens.css",
-    "tokensDeployed": "www/styles/tokens.css",
-    "classesCss": "www/styles/app.css",
+    "tokensDeployed": "ssq-site/www/styles/tokens.css",
+    "classesCss": "ssq-site/www/styles/app.css",
     "tokenRoles": "docs/common/design-system/tokens.md",
     "guidelines": "docs/common/design-system/guidelines.md",
     "patterns": "docs/common/design-system/patterns.md",
@@ -23,11 +23,11 @@
   ],
   "agentContract": {
     "правка значения токена": "design-os/tokens/*.json → npm run tokens:build && tokens:deploy → CHANGELOG (semver)",
-    "правка класс-слоя": "www/styles/app.css (рукописный, не генерируется)",
+    "правка класс-слоя": "ssq-site/www/styles/app.css (рукописный, не генерируется)",
     "правка паттерна": "живая страница = эталон (docs/common/design-system/patterns.md); grep всех вхождений перед правкой",
     "механика Tailwind": "design-os/tokens/tailwind-base.json — машинный слой, правки синхронно с app.css",
     "не редактировать от руки": [
-      "www/styles/tokens.css"
+      "ssq-site/www/styles/tokens.css"
     ]
   },
   "forbidden": {
@@ -64,7 +64,7 @@
     "pages": {
       "index": {
         "files": [
-          "www/index.html"
+          "ssq-site/www/index.html"
         ],
         "required": [
           "photo-frame",
@@ -76,8 +76,8 @@
       },
       "direction": {
         "files": [
-          "www/services/elektromontazh/index.html",
-          "www/services/umniy-dom/index.html"
+          "ssq-site/www/services/elektromontazh/index.html",
+          "ssq-site/www/services/umniy-dom/index.html"
         ],
         "required": [
           "price-row",
@@ -87,7 +87,7 @@
       },
       "service": {
         "files": [
-          "www/services/*/*/index.html"
+          "ssq-site/www/services/*/*/index.html"
         ],
         "required": [
           "btn-primary",
@@ -96,7 +96,7 @@
       },
       "servicesList": {
         "files": [
-          "www/services/index.html"
+          "ssq-site/www/services/index.html"
         ],
         "required": [
           "card",
@@ -106,7 +106,7 @@
       },
       "contacts": {
         "files": [
-          "www/contacts/index.html"
+          "ssq-site/www/contacts/index.html"
         ],
         "required": [
           "form",
@@ -116,7 +116,7 @@
       },
       "legal": {
         "files": [
-          "www/legal/privacy/index.html"
+          "ssq-site/www/legal/privacy/index.html"
         ],
         "required": [
           "small-print"
@@ -124,7 +124,7 @@
       },
       "portfolio": {
         "files": [
-          "www/portfolio/index.html"
+          "ssq-site/www/portfolio/index.html"
         ],
         "required": [
           "small-print"

@@ -1,6 +1,6 @@
 # Аудит главной по чек-листу Hallmark — отчёт
 
-Дата: 2026-12-24. Объект: [www/index.html](../../../www/index.html) + класс-слой [www/styles/app.css](../../../www/styles/app.css).
+Дата: 2026-12-24. Объект: [ssq-site/www/index.html](../../../ssq-site/www/index.html) + класс-слой [ssq-site/www/styles/app.css](../../../ssq-site/www/styles/app.css).
 Инструмент: Hallmark v2.0 `references/gates.md` § 4 (Floor, Reflex) + `scripts/sloplint.mjs` (статический тир)
 + замеры в браузере (Playwright, локальный сервер на `www/`).
 

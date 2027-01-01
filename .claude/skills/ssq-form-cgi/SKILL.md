@@ -19,7 +19,7 @@ description: "Контракт формы заявок SSQ-site: поля/сос
 
 ## Текущее состояние (Vercel, один контур)
 
-- Эндпоинт — `/api/contact`, реализация [api/contact.js](../../../www/api/contact.js) (Node-рантайм Vercel).
+- Эндпоинт — `/api/contact`, реализация [api/contact.js](../../../ssq-site/www/api/contact.js) (Node-рантайм Vercel).
   Клиент на `/contacts/` шлёт POST JSON `{name, phone, comment, source, agree, website}`
   и ждёт `{ok:true}` либо `{ok:false, error}`.
 - Функция делает: валидацию полей, honeypot (боту — ответ как при успехе, отправки нет),
@@ -29,8 +29,8 @@ description: "Контракт формы заявок SSQ-site: поля/сос
   502 Telegram не принял, 500 нет переменных окружения.
 - Секреты — Environment Variables Vercel: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`;
   `TELEGRAM_API_BASE` — только для тестов (мок API).
-- CGI-контур снят: `www/cgi-bin/` удалён, Beget-деплой закрыт ([ADR-012](../../../docs/adr/site/adr012-vercel-hosting.md)).
-- Тесты контура — [`tests/contact.test.cjs`](../../../tests/contact.test.cjs): `node tests/contact.test.cjs`
+- CGI-контур снят: `ssq-site/www/cgi-bin/` удалён, Beget-деплой закрыт ([ADR-012](../../../docs/adr/site/adr012-vercel-hosting.md)).
+- Тесты контура — [`ssq-site/tests/contact.test.cjs`](../../../ssq-site/tests/contact.test.cjs): `node ssq-site/tests/contact.test.cjs`
   (мок Telegram, секреты не нужны). Локальный `python3 -m http.server` функцию не исполняет —
   доставка проверяется на preview/prod деплое.
 

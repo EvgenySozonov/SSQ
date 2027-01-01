@@ -18,17 +18,17 @@ description: "Деплой SSQ-site на Vercel (ADR-012): Git-connect прод,
   авто-деплой; PR → превью-деплой. Ручной выкат не нужен.
 - Статика без сборки: **Framework Preset = Other**, Build Command пустой,
   **Root Directory = `www`** (так настроено в проекте). Поэтому:
-  - статика раздаётся из корня проекта, конфиг — [www/vercel.json](../../../www/vercel.json);
-  - серверные функции собираются из `www/api/` — там живёт форма
-    [www/api/contact.js](../../../www/api/contact.js) → `/api/contact` ([ADR-013](../../../docs/adr/site/adr013-form-vercel-function-telegram.md));
+  - статика раздаётся из корня проекта, конфиг — [ssq-site/www/vercel.json](../../../ssq-site/www/vercel.json);
+  - серверные функции собираются из `ssq-site/www/api/` — там живёт форма
+    [ssq-site/www/api/contact.js](../../../ssq-site/www/api/contact.js) → `/api/contact` ([ADR-013](../../../docs/adr/site/adr013-form-vercel-function-telegram.md));
   - файл `vercel.json` в корне репозитория не читается (перенесён в `www/`, 2026-12-25).
-- Сборка/Node-рантайм — только функции в `www/api/` ([ADR-013](../../../docs/adr/site/adr013-form-vercel-function-telegram.md)); страницы без сборки ([ADR-012](../../../docs/adr/site/adr012-vercel-hosting.md)).
+- Сборка/Node-рантайм — только функции в `ssq-site/www/api/` ([ADR-013](../../../docs/adr/site/adr013-form-vercel-function-telegram.md)); страницы без сборки ([ADR-012](../../../docs/adr/site/adr012-vercel-hosting.md)).
 
 ## Шаги первичной настройки проекта (при миграции с Beget)
 
 1. Vercel → New Project → Import Git Repository (`EvgenySozonov/ssq-site`) →
    Framework Preset **Other**, Build Command пустой, **Root Directory `www`**
-   (именно так, иначе функции из `www/api` не соберутся).
+   (именно так, иначе функции из `ssq-site/www/api` не соберутся).
 2. Секреты → Project Settings → **Environment Variables** (имена — совместимы
    с [.env.example](../../../.env.example); значения не печатать, не коммитить).
 3. Первый деплой на дефолтный домен `*.vercel.app`; сверить 16 страниц по
@@ -45,7 +45,7 @@ description: "Деплой SSQ-site на Vercel (ADR-012): Git-connect прод,
 
 ## Гейты (до push)
 
-1. Локально (`cd www && python3 -m http.server 8000`) правленные страницы
+1. Локально (`cd ssq-site/www && python3 -m http.server 8000`) правленные страницы
    открываются, внутренние ссылки живые — чек-лист [docs/common/qa.md](../../../docs/common/qa.md).
 2. Хедер/футер идентичны во всех правленых страницах.
 3. claude-security:scan перед релизом; CONFIRMED-находки = блокер.

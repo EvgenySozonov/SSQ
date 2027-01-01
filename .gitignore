@@ -9,7 +9,7 @@
 .env-ssq
 
 # python bytecode артефакты CGI
-www/cgi-bin/__pycache__/
+ssq-site/www/cgi-bin/__pycache__/
 tmp/
 # Structurizr Lite runtime artifacts
 /docs/architecture/site/c4/.structurizr/

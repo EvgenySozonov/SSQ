@@ -9,7 +9,7 @@
 | Файл | Что здесь | Что НЕ здесь |
 |---|---|---|
 | [../../design-os/tokens/](../../../design-os/tokens) | **источник значений** (DTCG JSON, правки здесь) | роли, приёмы |
-| [../../[`www/styles/tokens.css`](../../../www/styles/tokens.css)](../../../www/styles/tokens.css) | сгенерированные значения (Style Dictionary) | правки от руки, роли |
+| [../../[`ssq-site/www/styles/tokens.css`](../../../ssq-site/www/styles/tokens.css)](../../../ssq-site/www/styles/tokens.css) | сгенерированные значения (Style Dictionary) | правки от руки, роли |
 | [tokens.md](tokens.md) | роли токенов, a11y, адаптации от референса | значения (ссылка), приёмы |
 | [guidelines.md](guidelines.md) | видение AYOCIN, компоненты референса, Do/Don't, imagery | наши токены, паттерны сайта |
 | [patterns.md](patterns.md) | эталоны паттернов сайта (файл + критерий сверки) | токены, приёмы |
@@ -22,9 +22,9 @@ patterns.md; всё остальное — указатели.
 
 ## Как устроен код-слой (с 2026-12-11 — генерируемый)
 
-- www/styles/tokens.css — **сгенерированный артефакт** (Style Dictionary 5,
+- ssq-site/www/styles/tokens.css — **сгенерированный артефакт** (Style Dictionary 5,
   W3C DTCG); истина значений — `design-os/tokens/*.json`; НЕ редактировать от руки
-- [`www/styles/app.css`](../../../www/styles/app.css) — utility-слой Tailwind + класс-слой AYOCIN
+- [`ssq-site/www/styles/app.css`](../../../ssq-site/www/styles/app.css) — utility-слой Tailwind + класс-слой AYOCIN
   (`.card`, `.price-row`, `.band-*`, `.field`); подключает токены
   `@import "./tokens.css"` FIRST
 - 16 страниц подключают `/styles/app.css`

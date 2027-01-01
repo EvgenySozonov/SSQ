@@ -8,12 +8,12 @@
 - DTCG-источник: [design-os/tokens/](../../tokens/) (primitive.color.json,
   semantic.json, typography.json, radius.json, motion.json, layout.json).
 - Сборка: `cd design-os && npm run tokens:build && npm run tokens:deploy`
-  → деплой в [www/styles/tokens.css](../../../www/styles/tokens.css).
+  → деплой в [www/styles/tokens.css](../../../ssq-site/www/styles/tokens.css).
 - Правила использования токенов в разметке: [.claude/rules/style-tokens.md](../../../.claude/rules/style-tokens.md).
 
 ## Класс-слой (классы, которыми верстаются секции)
 
-- Скомпилированный слой: [www/styles/app.css](../../../www/styles/app.css)
+- Скомпилированный слой: [www/styles/app.css](../../../ssq-site/www/styles/app.css)
   (Tailwind-подобные утилиты + компонентные классы `shell`, `band`, `band-day`,
   `band-espresso`, `card`, `btn`/`btn-primary`/`btn-secondary`/`btn-light`,
   `price-row`, `field`, `small-print`, `photo-frame`).

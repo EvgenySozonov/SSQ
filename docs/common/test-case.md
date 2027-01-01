@@ -8,7 +8,7 @@
 
 - `find www -name "index.html" | wc -l` возвращает `16`; полная карта URL ↔ файл — секция «Карта URL↔файл» [README.md](../../README.md).
 - Открываются `/`, `/services/`, оба направления, девять страниц услуг, `/contacts/`, `/legal/privacy/` и `/portfolio/`.
-- Локальный запуск: `cd www && python3 -m http.server 8000`; каждая страница открывается без ошибок, внутренние ссылки ведут на существующие страницы.
+- Локальный запуск: `cd ssq-site/www && python3 -m http.server 8000`; каждая страница открывается без ошибок, внутренние ссылки ведут на существующие страницы.
 - Новое направление/услуга — по процедуре скилла [ssq-add-service-content](../../.claude/skills/ssq-add-service-content/SKILL.md); карта и sitemap обновляются скриптом `site-map-build.cjs`, автогенерации маршрутов нет ([ADR-003](../adr/site/adr003-static-website-no-build.md)).
 
 ## 2. AYOCIN, структура и адаптивность
@@ -48,7 +48,7 @@
 ## 7. Деплой и приёмка прода
 
 - Перед выкатом пройдены [qa.md](qa.md), [security-checklist.md](security-checklist.md) и гейты [ssq-deploy-beget](../../.claude/skills/ssq-deploy-beget/SKILL.md).
-- Деплой — Vercel из GitHub без этапа сборки; CGI-контура больше нет, форма идёт через серверную функцию [api/contact.js](../../www/api/contact.js) → Telegram ([ADR-013](../adr/site/adr013-form-vercel-function-telegram.md)), секреты — в Environment Variables Vercel.
+- Деплой — Vercel из GitHub без этапа сборки; CGI-контура больше нет, форма идёт через серверную функцию [api/contact.js](../../ssq-site/www/api/contact.js) → Telegram ([ADR-013](../adr/site/adr013-form-vercel-function-telegram.md)), секреты — в Environment Variables Vercel.
 - После выката сайт открывается на `smart-square.ru`, тестовая заявка доставляется в Telegram, сбой доставки возвращает честный `502 {ok:false}`.
 - `smart-sq.ru` отвечает 301-редиректом на `smart-square.ru`.
 - `.env` отсутствует в git: `git check-ignore .env` возвращает путь; в репозитории допустим только [.env.example](../../.env.example).

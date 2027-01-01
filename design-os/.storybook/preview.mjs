@@ -1,5 +1,5 @@
-import "../../www/styles/tokens.css";
-import "../../www/styles/app.css";
+import "../ssq-site/www/styles/tokens.css";
+import "../ssq-site/www/styles/app.css";
 
 // Фон превью = канва Porcelain (контекст живой страницы).
 export const parameters = {

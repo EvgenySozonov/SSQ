@@ -2,7 +2,7 @@
 
 - **Дата**: 2026-12-25
 - **План**: [plan001-slice-1.md](../plans/plan001-slice-1.md)
-- **Проверено**: API — 34 теста в 9 файлах (`npx vitest run` в `ssq-platform`), сайт — 13/13 (`node tests/contact.test.cjs`), админка — ручной прогон в браузере на сид-данных.
+- **Проверено**: API — 34 теста в 9 файлах (`npx vitest run` в `ssq-platform`), сайт — 13/13 (`node ssq-site/tests/contact.test.cjs`), админка — ручной прогон в браузере на сид-данных.
 
 ## Сценарии
 
@@ -14,7 +14,7 @@
 | 4 | Конвертация создаёт клиента, проект и участие менеджера | пройден | `test/convert.test.ts` |
 | 5 | Прораб не видит заявки и чужой проект | пройден | `test/rbac.test.ts`, `test/acceptance.test.ts` |
 | 6 | Действия попадают в журнал | пройден | `test/audit.test.ts`, `test/convert.test.ts` |
-| 7 | Форма сайта: API основным каналом, Telegram резервом, 502 при двух отказах | пройден | [tests/contact.test.cjs](../../../tests/contact.test.cjs) |
+| 7 | Форма сайта: API основным каналом, Telegram резервом, 502 при двух отказах | пройден | [ssq-site/tests/contact.test.cjs](../../../ssq-site/tests/contact.test.cjs) |
 | 8 | Сид идемпотентен (4 пользователя, 3 клиента, 3 заявки, 3 проекта) | пройден | `test/seed.test.ts` |
 
 ## Ручной прогон

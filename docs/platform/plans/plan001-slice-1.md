@@ -38,12 +38,12 @@
 ### Task 1: Каркас репозитория
 
 **Files:**
-- Create: `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `ssq-platform/.gitignore`, `.nvmrc`, `ssq-platform/.env.example`, `ssq-platform/README.md`, `infra/docker-compose.yml`, `apps/api/package.json`, `apps/api/tsconfig.json`, `packages/contracts/package.json`, `packages/ui/package.json`
+- Create: `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, [ssq-platform/.gitignore](../../../ssq-platform/.gitignore), `.nvmrc`, `ssq-platform/.env.example`, [ssq-platform/README.md](../../../ssq-platform/README.md)`, `infra/docker-compose.yml`, `apps/api/package.json`, `apps/api/tsconfig.json`, `packages/contracts/package.json`, `packages/ui/package.json`
 
 **Interfaces:**
 - Produces: команды `pnpm -r typecheck`, `pnpm -r test`, `pnpm -r lint`; сервис `postgres` на `localhost:5433` (база `ssq`, пользователь `ssq`, пароль `ssq`).
 
-- [ ] **Step 1:** `git init`, `ssq-platform/.gitignore` (`node_modules`, `dist`, `.env`, `coverage`), `.nvmrc` = `24`.
+- [ ] **Step 1:** `git init`, [ssq-platform/.gitignore](../../../ssq-platform/.gitignore) (`node_modules`, `dist`, `.env`, `coverage`), `.nvmrc` = `24`.
 - [ ] **Step 2:** `pnpm-workspace.yaml` — `packages: ['apps/*', 'packages/*']`; корневой `package.json` со скриптами `typecheck`, `test`, `lint` через `pnpm -r`.
 - [ ] **Step 3:** `infra/docker-compose.yml` — `postgres:18`, порт `5433:5432`, том, healthcheck.
 - [ ] **Step 4:** `.env.example` — `PORT=3000`, `DATABASE_URL=postgres://ssq:ssq@localhost:5433/ssq`, `JWT_SECRET=`, `APP_ORIGIN=http://localhost:3001`, `SITE_KEY=`.
@@ -228,7 +228,7 @@
 ### Task 13: сайт — прокси в API
 
 **Files:**
-- Modify: `SSQ-site/www/api/contact.js`, `SSQ-site/tests/contact.test.cjs`, `SSQ-site/.env.example` (упоминание `SSQ_API_URL`, `SITE_KEY`)
+- Modify: `SSQ-site/ssq-site/www/api/contact.js`, `SSQ-site/ssq-site/tests/contact.test.cjs`, `SSQ-site/.env.example` (упоминание `SSQ_API_URL`, `SITE_KEY`)
 - Create: [`docs/adr/site/adr016-site-form-proxy-to-api.md`](../../adr/site/adr016-site-form-proxy-to-api.md) (в репозитории сайта)
 
 **Interfaces:**
@@ -237,7 +237,7 @@
 - [ ] **Step 1:** Тест: при доступном API функция шлёт туда и не шлёт в Telegram; при `503` от API — отправляет в Telegram и отвечает `200`; при двух отказах — `502`.
 - [ ] **Step 2:** Реализация: `fetch(SSQ_API_URL + '/v1/leads', { signal: AbortSignal.timeout(5000) })` с заголовком `X-Site-Key`; Telegram остаётся резервом.
 - [ ] **Step 3:** ADR-016: функция Vercel — прокси в контур, Telegram — резервный канал; ADR-013 не отменяется, уточняется.
-- [ ] **Step 4:** `node --test tests/contact.test.cjs` — PASS; Commit `feat(site): форма отправляется в API контура`.
+- [ ] **Step 4:** `node --test ssq-site/tests/contact.test.cjs` — PASS; Commit `feat(site): форма отправляется в API контура`.
 
 ---
 

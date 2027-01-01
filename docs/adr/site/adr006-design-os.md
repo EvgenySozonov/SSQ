@@ -5,7 +5,7 @@
 
 ## Контекст
 
-После выноса токенов в www/styles/tokens.css (2026-12-10) владелец заказал
+После выноса токенов в ssq-site/www/styles/tokens.css (2026-12-10) владелец заказал
 «полный индустриальный стек»; из трёх режимов выбран учебный (агент-первый и
 enterprise отклонены). Дизайн-док:
 [specs/spec002-design-os-design.md](../../site/specs/spec002-design-os-design.md).
@@ -14,7 +14,7 @@ enterprise отклонены). Дизайн-док:
 
 - **Истина токенов** — W3C DTCG 2025.10 в `design-os/tokens/*.json`
   (8 примитивов → semantic через aliases; механика Tailwind — raw-passthrough
-  `tailwind-base.json`); [`www/styles/tokens.css`](../../../www/styles/tokens.css) — ГЕНЕРИРУЕМЫЙ артефакт
+  `tailwind-base.json`); [`ssq-site/www/styles/tokens.css`](../../../ssq-site/www/styles/tokens.css) — ГЕНЕРИРУЕМЫЙ артефакт
   (Style Dictionary 5, `npm run tokens:build && npm run tokens:deploy`), руками не
   редактируется.
 - **Гейты** (python stdlib, npm run lint): lint-tokens (манифест os.json +

@@ -30,7 +30,7 @@
 
 ## Unit-тесты CGI
 
-В текущем каркасе unit-набора для [`www/api/contact.js`](../../www/api/contact.js) нет (набор снят вместе с `site/`;
+В текущем каркасе unit-набора для [`ssq-site/www/api/contact.js`](../../ssq-site/www/api/contact.js) нет (набор снят вместе с `site/`;
 история — git). Ручной чек-лист «Форма» в [docs/common/qa.md](../../docs/common/qa.md) — действующий контракт.
 Возврат тестов — отдельное решение ([.planning/ROADMAP.md](../ROADMAP.md), Phase 1+).
 

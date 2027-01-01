@@ -18,7 +18,7 @@
 - Токены: с 2026-12-11 источник — DTCG ([ADR-006](adr006-design-os.md));
   роли и a11y-адаптации (muted/danger затемнены ради AA) —
   [design-system/tokens.md](../../common/design-system/tokens.md).
-- Доки разнесены по слоям без дублей: значения → [`www/styles/tokens.css`](../../../www/styles/tokens.css)
+- Доки разнесены по слоям без дублей: значения → [`ssq-site/www/styles/tokens.css`](../../../ssq-site/www/styles/tokens.css)
   (генерируемый), роли → tokens.md, правила → guidelines.md, эталоны →
   [design-system/patterns.md](../../common/design-system/patterns.md); единая дверь —
   [design-system/index.md](../../common/design-system/index.md).

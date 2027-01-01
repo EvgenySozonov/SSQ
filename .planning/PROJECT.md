@@ -9,8 +9,8 @@
 ## Контекст
 
 - Текущий каркас — статика: 16 собранных HTML-страниц в `www/`, правка файла = правка сайта, сборки нет ([ADR-003](../docs/adr/site/adr003-static-website-no-build.md), карта — README секция «Карта URL↔файл»). Прежний Astro-каркас `site/` снят 2026-12-09; его реализация Phase 1 больше не является основой.
-- Форма заявок — [`www/api/contact.js`](../www/api/contact.js): функция Vercel пересылает заявку в `POST /v1/leads` контура, резерв — Telegram ([ADR-013](../docs/adr/site/adr013-form-vercel-function-telegram.md), [ADR-016](../docs/adr/site/adr016-site-form-proxy-to-api.md)); Python CGI на Beget снят ([ADR-012](../docs/adr/site/adr012-vercel-hosting.md)), безопасность формы — [ADR-004](../docs/adr/site/adr004-form-cgi-security.md).
-- Дизайн — тема AYOCIN: значения в DTCG-токенах Design OS, www/styles/tokens.css генерируется Style Dictionary ([ADR-005](../docs/adr/site/adr005-design-system-ayocin.md), [ADR-006](../docs/adr/site/adr006-design-os.md)).
+- Форма заявок — [`ssq-site/www/api/contact.js`](../ssq-site/www/api/contact.js): функция Vercel пересылает заявку в `POST /v1/leads` контура, резерв — Telegram ([ADR-013](../docs/adr/site/adr013-form-vercel-function-telegram.md), [ADR-016](../docs/adr/site/adr016-site-form-proxy-to-api.md)); Python CGI на Beget снят ([ADR-012](../docs/adr/site/adr012-vercel-hosting.md)), безопасность формы — [ADR-004](../docs/adr/site/adr004-form-cgi-security.md).
+- Дизайн — тема AYOCIN: значения в DTCG-токенах Design OS, ssq-site/www/styles/tokens.css генерируется Style Dictionary ([ADR-005](../docs/adr/site/adr005-design-system-ayocin.md), [ADR-006](../docs/adr/site/adr006-design-os.md)).
 - Владелец — соло; контент ведёт через git/HTML, CMS не нужна; Claude Code — исполнитель.
 
 ## Scope v1.0 «Первый релиз» (текущий)
@@ -51,5 +51,5 @@
 
 - Гейты итерации: пять линтеров Design OS (`cd design-os && npm run lint`) + мобильные ~400px без горизонтального скролла + `prefers-reduced-motion` + хедер/футер во всех страницах без расхождений.
 - Секреты вне docroot: `/home/<user>/.env-ssq`; `.env` не попадает в git (только [`.env.example`](../.env.example)).
-- Сгенерированное ([`www/styles/tokens.css`](../www/styles/tokens.css), Storybook-сборка, C4 JSON) — не править от руки; изменения токенов — через `npm run tokens:build && npm run tokens:deploy` + semver-бамп CHANGELOG.
+- Сгенерированное ([`ssq-site/www/styles/tokens.css`](../ssq-site/www/styles/tokens.css), Storybook-сборка, C4 JSON) — не править от руки; изменения токенов — через `npm run tokens:build && npm run tokens:deploy` + semver-бамп CHANGELOG.
 - Докс = источник правды: архитектурные решения правят [docs/adr](../docs/adr/) синхронно с кодом и скиллами.

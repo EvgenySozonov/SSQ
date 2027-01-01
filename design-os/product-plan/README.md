@@ -8,7 +8,7 @@
 
 | Фаза Builder Methods | Здесь | Носитель |
 |---|---|---|
-| 1. Product Planning (`/product-vision`, `/product-roadmap`) | GSD-discuss | [.claude/skills/](../../.claude/skills/) (`gsd-discuss-phase`), `01-CONTEXT.md` фаз (не заводить повторно) |
+| 1. Product Planning (`/product-vision`, `/product-roadmap`) | GSD-discuss | [.claude/skills/](../../.claude/skills) (`gsd-discuss-phase`), `01-CONTEXT.md` фаз (не заводить повторно) |
 | 2. Design System (`/design-tokens`, `/design-shell`) | выполнено | [ADR-005](../../docs/adr/site/adr005-design-system-ayocin.md), [ADR-006](../../docs/adr/site/adr006-design-os.md), токены [tokens/](../tokens/) |
 | 3. Section Design (`/shape-section`, `/design-screen`) | скиллы | `ssq-section-spec` → `ssq-design-screen` |
 | 4. Export (`/export-product`) | скилл | `ssq-export-product` |
@@ -33,7 +33,7 @@ product-plan/
 3. Компоненты — React + Tailwind-классы; значения — токены AYOCIN через
    `design-system/`-указатели, hex в компонентах запрещён (как в www/).
 4. Режим статического сайта: компонент конвертируется агентом в HTML-эталон под
-   класс-слой [www/styles/app.css](../../www/styles/app.css); правки `www/` — только
+   класс-слой [www/styles/app.css](../../ssq-site/www/styles/app.css); правки `www/` — только
    через гейты [qa.md](../../docs/common/qa.md). В `product-plan/` правки www/ не производятся.
 5. Пакет собирается на экспорт целиком: инструкция + промпты всегда в комплекте
    (агент-исполнитель должен получать их без ручного пересказа).

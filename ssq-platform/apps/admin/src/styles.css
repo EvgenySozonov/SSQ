@@ -1,0 +1,51 @@
+:root {
+  /* Значения — из общего DTCG-источника design-os (тема AYOCIN):
+     tokens.css подключается в main.tsx перед этим файлом. */
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --ink: var(--color-text);
+  --muted: var(--color-text-muted);
+  --line: var(--color-line);
+  --accent: var(--color-accent);
+  --danger: var(--color-danger);
+  --radius: var(--radius-s);
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; padding: 24px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 24px; }
+.brand { font-weight: 700; letter-spacing: 0.12em; }
+.sidebar nav { display: flex; flex-direction: column; gap: 8px; }
+.sidebar a { color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 8px; }
+.sidebar a.active { background: var(--surface); color: var(--ink); }
+.me { margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+.content { flex: 1; padding: 32px; }
+.center { display: grid; place-items: center; min-height: 100vh; }
+h1 { font-size: 22px; margin: 0 0 20px; }
+h2 { font-size: 16px; margin: 24px 0 12px; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
+th { color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: var(--line); }
+.badge.new { background: #efe3c8; }
+.badge.contacted { background: #dfe6d3; }
+.badge.qualified { background: #d5e0ea; }
+.badge.converted { background: #cfe0cf; }
+.badge.rejected { background: #ead9d3; }
+button, .button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.link { border: none; background: none; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
+input, select, textarea { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); width: 100%; }
+form { display: grid; gap: 12px; max-width: 460px; }
+.row { display: flex; gap: 12px; align-items: center; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.error { color: var(--danger); font-size: 14px; }
+.muted { color: var(--muted); font-size: 13px; }
+.timeline { display: grid; gap: 10px; }
+.timeline .item { border-left: 2px solid var(--line); padding-left: 12px; font-size: 14px; }
+.grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }

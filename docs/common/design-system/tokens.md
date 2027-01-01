@@ -1,7 +1,7 @@
 # Токены — роли и a11y
 
 Источники значений с 2026-12-11 — DTCG-файлы `design-os/tokens/*.json`; в
-[../../www/styles/tokens.css](../../../www/styles/tokens.css) они попадают генерацией
+[../../ssq-site/www/styles/tokens.css](../../../ssq-site/www/styles/tokens.css) они попадают генерацией
 (Style Dictionary; НЕ редактировать от руки). Здесь — только роли, соответствие референсу AYOCIN и
 a11y-примечания. Названия токенов при смене темы не меняются.
 

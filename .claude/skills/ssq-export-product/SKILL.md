@@ -32,8 +32,8 @@ description: "Сборка handoff-пакета design-os/product-plan/ по п�
 ## Режим статики (сайт SSQ)
 
 1. Конвертация компонента в HTML-эталон: `product-plan/preview/<section-id>/index.html`
-   — разметка под живой класс-слой [app.css](../../../www/styles/app.css), токены —
-   [tokens.css-роли](../../../www/styles/tokens.css) (по правилам
+   — разметка под живой класс-слой [app.css](../../../ssq-site/www/styles/app.css), токены —
+   [tokens.css-роли](../../../ssq-site/www/styles/tokens.css) (по правилам
    [style-tokens](../../../.claude/rules/style-tokens.md)), sample-данные из `sample-data.ts`.
 2. Проверки preview: линтеры Design OS НЕ обязаны проходить (dev-слой), но
    контраст/reduced-motion/семантика — по [qa.md](../../../docs/common/qa.md) вручную.

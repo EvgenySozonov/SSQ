@@ -19,7 +19,7 @@ description: "React-компонент экрана секции SSQ-site по �
    `sample-data.ts` (в рендере не хардкодить).
 3. **Значения** — только токены AYOCIN (ссылки на [tokens/](../../../design-os/tokens/),
    CSS-переменные), hex-значения запрещены ([ADR-006](../../../docs/adr/site/adr006-design-os.md)).
-   Tailwind-слой у сайта уже Tailwind-подобен ([app.css](../../../www/styles/app.css)) —
+   Tailwind-слой у сайта уже Tailwind-подобен ([app.css](../../../ssq-site/www/styles/app.css)) —
    классы компонента сверять с существующим класс-слоем, чтобы конвертация в HTML
    была прямой.
 4. **TDD по `tests.md`** — раннер по конвенции прогона 2026-12-19:
@@ -34,7 +34,7 @@ description: "React-компонент экрана секции SSQ-site по �
 
 - **JSX-атрибут класса — `class`, не `className`**: компонент конвертируется в HTML
   напрямую (ADR-011), прямая конвертация важнее dev-only предупреждения React.
-- **Нужной утилиты нет в класс-слое** ([www/styles/app.css](../../../www/styles/app.css)): рабочий вариант —
+- **Нужной утилиты нет в класс-слое** ([ssq-site/www/styles/app.css](../../../ssq-site/www/styles/app.css)): рабочий вариант —
   локальный shim в preview с пометкой «не прод»; попадание утилиты в класс-слой —
   отдельная правка через гейты ADR-008, не в этом скилле.
 - Скриншоты приёмки — рядом с preview (`preview/<id>/screenshot-<w>.png`).

@@ -49,7 +49,7 @@
 | Проба | Зона | Ожидание | Факт |
 |---|---|---|---|
 | `site/src/data/site.json` (повторно) | astro-code | повторная инжекция | нет: Read-дедуп вернул «файл не менялся», инжекции не было |
-| [`example/index.html`](../../../example/index.html) | вне всех зон | ничего | ✅ **ни одного** `.claude/rules` в инжекции |
+| [`ssq-site/example/index.html`](../../../ssq-site/example/index.html) | вне всех зон | ничего | ✅ **ни одного** `.claude/rules` в инжекции |
 | `site/src/styles/tokens.css` (повторно) | style-tokens | повторная инжекция | нет — правило уже в контексте сессии |
 | `site/public/cgi-bin/contact.py` (впервые) | form-cgi + deploy-secrets | оба правила | нет — **оба правила уже в контексте** сессии |
 | `site/package.json` | вне зон (`site/src/**`) | ничего | ✅ ничего не пришло |

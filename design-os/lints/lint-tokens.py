@@ -10,7 +10,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]  # корень репо
+def _repo_root(start):
+    for cand in start.parents:
+        if (cand / ".git").exists():
+            return cand
+    return start.parents[2]
+
+
+ROOT = _repo_root(__import__("pathlib").Path(__file__).resolve())
 OS_JSON = Path(__file__).resolve().parents[1] / "os.json"
 
 

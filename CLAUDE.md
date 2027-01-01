@@ -32,7 +32,7 @@
 - Notion / Confluence — задачи и документация.
 - Jira — управление задачами проекта.
 - VSCode, ZED, XCode - просмотр и редактирование остальных файлов, IDE.
-- Проектные команды/гейты (см. также [docs/common/qa.md](docs/common/qa.md)): проверка ссылок в md — `node .claude/helpers/md-link-check.cjs <файл>`; линтеры Design OS — `cd design-os && npm run lint`; генерация токенов — `cd design-os && npm run tokens:build && npm run tokens:deploy`; локальный запуск сайта — `cd www && python3 -m http.server 8000`; схема БД контура — `cd ../ssq-platform && npm run schema:gate` (гейт в конце каждой фазы с миграциями; обновление документа — `npm run schema:update`); контекст кода — `trail ask "<вопрос>"`.
+- Проектные команды/гейты (см. также [docs/common/qa.md](docs/common/qa.md)): проверка ссылок в md — `node .claude/helpers/md-link-check.cjs <файл>`; линтеры Design OS — `cd design-os && npm run lint`; генерация токенов — `cd design-os && npm run tokens:build && npm run tokens:deploy`; локальный запуск сайта — `cd ssq-site/www && python3 -m http.server 8000`; схема БД контура — `cd ssq-platform && npm run schema:gate` (гейт в конце каждой фазы с миграциями; обновление документа — `npm run schema:update`); контекст кода — `trail ask "<вопрос>"`.
 - Сторонние дизайн-скиллы — справочные: `ui-ux-pro-max` (стоит глобально в `~/.claude/skills/`), `hallmark`, `frontend-design`. Из них берутся только идеи по стилям, палитрам, типографике и UX-эвристикам. Цвет, типографика и токены — только из `design-os` (тема AYOCIN), процесс секций — `ssq-design-system` / `ssq-design-screen`; расхождение со справочником решается в пользу проекта.
 
 # Правило нейминга файлов в проектах:
@@ -95,8 +95,8 @@
 
 # Запуск для проверки
 
-- Сайт (`www/`, статический HTML без сборки): `cd www && python3 -m http.server 8000` → http://localhost:8000
-- Референс-визитка (`example/`): открыть [`example/index.html`](example/index.html) в браузере или тем же способом из `example/`.
+- Сайт (`ssq-site/www/`, статический HTML без сборки): `cd ssq-site/www && python3 -m http.server 8000` → http://localhost:8000
+- Референс-визитка (`example/`): открыть [`ssq-site/example/index.html`](ssq-site/example/index.html) в браузере или тем же способом из `example/`.
 - Карта URL↔файл — [README.md](README.md) (секция «Карта URL↔файл», генерируется
   `node .claude/helpers/site-map-build.cjs`); деплой — скилл ssq-deploy-beget;
   добавление страниц — скилл ssq-add-service-content.
@@ -104,11 +104,11 @@
 # Конвенции
 
 - Описание приведено в [.planning/codebase/ARCHITECTURE.md](.planning/codebase/ARCHITECTURE.md)
-  ⚠️ Каркас с 2026-12-09 статический (www/, без Astro) — часть доков под каркасом Astro
+  ⚠️ Каркас с 2026-12-09 статический (ssq-site/www/, без Astro) — часть доков под каркасом Astro
   частично устарела, см. шапки доков и [docs/adr/site/](docs/adr/site/).
   Текущая истина о структуре — карта URL↔файл в [README.md](README.md)
   (генерируется `site-map-build.cjs`),
   лог не-архитектурных решений — [docs/common/memory.md](docs/common/memory.md),
   архитектурные решения сайта — [docs/adr/site/](docs/adr/site/),
-  контура (репозиторий `ssq-platform`) — [docs/adr/platform/](docs/adr/platform/);
+  контура (каталог `ssq-platform/`) — [docs/adr/platform/](docs/adr/platform/);
   карта групп документации — [docs/README.md](docs/README.md).

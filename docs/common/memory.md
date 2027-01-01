@@ -23,7 +23,7 @@
 | [ADR-010](../adr/site/adr010-c4-docs.md) | Архдок — C4 в Structurizr DSL (модель требует ревизии после снятия Astro) | Accepted |
 | [ADR-011](../adr/site/adr011-design-os-product-plan.md) | Design OS — процесс «логика → код» по модели Builder Methods: спека секции + TS data-shape до React-компонента; двухрежимный пакет (React / HTML-эталон); Product Planning остаётся у GSD | Accepted |
 | [ADR-012](../adr/site/adr012-vercel-hosting.md) | Хостинг Vercel вместо Beget (ADR-001/002/004 superseded); форма — внешний сервис, выбор при реализации | Accepted (в части формы superseded ADR-013) |
-| [ADR-013](../adr/site/adr013-form-vercel-function-telegram.md) | Форма заявок: серверная функция Vercel [api/contact.js](../../www/api/contact.js) → Telegram; внешний форм-сервис отклонён (нет нативного Telegram, ломает JSON-контракт клиента) | Accepted |
+| [ADR-013](../adr/site/adr013-form-vercel-function-telegram.md) | Форма заявок: серверная функция Vercel [api/contact.js](../../ssq-site/www/api/contact.js) → Telegram; внешний форм-сервис отклонён (нет нативного Telegram, ломает JSON-контракт клиента) | Accepted |
 | [ADR-014](../adr/platform/adr014-operational-monolith.md) | Операционный контур: модульный монолит с границами под выделение сервисов — schema на модуль, outbox, UUIDv7, OpenAPI `/v1`; микросервисы отклонены | Accepted |
 | [ADR-015](../adr/platform/adr015-two-repos-three-deploys.md) | Два репозитория (`SSQ-site`, `ssq-platform`) и три независимых деплоя; React для кабинета и ЛК клиента; документация — в `SSQ-site/docs` по группам | Accepted |
 | [ADR-016](../adr/site/adr016-site-form-proxy-to-api.md) | Форма сайта: прокси в `POST /v1/leads` контура, Telegram — резервный канал | Accepted |
@@ -54,13 +54,13 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   бакет `beget-ssq` создаётся только из панели, ключи — на бакет) записаны там же.
 
 ## 2026-12-25. Строгий CSP без unsafe-inline; заголовки безопасности на Vercel
-- В [www/vercel.json](../../www/vercel.json) включены заголовки: CSP
+- В [ssq-site/www/vercel.json](../../ssq-site/www/vercel.json) включены заголовки: CSP
   (`default-src 'self'`, `script-src 'self'`, `style-src 'self' https://fonts.googleapis.com`,
   `font-src https://fonts.gstatic.com`, `connect-src 'self'`, `frame-ancestors 'self'`,
   `object-src 'none'`), nosniff, X-Frame-Options SAMEORIGIN, Referrer-Policy
   strict-origin-when-cross-origin, HSTS на год без preload, Permissions-Policy без камеры/микрофона/
   геолокации/платежей/USB.
-- Чтобы убрать `'unsafe-inline'`: скрипт формы вынесен в [www/js/contact-form.js](../../www/js/contact-form.js),
+- Чтобы убрать `'unsafe-inline'`: скрипт формы вынесен в [ssq-site/www/js/contact-form.js](../../ssq-site/www/js/contact-form.js),
   32 инлайновых `style="border-radius: var(--radius-pill)"` заменены классом `.radius-pill`,
   высота hero — классом `.hero-photo`, пропорция фото — классом `aspect-[4/3]`.
 - `element.style`, который пишет GSAP, CSP не блокирует (это CSSOM, не разметка) — анимации
@@ -69,14 +69,14 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   5 страниц без единой ошибки в консоли, форма отправляется, заявка приходит в канал.
 
 ## 2026-12-25. Форма заявок на Vercel принята в работу: заявки доходят в канал
-- Контур: `/contacts/` → POST `/api/contact` ([www/api/contact.js](../../www/api/contact.js)) → Telegram Bot API →
-  канал «Умный квадрат Канал». Root Directory проекта Vercel — `www`, поэтому функция лежит в `www/api`,
-  конфиг проекта — [www/vercel.json](../../www/vercel.json): он лежит в корне проекта и применяется.
+- Контур: `/contacts/` → POST `/api/contact` ([ssq-site/www/api/contact.js](../../ssq-site/www/api/contact.js)) → Telegram Bot API →
+  канал «Умный квадрат Канал». Root Directory проекта Vercel — `www`, поэтому функция лежит в `ssq-site/www/api`,
+  конфиг проекта — [ssq-site/www/vercel.json](../../ssq-site/www/vercel.json): он лежит в корне проекта и применяется.
 - Проверено на проде 2026-12-25: `400` на невалидных данных, `403` на чужом Origin, `200 {ok:true}` на honeypot
   без отправки, `200 {ok:true}` на реальной заявке — сообщение пришло в канал (подтвердил владелец).
 - Первая ошибка доставки — `400 chat not found`: в `TELEGRAM_CHAT_ID` лежал личный id (10 цифр), с которым бот
   не переписывался. Правильный адрес — id канала (14 цифр, `-100…`), и бот должен быть админом канала.
-- Диагностика на будущее: [tools/telegram-check.cjs](../../tools/telegram-check.cjs) — `getMe` (какой бот у токена),
+- Диагностика на будущее: [ssq-site/tools/telegram-check.cjs](../../ssq-site/tools/telegram-check.cjs) — `getMe` (какой бот у токена),
   `getUpdates` (кто реально писал боту, там же настоящий `chat_id`), `getChat` (виден ли чат). Токен берётся
   только из окружения и в вывод не попадает.
 
@@ -160,7 +160,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
 - Скрим `.pflow-card::after` переделан в двухступенчатый: снизу плотная зона под текстом
   (`espresso` 92% у кромки → 58% к 46% высоты → прозрачно к 60%), сверху мягкая под номер
   (52% → прозрачно к 36%). Замер под штрихами: заголовки 5,9–7,2:1, описания 7,2–7,8:1,
-  номера 3,3–5,9:1 (было 2,3–2,8:1 у заголовков) — [app.css](../../www/styles/app.css).
+  номера 3,3–5,9:1 (было 2,3–2,8:1 у заголовков) — [app.css](../../ssq-site/www/styles/app.css).
 - Капс мелких подписей (`.small-print`) остаётся как house rule AYOCIN, записано в
   [guidelines.md](design-system/guidelines.md) — внешние чек-листы (Hallmark, гейт 67)
   считают это дефектом, у нас это осознанный выбор.
@@ -169,7 +169,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
 
 ## 2026-12-24. Класс-слой: альфа-литералы → color-mix, шаг 4px, :active у ссылок
 - Пакет 1 плана по [аудиту Hallmark](../site/reports/report004-hallmark-remediation-plan.md): в
-  [app.css](../../www/styles/app.css) четыре цвета с альфой переведены на `color-mix` с существующими
+  [app.css](../../ssq-site/www/styles/app.css) четыре цвета с альфой переведены на `color-mix` с существующими
   токенами (`--color-bg` 70% и 18%, `--color-text-muted` 70%, `--color-espresso-surface` 18%);
   дублирующие блоки `@supports` удалены — проект и так зависит от `color-mix` (скрим `.pflow-card::after`).
   Новые токены и `tokens:build` не понадобились.
@@ -185,7 +185,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
 
 ## 2026-12-24. Hero главной — новое фото: 3D-визуализация вместо гостиной с камином
 - Решение владельца: hero заменяется кадром «кухня-гостиная с сенсорным управлением на
-  столешнице». Файл [hero-living-room.jpg](../../www/images/hero-living-room.jpg) перезаписан,
+  столешнице». Файл [hero-living-room.jpg](../../ssq-site/www/images/hero-living-room.jpg) перезаписан,
   исходник 5824×3264
   сжат до 1920×1076 (q82, 304 КБ вместо 4,7 МБ): hero — LCP-элемент, полноразмерный
   исходник отдавать нельзя.
@@ -196,7 +196,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   честно, без домыслов. Для остальных ассетов правило CC0/Burst не меняется.
 
 ## 2026-12-24. Секция «Как идёт работа» — v8b: фото в цвете по умолчанию
-- Решение владельца: ч/б-старт v8 отменён. В [app.css](../../www/styles/app.css) снято правило
+- Решение владельца: ч/б-старт v8 отменён. В [app.css](../../ssq-site/www/styles/app.css) снято правило
   `.pflow-media{filter:saturate(0)}`, из `transition` у `.pflow-media` убран `filter`;
   hover в `@media (hover:hover) and (pointer:fine)` оставляет `scale(1.1)` и ролл заголовка
   (раскраски больше нет — цвет постоянный).
@@ -217,12 +217,12 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   Исходник получен из превью-бандла `cdn.21st.dev/vaib215/color-change-card/default/bundle.*.html`.
 - Механика перенесена на CSS: сетка 1→2 колонки, карточка `min-height: 256px`, фото
   `saturate(0)` → hover `saturate(1)` + `scale(1.1)`, ролл заголовка по словам и буквам
-  (сплит — `initProcessRoll()` в [gsap-anim.js](../../www/js/gsap-anim.js), каскад — `--dur-stagger`).
+  (сплит — `initProcessRoll()` в [gsap-anim.js](../../ssq-site/www/js/gsap-anim.js), каскад — `--dur-stagger`).
   Новые токены `--dur-reveal` (0.5s) и `--dur-stagger` (0.035s) в
   [motion.json](../../design-os/tokens/motion.json).
 - Бесконечная drag-карусель (v7) снята целиком: остров `initProcess`, классы `.process-*`,
-  подключение `Draggable.min.js` / `InertiaPlugin.min.js`. Файлы плагинов удалены из `www/js/`
-  2026-12-24 (решение владельца); в `www/js/` остались `gsap.min.js`, `ScrollTrigger.min.js`, `gsap-anim.js`.
+  подключение `Draggable.min.js` / `InertiaPlugin.min.js`. Файлы плагинов удалены из `ssq-site/www/js/`
+  2026-12-24 (решение владельца); в `ssq-site/www/js/` остались `gsap.min.js`, `ScrollTrigger.min.js`, `gsap-anim.js`.
 - Отклонения от референса (сознательные): стрелка `↗` заменена номером шага (стрелка на
   неинтерактивной карточке обещает переход); добавлен скрим снизу — без него кремовый текст
   на светлых фото даёт контраст ниже 2:1; заголовки шагов не сокращались (правки текста — за владельцем).
@@ -253,11 +253,11 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
 - `docs/how-site-works.md` удалён (решение владельца): дублировал дерево `www/` и устаревал первым.
 - Карта URL↔файл — генерируется скриптом [.claude/helpers/site-map-build.cjs](../../.claude/helpers/site-map-build.cjs)
   (источник — дерево `www/`); свежая таблица — секция «Карта URL↔файл» в [README.md](../../README.md),
-  продукт — [www/sitemap.xml](../../www/sitemap.xml) (долг закрыт досрочно). Гейт `--check` — п.6 [qa.md](qa.md).
+  продукт — [ssq-site/www/sitemap.xml](../../ssq-site/www/sitemap.xml) (долг закрыт досрочно). Гейт `--check` — п.6 [qa.md](qa.md).
 - Процедура добавления направлений/услуг — скилл
   [.claude/skills/ssq-add-service-content/SKILL.md](../../.claude/skills/ssq-add-service-content/SKILL.md)
   + субагент «функциональный администратор» [.claude/agents/functional-admin.md](../../.claude/agents/functional-admin.md)
-  (решения D-05…D-08 — в [01-CONTEXT.md](../../.planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md)).
+  (решения D-05…D-08 — в [01-CONTEXT.md](../../.planning/phases/01-site-dannye-i-karkas-uslug/01-CONTEXT.md)).
 
 ## 2026-10-16. Честный копирайтинг
 - Компания только создаётся: многолетнего опыта, сданных объектов и отзывов нет.
@@ -276,6 +276,6 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
 - На главной: основной CTA «Заказать бесплатный замер», вторичный — «Смотреть услуги».
 
 ## 2026-10-16. 152-ФЗ — до выката формы
-- Политика ПДн ([legal/privacy](../../www/legal/privacy/index.html)) + обязательный
+- Политика ПДн ([legal/privacy](../../ssq-site/www/legal/privacy/index.html)) + обязательный
   чекбокс согласия до выката; форма ссылается на политику. Не предмет «потом»;
   гейт — [security-checklist.md](security-checklist.md) и [qa.md](qa.md).

@@ -14,14 +14,14 @@
 
 ## Нейминг
 
-- Доки вне структуры — `[тип][NNN]-[тема].md` (`spec001-platform-design.md`, `adr017-vps-docker-deploy.md`), дата в имени файла не ставится (дата — строкой `Дата:` внутри); страницы `www/` — `index.html` по каталогам маршрутов; изображения — kebab-case JPG в `www/images/`.
-- Обработчик формы ([www/api/contact.js](../../www/api/contact.js)) — JS-функция Vercel, контракт — [ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md).
+- Доки вне структуры — `[тип][NNN]-[тема].md` (`spec001-platform-design.md`, `adr017-vps-docker-deploy.md`), дата в имени файла не ставится (дата — строкой `Дата:` внутри); страницы `www/` — `index.html` по каталогам маршрутов; изображения — kebab-case JPG в `ssq-site/www/images/`.
+- Обработчик формы ([ssq-site/www/api/contact.js](../../ssq-site/www/api/contact.js)) — JS-функция Vercel, контракт — [ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md).
 - HTML-страницы — русские тексты; e2e/manual-сценарии завязаны на тексты лейблов (тексты лейблов = часть контракта формы).
 
 ## CSS/Design
 
 - Все design-значения — через CSS custom properties из сгенерированного
-  [www/styles/tokens.css](../../www/styles/tokens.css); хардкод цветов/шрифтов/радиусов в HTML
+  [ssq-site/www/styles/tokens.css](../../ssq-site/www/styles/tokens.css); хардкод цветов/шрифтов/радиусов в HTML
   запрещён (ловит lint-visual). Точечные радиусы — `style="border-radius: var(--radius-…)"`.
 - Утилиты Tailwind используются из `app.css`; источник значений — DTCG `design-os/tokens/*.json`;
   изменение токенов — через `npm run tokens:build && npm run tokens:deploy` + semver-бамп.
@@ -31,7 +31,7 @@
 ## JS (инлайн-скрипты)
 
 - Vanilla JS без фреймворка; поведение формы — инлайн `<script type="module">` в
-  [`www/contacts/index.html`](../../www/contacts/index.html): валидация с `aria-invalid`, ошибки в связанном
+  [`ssq-site/www/contacts/index.html`](../../ssq-site/www/contacts/index.html): валидация с `aria-invalid`, ошибки в связанном
   `<p data-error-for>`, статус — `role="status"`; согласие 152-ФЗ блокирует отправку.
 - Правки формы — контракт [ssq-form-cgi](../../.claude/skills/ssq-form-cgi/SKILL.md).
 

@@ -27,10 +27,10 @@ CGI-форма заявок. Стили — Design OS: значения в DTCG 
 
 | Слой | Назначение | Где |
 |---|---|---|
-| Страницы | статические HTML, общие хедер/футер | `www/**/*.html` |
-| Стили | utility-слой + AYOCIN-классы (`.card`, `.price-row`, `.field`, `.band-*`) | [`www/styles/app.css`](../../www/styles/app.css), подключает сгенерированные токены |
-| Токены | источник — DTCG JSON; [`www/styles/tokens.css`](../../www/styles/tokens.css) генерируется, руками не править | `design-os/tokens/*.json` → Style Dictionary |
-| Форма | прием POST, honeypot, rate-limit, пересылка заявки в контур, резерв — Telegram | [www/api/contact.js](../../www/api/contact.js) |
+| Страницы | статические HTML, общие хедер/футер | `ssq-site/www/**/*.html` |
+| Стили | utility-слой + AYOCIN-классы (`.card`, `.price-row`, `.field`, `.band-*`) | [`ssq-site/www/styles/app.css`](../../ssq-site/www/styles/app.css), подключает сгенерированные токены |
+| Токены | источник — DTCG JSON; [`ssq-site/www/styles/tokens.css`](../../ssq-site/www/styles/tokens.css) генерируется, руками не править | `design-os/tokens/*.json` → Style Dictionary |
+| Форма | прием POST, honeypot, rate-limit, пересылка заявки в контур, резерв — Telegram | [ssq-site/www/api/contact.js](../../ssq-site/www/api/contact.js) |
 | Гейты | 5 линтеров Design OS + ручные проверки qa.md | `design-os/`, [docs/common/qa.md](../../docs/common/qa.md) |
 
 ## Data Flow (форма заявки)

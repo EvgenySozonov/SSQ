@@ -38,7 +38,7 @@ CGI для `.py` в панели Beget был включён при первом
 
 ## Гейты выката (последовательность)
 
-1. Правленные страницы открываются локально (`cd www && python3 -m http.server 8000`),
+1. Правленные страницы открываются локально (`cd ssq-site/www && python3 -m http.server 8000`),
    внутренние ссылки живые — чек-лист [docs/common/qa.md](../../../docs/common/qa.md) зелёный.
 2. Хедер/футер идентичны во всех правленых страницах.
 3. Форма не выкатывается без политики ПДн и реквизитов ИП (152-ФЗ) — правило
@@ -57,9 +57,9 @@ CGI для `.py` в панели Beget был включён при первом
 ## CGI-эндпоинт `cgi-bin/contact.py`
 
 Эндпоинт — часть `www/` и уходит в деплой вместе с ним
-(`www/cgi-bin/contact.py` + `.htaccess` с `AddHandler cgi-script .py` +
+(`ssq-site/www/cgi-bin/contact.py` + `.htaccess` с `AddHandler cgi-script .py` +
 `ExecCGI`). Файл удалён при переходе на Vercel — [ADR-012](../../../docs/adr/site/adr012-vercel-hosting.md),
-действует функция [www/api/contact.js](../../../www/api/contact.js). Полный контракт эндпоинта
+действует функция [ssq-site/www/api/contact.js](../../../ssq-site/www/api/contact.js). Полный контракт эндпоинта
 (валидация, honeypot, rate-limit, доставка в Telegram, 400/502) — в скилле
 [ssq-form-cgi](../ssq-form-cgi/SKILL.md).
 

@@ -15,7 +15,7 @@ last_updated: 2026-12-21T20:34:34.877Z
 
 | id | phase | kind | file | line | description | status | reason | recorded_at | resolved_at |
 |----|-------|------|------|------|-------------|--------|--------|-------------|-------------|
-| 1 | 1 | deviation | .planning/phases/01-dannye-i-karkas-uslug/01-07-SUMMARY.md |  | Rule 3: lint-tokens в чистом worktree требует копирования существующих node_modules + build/tokens.css (без установок) | open |  | 2026-12-21T20:34:34.877Z |  |
+| 1 | 1 | deviation | .planning/phases/01-site-dannye-i-karkas-uslug/01-07-SUMMARY.md |  | Rule 3: lint-tokens в чистом worktree требует копирования существующих node_modules + build/tokens.css (без установок) | open |  | 2026-12-21T20:34:34.877Z |  |
 
 ````json
 [
@@ -23,7 +23,7 @@ last_updated: 2026-12-21T20:34:34.877Z
     "id": 1,
     "kind": "deviation",
     "phase": "1",
-    "file": ".planning/phases/01-dannye-i-karkas-uslug/01-07-SUMMARY.md",
+    "file": ".planning/phases/01-site-dannye-i-karkas-uslug/01-07-SUMMARY.md",
     "line": null,
     "description": "Rule 3: lint-tokens в чистом worktree требует копирования существующих node_modules + build/tokens.css (без установок)",
     "status": "open",

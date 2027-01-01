@@ -9,17 +9,21 @@
 ## Текущая структура
 
 ```text
-www/                     # прод: 16 HTML-страниц + styles/ + images/ + cgi-bin/
-example/                 # одностраничный референс-макет (read-only, не деплоится)
-design-os/               # Design OS: DTCG-токены, Style Dictionary, линтеры, Storybook, governance
-docs/                    # PRD, qa, security-checklist, test-case, ux-patterns, adr/, design-system/, architecture/c4/
+ssq-site/www/            # прод: 16 HTML-страниц + styles/ + images/ + api/
+ssq-site/example/        # одностраничный референс-макет (read-only, не деплоится)
+ssq-site/tools/          # telegram-check.cjs и прочие скрипты сайта
+ssq-site/tests/          # тесты формы (contact.test.cjs)
+ssq-platform/            # контур: apps/ (api, admin), packages/, infra/ (Docker, деплой)
+design-os/               # общая дизайн-система: DTCG-токены, Style Dictionary, линтеры, Storybook, governance
+docs/                    # документация обоих продуктов: common/, site/, platform/, adr/, architecture/
 .claude/                 # правила (.claude/rules), скиллы, hooks, helpers, settings
 .planning/               # GSD: PROJECT/REQUIREMENTS/ROADMAP/STATE, codebase/ (эта карта), phases/, archive/
 .trail/                  # граф кода (cache/generated) и learnings (immutable past: не редактировать)
 ```
 
 Полная карта URL↔файл — [README.md](../../README.md) (секция «Карта URL↔файл»); решения —
-[docs/adr](../../docs/adr/) (ADR-001…010).
+[docs/adr](../../docs/adr/) (ADR-001…019; монорепо — [ADR-019](../../docs/adr/common/adr019-monorepo-ssq.md)).
+Снапшот соответствует монорепо с 2026-12-31.
 
 ## Что где описано
 

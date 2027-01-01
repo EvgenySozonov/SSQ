@@ -1,5 +1,5 @@
 // Storybook 8.6.19 (@storybook/html-vite). Превью питается прод-файлами сайта:
-// ../../www/styles/{tokens,app}.css — истина одна, сниппеты не дублируют стили.
+// ../ssq-site/www/styles/{tokens,app}.css — истина одна, сниппеты не дублируют стили.
 import { resolve } from "node:path";
 
 const repoRoot = resolve(process.cwd(), "..");
