@@ -101,7 +101,7 @@
 ### Task 5: CI — сборка и деплой
 
 **Files:**
-- Create: workflow `deploy` репозитория контура (`.github/workflows/deploy.yml`)
+- Create: workflow `deploy` репозитория контура ([.github/workflows/deploy.yml](../../../.github/workflows/deploy.yml))
 - Modify: workflow `ci` репозитория контура — не дублировать проверки: деплой только после зелёного `ci`
 
 **Interfaces:**

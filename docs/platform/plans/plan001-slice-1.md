@@ -38,12 +38,12 @@
 ### Task 1: Каркас репозитория
 
 **Files:**
-- Create: `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `ssq-platform/.gitignore`, `.nvmrc`, `ssq-platform/.env.example`, `ssq-platform/README.md`, `infra/docker-compose.yml`, `apps/api/package.json`, `apps/api/tsconfig.json`, `packages/contracts/package.json`, `packages/ui/package.json`
+- Create: `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, [ssq-platform/.gitignore](../../../ssq-platform/.gitignore), `.nvmrc`, `ssq-platform/.env.example`, [ssq-platform/README.md](../../../ssq-platform/README.md)`, `infra/docker-compose.yml`, `apps/api/package.json`, `apps/api/tsconfig.json`, `packages/contracts/package.json`, `packages/ui/package.json`
 
 **Interfaces:**
 - Produces: команды `pnpm -r typecheck`, `pnpm -r test`, `pnpm -r lint`; сервис `postgres` на `localhost:5433` (база `ssq`, пользователь `ssq`, пароль `ssq`).
 
-- [ ] **Step 1:** `git init`, `ssq-platform/.gitignore` (`node_modules`, `dist`, `.env`, `coverage`), `.nvmrc` = `24`.
+- [ ] **Step 1:** `git init`, [ssq-platform/.gitignore](../../../ssq-platform/.gitignore) (`node_modules`, `dist`, `.env`, `coverage`), `.nvmrc` = `24`.
 - [ ] **Step 2:** `pnpm-workspace.yaml` — `packages: ['apps/*', 'packages/*']`; корневой `package.json` со скриптами `typecheck`, `test`, `lint` через `pnpm -r`.
 - [ ] **Step 3:** `infra/docker-compose.yml` — `postgres:18`, порт `5433:5432`, том, healthcheck.
 - [ ] **Step 4:** `.env.example` — `PORT=3000`, `DATABASE_URL=postgres://ssq:ssq@localhost:5433/ssq`, `JWT_SECRET=`, `APP_ORIGIN=http://localhost:3001`, `SITE_KEY=`.

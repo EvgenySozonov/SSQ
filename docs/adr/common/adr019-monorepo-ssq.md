@@ -20,7 +20,7 @@
   - `ssq-site/` — `www/`, `example/`, `design-os/`, `tools/`, `tests/`;
   - `ssq-platform/` — `apps/`, `packages/`, `infra/` (влит `git subtree` с сохранением истории);
   - `docs/` — без переезда: `common/`, `site/`, `platform/`, `adr/`, `architecture/`;
-  - `.planning/`, `.claude/`, `.trail/`, `CLAUDE.md`, `README.md` — в корне, одни на оба продукта.
+  - `.planning/`, `.claude/`, `.trail/`, [CLAUDE.md](../../../CLAUDE.md), [README.md](../../../README.md) — в корне, одни на оба продукта.
 - Фазы GSD: каталоги `phases/NN-<продукт>-<слаг>` (`01-site-…`, `02-site-…`, далее `03-platform-…`). Номер первым — требование парсера `phase-id.cjs`; продукт — для группировки в имени.
 - CI: два независимых workflow с фильтрами путей — `ci-site` (`ssq-site/**`, `docs/**`, `.claude/**`) и `ci-platform` (`ssq-platform/**`); `deploy` реагирует на успех `ci-platform`.
 - Деплой не меняется по существу: Vercel — Root Directory `ssq-site/www`; GH Actions собирает образы из `ssq-platform/` и выкатывает на VPS по тегу.
@@ -28,8 +28,8 @@
 
 ## Последствия
 
-- Один `npm`-контекст контура (`ssq-platform/package.json`), один GSD-проект, один trail-граф, один набор правил.
-- Генератор схемы пишет в `docs/platform/specs/schema.md` без междоменных путей (`--out ../docs/…`).
+- Один `npm`-контекст контура ([ssq-platform/package.json](../../../ssq-platform/package.json)), один GSD-проект, один trail-граф, один набор правил.
+- Генератор схемы пишет в [docs/platform/specs/schema.md](../../platform/specs/schema.md) без междоменных путей (`--out ../docs/…`).
 - Ссылки доков на код получают префикс `ssq-site/`; внутренние ссылки `docs/` не меняются.
 - Vercel: смена Root Directory — ручной шаг владельца до первого деплоя после переезда.
 - Образы GHCR и SSH-выкат остаются как были; меняется только репозиторий, из которого собирается образ.
