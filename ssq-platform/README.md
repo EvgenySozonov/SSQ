@@ -1,6 +1,7 @@
 # platform — операционный контур «Умного квадрата»
 
-Модульный монолит (API), внутренний кабинет и ЛК клиента. Решения — в докax монорепо:
+Модульный монолит (API), внутренний кабинет и ЛК клиента. Живёт в монорепо SSQ с 2027-01-01
+(отдельный репозиторий `ssq-platform` удалён, история сохранена через `git subtree` — [ADR-019](../docs/adr/common/adr019-monorepo-ssq.md)). Решения — в докax монорепо:
 [`docs/adr/platform/`](../docs/adr/platform/) (ADR-014, ADR-015, ADR-017), проектный документ —
 [`spec001-platform-design.md`](../docs/platform/specs/spec001-platform-design.md),
 план выката — [`plan002-vps-rollout.md`](../docs/platform/plans/plan002-vps-rollout.md).
