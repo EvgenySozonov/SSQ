@@ -13,7 +13,6 @@
 | [docs/architecture/site/c4/](docs/architecture/site/c4/README.md)                                                            | C4-модель (Structurizr DSL): контекст, контейнеры, поток заявки, деплой          |
 | [docs/common/ux-patterns.md](docs/common/ux-patterns.md)                                                                         | UX-карта: путь заявки, экраны и переходы, состояния формы, разрывы пути          |
 | [.planning/ROADMAP.md](.planning/ROADMAP.md)                                                                       | Порядок реализации (фазы v1.0/v1.1), GSD                                         |
-| [.planning/archive/plans/ssq-site-implementation-plan.md](.planning/archive/plans/ssq-site-implementation-plan.md) | Детальный план 13 шагов (архив, task-level детали)                               |
 | [docs/common/qa.md](docs/common/qa.md)                                                                                           | Правила тестирования до автоматизации                                            |
 | [docs/common/security-checklist.md](docs/common/security-checklist.md)                                                           | Последовательная проверка безопасности перед выкатом (секреты, CGI, деплой, 152-ФЗ) |
 | [docs/common/test-case.md](docs/common/test-case.md)                                                                             | Сценарии приёмки «что увидеть глазами»                                           |

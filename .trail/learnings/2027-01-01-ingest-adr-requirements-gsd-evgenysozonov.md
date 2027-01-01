@@ -3,7 +3,7 @@ title: "Удалён ingest-снимок планирования: реестр�
 author: EvgenySozonov
 date: 2027-01-01
 branch: main
-cost: { minutes: 19, tokens: 838906 }
+cost: { minutes: 21, tokens: 1024275 }
 id: l-94aee74c
 scope: repo
 status: active
@@ -16,6 +16,9 @@ touches:
   - docs/common/ux-patterns.md
   - docs/common/test-case.md
   - ssq-site/www/styles/app.css
+  - README.md
+  - docs/site/specs/spec001-ssq-site-stack-design.md
+  - ".planning/ROADMAP.md"
 ---
 
 ## Decided
@@ -27,6 +30,11 @@ SYNTHESIS, classifications/*.json) и `.planning/INGEST-CONFLICTS.md` — арт
 (grep по `.класс`), иначе брать действующий паттерн с другой страницы. Сборка Tailwind v4
 включает только утилиты, которые уже встречаются в разметке, — `app.css` в репозитории
 готовый артефакт, а не полный набор Tailwind.
+Владелец (2026-01-01): архивный Astro-план (`.planning/archive/plans/ssq-site-implementation-plan.md`,
+1271 строка, task-level разбор 12 задач) удалён; ссылки на него убраны из README (таблица
+документации) и из спеки стека §10. Остаётся `.planning/ROADMAP.md` как единственный порядок
+реализации. Критерий тот же, что для intel-снимка: не источник истины — удалить, а не «пометить
+историческим».
 
 ## Tried and ruled out
 «Починить» битые ссылки внутри intel на актуальные пути — отклонено: это цитаты путей
@@ -38,6 +46,11 @@ SYNTHESIS, classifications/*.json) и `.planning/INGEST-CONFLICTS.md` — арт
 Заменено на существующий паттерн `mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6`.
 Проверка класс-сравнением вручную — отклонено: 75 классов на страницу, ошибка ловится только
 скриптом; page-audit её не видит (он проверяет контраст, скролл, alt, id, порядок заголовков).
+Хранить архив как «историю почему так» — отклонено: специфику стека он уже не описывает
+(Astro → статика ADR-003, CGI → функция Vercel ADR-013/016, Beget → Vercel ADR-012, React
+отложен ADR-009), пути внутри битые, а ссылки на него дважды приходилось чинить ради линтера
+(коммиты 75a6b2e, 263eb98). Инварианты, которые в нём были живыми (иерархия услуг, «по смете»
+вместо «0 ₽», honeypot/таймаут формы), уже живут в test-case.md и ADR-004.
 
 ## Watch out
 `.planning/intel/` — штатный каталог вывода GSD (`bin/lib/intel.cjs`, `INTEL_DIR`), при
@@ -59,3 +72,11 @@ In the code:
 - сверка: node-скрипт, который вытаскивает `class="..."` из страницы и ищет `.имя` в `ssq-site/www/styles/app.css` (для `sm:` и `/` экранировать)
 - пример поломки/фикса: `ssq-site/www/portfolio/index.html`, блок кнопок под карточкой пустого состояния
 - эталон ряда кнопок: `class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6"` — 2 вхождения в `www/`
+Перед удалением любого архивного дока проверять входящие ссылки: README-таблица документации
+и `docs/site/specs/*` ссылаются на архивы чаще, чем кажется; после удаления прогонять
+`node .claude/helpers/md-link-check.cjs $(git ls-files '*.md')` — бэктик-рефы на исчезнувшие
+файлы чекер не подсвечивает, поэтому они могут остаться в текстах незамеченными.
+
+- удалено: `.planning/archive/plans/ssq-site-implementation-plan.md`, пустые `.planning/archive/{plans,}` 
+- правки: `README.md` (строка таблицы документации), `docs/site/specs/spec001-ssq-site-stack-design.md` §10
+- восстановить при нужде: `git show 9b0a160:.planning/archive/plans/ssq-site-implementation-plan.md`
