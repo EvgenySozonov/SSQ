@@ -117,7 +117,7 @@ plan_head_after: 5ec784ce0cd57a4842dab161ed142f1a50d65d10
 2. **Task 2: Сверка остальных восьми страниц + скрины** - `5ec784c` (docs)
 
 ## Files Created/Modified
-- [screens/01-05/](screens/01-05/) — 18 скринов after (9 страниц × w1280/w400, Chrome headless CLI)
+- screens/01-05/ — 18 скринов after (9 страниц × w1280/w400, Chrome headless CLI)
 - Этот SUMMARY — pre-image + построчная таблица сверки 9/9
 
 ## Decisions Made

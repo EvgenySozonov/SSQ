@@ -71,7 +71,7 @@ status: complete
 
 ## acceptance REQ-growth-extensibility
 
-**REQ-growth-extensibility: acceptance закрыт контрольным прогоном операции B (+A) в изолированном worktree, артефакты — [01-07-control-run-report.md](01-07-control-run-report.md) (+ [screens/01-07/](screens/01-07/)), дата прогона 2026-12-21.**
+**REQ-growth-extensibility: acceptance закрыт контрольным прогоном операции B (+A) в изолированном worktree, артефакты — [01-07-control-run-report.md](01-07-control-run-report.md) (+ screens/01-07/), дата прогона 2026-12-21.**
 
 Acceptance REQUIREMENTS.md: «процедура добавления направления описана в скилле и воспроизводима без правок „каркаса“» — воспроизведена прогоном: посадочная + услуга + 2 карточки + README-карта/sitemap регенерированы по runbook'у скилла ([SKILL.md](../../../.claude/skills/ssq-add-service-content/SKILL.md)), каркасные файлы (линтеры, хелперы, токены, стили) не правлены. Ручной слой приёмки (ADR-008) — строка «Ожидает приёмки владельца по скриншотам» в отчёте; демо-артефакты целенаправленно не переносятся в ssq-site/www/.
 
@@ -88,7 +88,7 @@ Acceptance REQUIREMENTS.md: «процедура добавления напра
 - Полный контрольный прогон операции B «добавить направление» (+ операция A «добавить услугу») по [SKILL.md](../../../.claude/skills/ssq-add-service-content/SKILL.md) в изолированном worktree `.tmp/gsd-demo-worktree` (снимок HEAD 22713ba): демо-страницы `demo-napravlenie` и `demo-napravlenie/demo-usluga`, карточки на обзорной и главной, README-карта + sitemap (18 страниц)
 - Гейты скилла 1–4 зелёные в изоляции: 5 линтеров Design OS exit 0, `site-map-build --check` exit 0, линкер HREF — 0 битых ссылок, qa п.1–2 (сервер + GET 200 по 5 демо-URL), md-link-check SKILL.md exit 0 — зафиксировано в [отчёте](01-07-control-run-report.md)
 - Изоляция снята чисто (PROH-07-a): worktree удалён, 0 вхождений `demo-napravlenie` в www/, `--check` основного дерева валиден (16 страниц); демо-артефакты не в git-истории и не выкатывались
-- 12 скриншотов до/после (1280/400) сохранены в [screens/01-07/](screens/01-07/) — переживают снятие worktree
+- 12 скриншотов до/после (1280/400) сохранены в screens/01-07/ — переживают снятие worktree
 
 ## Task Commits
 
@@ -98,7 +98,7 @@ Acceptance REQUIREMENTS.md: «процедура добавления напра
 ## Files Created/Modified
 
 - [.planning/phases/01-site-dannye-i-karkas-uslug/01-07-control-run-report.md](01-07-control-run-report.md) — отчёт по формату скилла: операция, файлы, гейты 1–4, скрины, строка ожидания приёмки
-- [.planning/phases/01-site-dannye-i-karkas-uslug/screens/01-07/](screens/01-07/) — 6 скринов до + 6 после (desktop 1280 / mobile 400)
+- .planning/phases/01-site-dannye-i-karkas-uslug/screens/01-07/ — 6 скринов до + 6 после (desktop 1280 / mobile 400)
 - [.planning/phases/01-site-dannye-i-karkas-uslug/01-07-SUMMARY.md](01-07-SUMMARY.md) — настоящая запись acceptance
 
 ## Сверки D-06 / D-08

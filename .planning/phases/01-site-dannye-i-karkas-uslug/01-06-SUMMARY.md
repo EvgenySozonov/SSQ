@@ -149,7 +149,7 @@ status: complete
 
 ## Files Created/Modified
 
-- [screens/01-06/](screens/01-06/) — 6 скринов after (3 страницы × w1280×800/w400×950, Chrome headless CLI)
+- screens/01-06/ — 6 скринов after (3 страницы × w1280×800/w400×950, Chrome headless CLI)
 - Этот SUMMARY — pre-image, таблицы сверки батчей 3–4, результаты гейтов
 - ssq-site/www/services/elektromontazh/index.html, ssq-site/www/services/umniy-dom/index.html, ssq-site/www/services/index.html — **байт-в-байт без изменений** (сверка без правок; валидный исход ASM-06-b)
 

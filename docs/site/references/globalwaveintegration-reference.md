@@ -18,7 +18,7 @@
 
 `HOME · ABOUT US · SERVICES · PORTFOLIO · PRESS & MEDIA · TESTIMONIALS · BLOG · WAVE OF WELLNESS™ · COMMERCIAL · CONTACT US`
 
-- Плавающая «таблетка»-шапка на тёмном фоне (скриншот: [globalwaveintegration-home.png](globalwaveintegration-home.png)).
+- Плавающая «таблетка»-шапка на тёмном фоне (фиксировалось по снимку главной при разборе; в репозитории снимок не хранится — решение владельца 2027-01-02).
 - Десять пунктов — много; два ключевых CTA вынесены из меню в hero: «Experience Our Work» и «Book a Showroom Visit» (белая + зелёная таблетки).
 
 Первый экран:

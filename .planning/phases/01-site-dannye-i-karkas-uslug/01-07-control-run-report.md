@@ -46,7 +46,7 @@
 
 ## Скриншоты до/после (desktop 1280 + мобильная 400)
 
-Файлы — [.planning/phases/01-site-dannye-i-karkas-uslug/screens/01-07/](screens/01-07/) (переживают снятие worktree):
+Файлы — .planning/phases/01-site-dannye-i-karkas-uslug/screens/01-07/ (переживают снятие worktree):
 
 До (base 22713ba): `before-elektromontazh-1280,800.png`, `before-elektromontazh-m-400,900.png`, `before-overview-1280,900.png`, `before-overview-m-400,900.png`, `before-main-1280,900.png`, `before-main-m-400,900.png`.
 

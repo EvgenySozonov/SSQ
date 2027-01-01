@@ -8,7 +8,7 @@
   тема — AYOCIN ([design-system/index.md](../../common/design-system/index.md)); сравнительная
   таблица раздела 3 — историческая.
 - Источник: Firecrawl `scrape --format branding`, главная, 2026-11-17; confidence 0.925
-  (colors 0.86, buttons 0.99). 1 кредит. Скриншот главной — [globalwaveintegration-home.png](globalwaveintegration-home.png).
+  (colors 0.86, buttons 0.99). 1 кредит. Скриншот главной снимался при разборе, но в репозитории не хранится (решение владельца 2027-01-02); выводы — ниже и в [globalwaveintegration-reference.md](globalwaveintegration-reference.md).
 
 # 1. Токен-таблица GWI
 
