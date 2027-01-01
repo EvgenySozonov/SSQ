@@ -50,7 +50,7 @@ status: final
 
 | Гейт | Результат |
 |---|---|
-| `cd ssq-site/design-os && npm run lint` | 5/5 зелёные: lint-tokens ✓ «манифест валиден, генерация идемпотентна, прод в синхроне»; lint-visual ✓ «хардкода цветов нет в 16 страницах»; lint-parity ✓ «хедер/футер идентичны во всех 16 страницах»; lint-adoption ✓ «adoption 100% — governance/ADOPTION.md обновлён»; lint-anatomy ✓ «16 страниц соответствуют контракту структуры» |
+| `cd design-os && npm run lint` | 5/5 зелёные: lint-tokens ✓ «манифест валиден, генерация идемпотентна, прод в синхроне»; lint-visual ✓ «хардкода цветов нет в 16 страницах»; lint-parity ✓ «хедер/футер идентичны во всех 16 страницах»; lint-adoption ✓ «adoption 100% — governance/ADOPTION.md обновлён»; lint-anatomy ✓ «16 страниц соответствуют контракту структуры» |
 | `node .claude/helpers/site-map-build.cjs --check` | `[site-map-build] --check: ок (16 страниц, sitemap актуален)` |
 | Линкер HREF (конвейер из RESEARCH Code Examples) | 0 битых внутренних href |
 | `find www -name index.html` | 16 |
@@ -58,7 +58,7 @@ status: final
 | страницы слота «по смете» (ssq-site/www/services/*/*/index.html) | 3 (razvodka-elektriki, zamena-provodki, umnyy-dom-pod-klyuch) |
 
 Замечания к бейзлайну:
-- `ssq-site/design-os/node_modules` отсутствовал в ворктри (gitignored-каталог не переносится) — поднят из основного чекаута реальной копией (без установки зависимостей); `ssq-site/design-os/build/tokens.css` сгенерирован `tokens:build`; трекед [ssq-site/www/styles/tokens.css](../../../ssq-site/www/styles/tokens.css) байт-идентичен HEAD после `tokens:deploy`.
+- `design-os/node_modules` отсутствовал в ворктри (gitignored-каталог не переносится) — поднят из основного чекаута реальной копией (без установки зависимостей); `design-os/build/tokens.css` сгенерирован `tokens:build`; трекед [ssq-site/www/styles/tokens.css](../../../ssq-site/www/styles/tokens.css) байт-идентичен HEAD после `tokens:deploy`.
 - ADOPTION.md диффом не менялся (дата прогона совпала с предыдущей) — generated-шум не возник.
 - Демонстрация линкера на бейзлайне — закрытие Wave 0-пункта [01-VALIDATION.md](01-VALIDATION.md).
 
@@ -103,11 +103,11 @@ status: final
 
 ### Auto-fixed Issues
 
-**1. [Rule 3 - Blocking] ssq-site/design-os/node_modules и build/tokens.css отсутствовали в ворктри**
+**1. [Rule 3 - Blocking] design-os/node_modules и build/tokens.css отсутствовали в ворктри**
 - **Found during:** Task 1 (первый прогон бейзлайна)
 - **Issue:** gitignored-каталоги не переносятся в ворктри; `npm run lint` падал (нет tokens.css), `tokens:build` падал (ERR_MODULE_NOT_FOUND)
-- **Fix:** node_modules восстановлен **копированием** из основного чекаута (не symlink — symlink не попадает под gitignore-паттерн `ssq-site/design-os/node_modules/` и мусорит `git status`); `build/tokens.css` сгенерирован `npm run tokens:build` + `tokens:deploy`. НИКАКИХ пакетов не устанавливалось (T-01-SC соблюдён); трекед ssq-site/www/styles/tokens.css после деплоя байт-идентичен HEAD (проверено diff)
-- **Files modified:** (вне git) ssq-site/design-os/node_modules, ssq-site/design-os/build/
+- **Fix:** node_modules восстановлен **копированием** из основного чекаута (не symlink — symlink не попадает под gitignore-паттерн `design-os/node_modules/` и мусорит `git status`); `build/tokens.css` сгенерирован `npm run tokens:build` + `tokens:deploy`. НИКАКИХ пакетов не устанавливалось (T-01-SC соблюдён); трекед ssq-site/www/styles/tokens.css после деплоя байт-идентичен HEAD (проверено diff)
+- **Files modified:** (вне git) design-os/node_modules, design-os/build/
 - **Commit:** n/a (окружение, не репозиторий)
 
 **2. [Environment - Assumption A1 RESEARCH] Playwright MCP недоступен — скрины сняты headless Chrome CLI**

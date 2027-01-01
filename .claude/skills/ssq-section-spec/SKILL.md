@@ -6,7 +6,7 @@ description: "Спека секции SSQ-site по процессу Design OS �
 # Спецификация секции (Section Design, этап 1 из 2)
 
 Правила процесса: [ADR-011](../../../docs/adr/site/adr011-design-os-product-plan.md),
-структура пакета и маппинг фаз — [ssq-site/design-os/product-plan/README.md](../../../ssq-site/design-os/product-plan/README.md).
+структура пакета и маппинг фаз — [design-os/product-plan/README.md](../../../design-os/product-plan/README.md).
 Роль в процессе: аналоги команд `/shape-section` + `/sample-data` Builder Methods.
 
 ## Шаги
@@ -34,4 +34,4 @@ description: "Спека секции SSQ-site по процессу Design OS �
 - Цены/факты — правило честного копирайтинга ([memory.md](../../../docs/common/memory.md)).
 - Не сочинять: недостающие данные — вопрос владельцу (сократ), заглушки не писать.
 - Правки `www/` и компонентов — вне этого скилла (дальше `ssq-design-screen`).
-- Продуктивные правки прод-страниц не выполняются; скилл работает только в `ssq-site/design-os/product-plan/`.
+- Продуктивные правки прод-страниц не выполняются; скилл работает только в `design-os/product-plan/`.

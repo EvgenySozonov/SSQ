@@ -8,12 +8,12 @@
 Витрина отзывов клиентов по завершённым работам: подтверждение качества от реальных
 клиентов, усиление премиального позиционирования. Секция на отдельном маршруте сайта
 (блок, встраиваемый в страницу). Дизайн — по эталонам AYOCIN: карточки
-([patterns.md](../../../../../docs/common/design-system/patterns.md), «Карточка»), головка с
-caps-мелочёвкой, конверсионная кнопка ([patterns.md](../../../../../docs/common/design-system/patterns.md)).
+([patterns.md](../../../../docs/common/design-system/patterns.md), «Карточка»), головка с
+caps-мелочёвкой, конверсионная кнопка ([patterns.md](../../../../docs/common/design-system/patterns.md)).
 
 ## Источники данных
 
-- Отзывы — контент владельца (git/Markdown, [memory.md](../../../../../docs/common/memory.md):
+- Отзывы — контент владельца (git/Markdown, [memory.md](../../../../docs/common/memory.md):
   «Контент ведёт владелец сам»). Компонент/разметка данные не сочиняют.
 - Пока реальных отзывов НЕТ. Sample data ([sample-data.ts](sample-data.ts)) —
   вымышленные примеры, помечены «sample, не контент».
@@ -21,7 +21,7 @@ caps-мелочёвкой, конверсионная кнопка ([patterns.md
 ## Главное правило: пусто → скрыто
 
 **При отсутствии отзывов (0 элементов) секция НЕ отображается** — честный
-копирайтинг ([memory.md](../../../../../docs/common/memory.md), запись 2026-10-16; ADR-006).
+копирайтинг ([memory.md](../../../../docs/common/memory.md), запись 2026-10-16; ADR-006).
 Не рендерится ничего: ни заголовок, ни каркас, ни CTA. В preview-эталоне состояние
 фиксируется комментарием; проверка — [tests.md](tests.md), проверка 1.
 
@@ -65,7 +65,7 @@ closing-банд главной — самостоятельная секция,
 
 - Фото объектов и фото авторов — Phase 2.
 - Форма заявки внутри секции — не делается (форма — единственный экземпляр
-  на [contacts](../../../../www/contacts/index.html), паттерн «Форма заявки»).
+  на [contacts](../../../../ssq-site/www/contacts/index.html), паттерн «Форма заявки»).
 - Сбор/валидация отзывов, CMS, бэкенд — вне секции.
 - Полнотекстовое цитирование > 1 абзаца, рейтинги-звёзды — не в Phase 1 (вопрос
   владельцу ниже).
@@ -91,6 +91,6 @@ closing-банд главной — самостоятельная секция,
 
 ## Эталоны
 
-- Карточка: [www/services/index.html](../../../../www/services/index.html) (`.card`).
-- Кнопка: [www/contacts/index.html](../../../../www/contacts/index.html) (`.btn-primary`).
-- Метадата caps: [www/index.html](../../../../www/index.html) (`.small-print`).
+- Карточка: [www/services/index.html](../../../../ssq-site/www/services/index.html) (`.card`).
+- Кнопка: [www/contacts/index.html](../../../../ssq-site/www/contacts/index.html) (`.btn-primary`).
+- Метадата caps: [www/index.html](../../../../ssq-site/www/index.html) (`.small-print`).

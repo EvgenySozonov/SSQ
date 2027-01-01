@@ -14,7 +14,7 @@
 - **Форма**: [ssq-site/www/api/contact.js](../../ssq-site/www/api/contact.js) — функция Vercel, `POST /v1/leads` контура, резерв — Telegram Bot API ([ADR-016](../../docs/adr/site/adr016-site-form-proxy-to-api.md)).
 - Рантайм-зависимостей нет: vanilla JS (инлайн в контактах), stdlib-only CGI.
 
-## Dev-only (Design OS, вне git — `ssq-site/design-os/node_modules`)
+## Dev-only (Design OS, вне git — `design-os/node_modules`)
 
 - Node/npm для контура Design OS: DTCG-токены → Style Dictionary 5 → [`ssq-site/www/styles/tokens.css`](../../ssq-site/www/styles/tokens.css)
   (`npm run tokens:build && npm run tokens:deploy`, [ADR-006](../../docs/adr/site/adr006-design-os.md)).
@@ -26,7 +26,7 @@
 
 - `lint-tokens` (синхрон DTCG↔tokens.css, идемпотентность) · `lint-visual` (хардкод
   цветов) · `lint-parity` (хедер/футер 16 страниц) · `lint-adoption` · `lint-anatomy` —
-  вход через [ssq-site/design-os/README.md](../../ssq-site/design-os/README.md).
+  вход через [design-os/README.md](../../design-os/README.md).
 - Ручные проверки — [docs/common/qa.md](../../docs/common/qa.md); Playwright MCP — сценарии UI-приёмки
   (см. [TESTING.md](TESTING.md)).
 

@@ -44,16 +44,16 @@ def main():
             fail(f"os.json → truth.{key}: нет файла {rel}")
 
     # 2. генерация идемпотентна
-    before = (ROOT / "ssq-site/design-os/build/tokens.css").read_text(encoding="utf-8")
+    before = (ROOT / "design-os/build/tokens.css").read_text(encoding="utf-8")
     build = subprocess.run(
         ["npm", "run", "tokens:build", "--silent"],
-        cwd=ROOT / "ssq-site/design-os",
+        cwd=ROOT / "design-os",
         capture_output=True,
         text=True,
     )
     if build.returncode != 0:
         fail(f"tokens:build упал:\n{build.stdout}\n{build.stderr}")
-    after = (ROOT / "ssq-site/design-os/build/tokens.css").read_text(encoding="utf-8")
+    after = (ROOT / "design-os/build/tokens.css").read_text(encoding="utf-8")
     if before != after:
         fail("tokens:build нестабилен: два прогона дают разный вывод")
 

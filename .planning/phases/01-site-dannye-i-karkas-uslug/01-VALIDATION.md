@@ -24,16 +24,16 @@ created: "2026-12-21"
 | Property | Value |
 |----------|-------|
 | **Framework** | Нет unit-фреймворка: 5 python-линтеров Design OS + node-хелперы + grep-свёрки (vitest/автотесты сняты с Astro, [ADR-008](../../../docs/adr/site/adr008-quality-gates.md)) |
-| **Config file** | ssq-site/design-os/package.json (`lint`), os.json (anatomy); нового конфига не требуется |
-| **Quick run command** | `cd ssq-site/design-os && npm run lint` |
-| **Full suite command** | `cd ssq-site/design-os && npm run lint` + `node .claude/helpers/site-map-build.cjs --check` + линкер HREF + `node .claude/helpers/md-link-check.cjs <файл>` + grep-свёрки цен |
+| **Config file** | design-os/package.json (`lint`), os.json (anatomy); нового конфига не требуется |
+| **Quick run command** | `cd design-os && npm run lint` |
+| **Full suite command** | `cd design-os && npm run lint` + `node .claude/helpers/site-map-build.cjs --check` + линкер HREF + `node .claude/helpers/md-link-check.cjs <файл>` + grep-свёрки цен |
 | **Estimated runtime** | ~15–30 секунд |
 
 ---
 
 ## Sampling Rate
 
-- **After every task commit:** Run `cd ssq-site/design-os && npm run lint` + точечную grep-свёрку батча
+- **After every task commit:** Run `cd design-os && npm run lint` + точечную grep-свёрку батча
 - **After every plan wave:** Run «Full suite command» + grep-свёрку цен (`grep -rn 'от [0-9].*₽' ssq-site/www/services` — пусто в скоупе)
 - **Before `/gsd-verify-work`:** Full suite must be green; скрин-отчёт 11 страниц готов
 - **Max feedback latency:** ~30 секунд
@@ -44,7 +44,7 @@ created: "2026-12-21"
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 01-0X-01 | 01 | 1 | REQ-services-lines-hierarchy | — | N/A | automated (linters) | `cd ssq-site/design-os && npm run lint` | ✅ | ⬜ pending |
+| 01-0X-01 | 01 | 1 | REQ-services-lines-hierarchy | — | N/A | automated (linters) | `cd design-os && npm run lint` | ✅ | ⬜ pending |
 | 01-0X-02 | 01 | 1 | REQ-services-lines-hierarchy | — | N/A | automated (site map) | `node .claude/helpers/site-map-build.cjs --check` | ✅ | ⬜ pending |
 | 01-0X-03 | 01 | 1 | REQ-services-lines-hierarchy | — | N/A | automated (grep цен) | `grep -rn 'от [0-9].*₽' ssq-site/www/services` (ожидание: пусто) | ✅ | ⬜ pending |
 | 01-0X-04 | 01 | 2 | REQ-services-lines-hierarchy | — | N/A | automated (линкер HREF) | конвейер линкера из [01-RESEARCH.md](01-RESEARCH.md) «Покрытие acceptance» | ✅ | ⬜ pending |

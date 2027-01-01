@@ -85,7 +85,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   на 1280 и 400 px — горизонтальный скролл, битые картинки и `<img>` без alt, контраст по
   пикселям (WCAG AA), вес ассетов > 400 КБ, дубли id, порядок заголовков и один h1,
   доступные имена контролов, `:focus-visible`/`:active` в `app.css`. Код возврата 1 при
-  замечании; вписан в [qa.md](qa.md) п. 7, [os.json](../../ssq-site/design-os/os.json) -> gates.
+  замечании; вписан в [qa.md](qa.md) п. 7, [os.json](../../design-os/os.json) -> gates.
 - Первый прогон: 128 замечаний на 16 страницах с одной причиной — `--color-text-muted`
   (#8d7f72) давал 3,61:1 на креме и 3,21:1 на `--color-surface` при норме 4,5:1.
   Токен изменён на `#6f635a` (5,41:1 и 4,81:1), версия дизайн-системы — 1.2.0.
@@ -164,7 +164,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
 - Капс мелких подписей (`.small-print`) остаётся как house rule AYOCIN, записано в
   [guidelines.md](design-system/guidelines.md) — внешние чек-листы (Hallmark, гейт 67)
   считают это дефектом, у нас это осознанный выбор.
-- Спека секции — вариант 8c ([spec.md](../../ssq-site/design-os/product-plan/sections/process-steps/spec.md)),
+- Спека секции — вариант 8c ([spec.md](../../design-os/product-plan/sections/process-steps/spec.md)),
   тесты и превью-эталон синхронизированы, три скриншота превью пересобраны.
 
 ## 2026-12-24. Класс-слой: альфа-литералы → color-mix, шаг 4px, :active у ссылок
@@ -206,9 +206,9 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   по решению владельца не тронут. Скриншот-эмуляция «до» по контрасту совпадает с «после»:
   ч/б не меняет яркость, дефицит контраста на светлых фото существовал и раньше
   (медиана под штрихами 4.2–7.5:1, минимум 2.3–3.8:1 у заголовков карточек 2 и 3).
-- Синхронизированы: [spec.md](../../ssq-site/design-os/product-plan/sections/process-steps/spec.md) (вариант 8b),
-  [tests.md](../../ssq-site/design-os/product-plan/sections/process-steps/tests.md) п. 6, комментарии
-  `data-shape.ts`, `run-tests.mjs`, [превью-эталон](../../ssq-site/design-os/product-plan/preview/process-steps/index.html);
+- Синхронизированы: [spec.md](../../design-os/product-plan/sections/process-steps/spec.md) (вариант 8b),
+  [tests.md](../../design-os/product-plan/sections/process-steps/tests.md) п. 6, комментарии
+  `data-shape.ts`, `run-tests.mjs`, [превью-эталон](../../design-os/product-plan/preview/process-steps/index.html);
   три скриншота превью пересобраны (1280, 1280 hover, 400).
 
 ## 2026-12-24. Секция «Как идёт работа» — v8 «фото-карточки ч/б → цвет»
@@ -219,7 +219,7 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   `saturate(0)` → hover `saturate(1)` + `scale(1.1)`, ролл заголовка по словам и буквам
   (сплит — `initProcessRoll()` в [gsap-anim.js](../../ssq-site/www/js/gsap-anim.js), каскад — `--dur-stagger`).
   Новые токены `--dur-reveal` (0.5s) и `--dur-stagger` (0.035s) в
-  [motion.json](../../ssq-site/design-os/tokens/motion.json).
+  [motion.json](../../design-os/tokens/motion.json).
 - Бесконечная drag-карусель (v7) снята целиком: остров `initProcess`, классы `.process-*`,
   подключение `Draggable.min.js` / `InertiaPlugin.min.js`. Файлы плагинов удалены из `ssq-site/www/js/`
   2026-12-24 (решение владельца); в `ssq-site/www/js/` остались `gsap.min.js`, `ScrollTrigger.min.js`, `gsap-anim.js`.
@@ -228,8 +228,8 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   на светлых фото даёт контраст ниже 2:1; заголовки шагов не сокращались (правки текста — за владельцем).
 - Фото — четыре новых CC0-снимка ([landing-images-sources.md](../site/references/landing-images-sources.md)),
   ни один не дублирует уже стоящие на сайте. Временный сток до реальной съёмки объектов.
-- Спека секции: [spec.md](../../ssq-site/design-os/product-plan/sections/process-steps/spec.md); TDD-раннер
-  `node ssq-site/design-os/product-plan/sections/process-steps/run-tests.mjs` — 5/5.
+- Спека секции: [spec.md](../../design-os/product-plan/sections/process-steps/spec.md); TDD-раннер
+  `node design-os/product-plan/sections/process-steps/run-tests.mjs` — 5/5.
 
 
 ## 2026-12-23. Сторонний скилл ui-ux-pro-max: глобальная установка, роль справочная

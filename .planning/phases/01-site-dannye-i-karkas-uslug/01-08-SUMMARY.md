@@ -40,7 +40,7 @@ coverage:
     description: "Полный гейт-суит фазы зелёный на финальном дереве: 5 линтеров Design OS + site-map --check 16 страниц + линкер HREF 0 битых + grep-свёрки цен (0 старых / 9/9 «по смете»)"
     verification:
       - kind: other
-        ref: "cd ssq-site/design-os && npm run lint (5/5, exit 0); node .claude/helpers/site-map-build.cjs --check (16 страниц, exit 0); конвейер линкера HREF (0 битых); grep 'от …₽' ssq-site/www/services (0); grep 'по смете' ssq-site/www/services/*/*/index.html (9/9)"
+        ref: "cd design-os && npm run lint (5/5, exit 0); node .claude/helpers/site-map-build.cjs --check (16 страниц, exit 0); конвейер линкера HREF (0 битых); grep 'от …₽' ssq-site/www/services (0); grep 'по смете' ssq-site/www/services/*/*/index.html (9/9)"
         status: pass
     human_judgment: false
   - id: D3
@@ -94,13 +94,13 @@ actuals:
 
 | # | Гейт | Результат |
 |---|---|---|
-| 1 | `cd ssq-site/design-os && npm run lint` | 5/5 ЗЕЛЁНЫЕ (exit 0): lint-tokens ✓ «манифест валиден, генерация идемпотентна, прод в синхроне»; lint-visual ✓ «хардкода цветов нет в 16 страницах»; lint-parity ✓ «хедер/футер идентичны во всех 16 страницах»; lint-adoption ✓ «adoption 100%; governance/ADOPTION.md обновлён»; lint-anatomy ✓ «16 страниц соответствуют контракту структуры» |
+| 1 | `cd design-os && npm run lint` | 5/5 ЗЕЛЁНЫЕ (exit 0): lint-tokens ✓ «манифест валиден, генерация идемпотентна, прод в синхроне»; lint-visual ✓ «хардкода цветов нет в 16 страницах»; lint-parity ✓ «хедер/футер идентичны во всех 16 страницах»; lint-adoption ✓ «adoption 100%; governance/ADOPTION.md обновлён»; lint-anatomy ✓ «16 страниц соответствуют контракту структуры» |
 | 2 | `node .claude/helpers/site-map-build.cjs --check` | `[site-map-build] --check: ок (16 страниц, sitemap актуален)` — exit 0 |
 | 3a | линкер HREF (конвейер 01-RESEARCH) | **0** битых внутренних href (acceptance REQ-services-lines-hierarchy) |
 | 3b | grep-свёртка цен | `grep -roE 'от [0-9][^<]{0,15}₽' ssq-site/www/services` → **0** вхождений; страницы «по смете» (`ssq-site/www/services/*/*/index.html`) → **9/9** (D-01 соблюдена) |
 | 4 | md-link-check по SUMMARY | выполняется после записи отчёта — BROKEN нет (см. Self-Check) |
 
-- Окружение: `ssq-site/design-os/node_modules` и `ssq-site/design-os/build/tokens.css` в ворктри отсутствовали (gitignored) — подняты **копированием** из основного чекаута (Rule 3, прецедент 01-04); установок зависимостей нет (T-01-SC). Трекед [ssq-site/www/styles/tokens.css](../../../ssq-site/www/styles/tokens.css) байт-идентичен HEAD (git diff пуст).
+- Окружение: `design-os/node_modules` и `design-os/build/tokens.css` в ворктри отсутствовали (gitignored) — подняты **копированием** из основного чекаута (Rule 3, прецедент 01-04); установок зависимостей нет (T-01-SC). Трекед [ssq-site/www/styles/tokens.css](../../../ssq-site/www/styles/tokens.css) байт-идентичен HEAD (git diff пуст).
 - ADOPTION.md диффом не менялся — generated-шум не возник (git status чист, только screens/ и SUMMARY).
 
 ## Инвентарь финального скрин-набора (screens/01-08/)
@@ -142,11 +142,11 @@ actuals:
 - **Files modified:** screens/01-08/ (только состав, не поведение)
 - **Committed in:** коммит Task 1
 
-**2. [Rule 3 - Blocking] ssq-site/design-os/node_modules и build/tokens.css отсутствовали в ворктри**
+**2. [Rule 3 - Blocking] design-os/node_modules и build/tokens.css отсутствовали в ворктри**
 - **Found during:** Task 1 (первый прогон гейт-суита)
 - **Issue:** gitignored-каталоги не переносятся в ворктри; `npm run lint` падал без tokens.css/node_modules
 - **Fix:** копирование из основного чекаута (rsync/cp, не symlink); НИКАКИХ установок (T-01-SC)
-- **Files modified:** (вне git) ssq-site/design-os/node_modules/, ssq-site/design-os/build/tokens.css
+- **Files modified:** (вне git) design-os/node_modules/, design-os/build/tokens.css
 - **Committed in:** n/a (окружение)
 
 **3. [Environment - Assumption A1/ASM-08-b RESEARCH] Playwright MCP недоступен — скрины сняты chrome-headless-shell CLI**

@@ -17,13 +17,13 @@ Dictionary (npm install разрешён, dev-only); слой 2 — настоя
 ### Слой 1 — токен-пайплайн (реально работает)
 
 ```
-ssq-site/design-os/tokens/*.json          ← ИСТИНА в формате W3C DTCG
+design-os/tokens/*.json          ← ИСТИНА в формате W3C DTCG
   primitive.color.json           ← сырые значения (porcelain #fcf6ec, espresso #2e2521…)
   semantic.json                  ← роли (bg→porcelain, text/muted, danger, line…)
   typography.json, radius.json, layout.json, motion.json
   tailwind-base.json             ← механика Tailwind (--spacing, --text-*, --default-*)
                                    — генерируется вместе со всеми; помечена don't-edit
-ssq-site/design-os/tokens/config.mjs      ← Style Dictionary конфиг
+design-os/tokens/config.mjs      ← Style Dictionary конфиг
 → `npm run tokens:build` (в design-os/)
 → [`ssq-site/www/styles/tokens.css`](../../../ssq-site/www/styles/tokens.css)          ← ГЕНЕРИРУЕМЫЙ артефакт (коммитится)
 ```
@@ -61,7 +61,7 @@ ssq-site/design-os/tokens/config.mjs      ← Style Dictionary конфиг
   project root сторибука → `viteFinal` добавляет `server.fs.allow` на корень
   репо (иначе Vite fs.strict отрежет ../www). Известный источник отладки —
   закладываем время.
-- `ssq-site/design-os/components/*.html` — сниппеты 11 паттернов из
+- `design-os/components/*.html` — сниппеты 11 паттернов из
   docs/design-system/patterns.md, помечены `status: educational` (живые страницы
   — истина, сниппеты — витрина).
 - Stories: per-pattern (.card, .btn-primary, .price-row, .band-day,
@@ -70,23 +70,23 @@ ssq-site/design-os/tokens/config.mjs      ← Style Dictionary конфиг
 ### Слой 2b — принудительные гейты (реально работают, python stdlib)
 
 ```
-ssq-site/design-os/lints/lint-visual.py    ← в 16 страницах запрещён хардкод: hex-цвета,
+design-os/lints/lint-visual.py    ← в 16 страницах запрещён хардкод: hex-цвета,
                                     px-радиусы вне токенов (allowlist: механика _tw не здесь)
-ssq-site/design-os/lints/lint-tokens.py    ← regen-дифф == 0 (см. выше)
-ssq-site/design-os/lints/lint-parity.py    ← хедер/футер идентичны во всех страницах
-ssq-site/design-os/lints/lint-adoption.py  ← % страниц, потребляющих var(--color-*) и классы
+design-os/lints/lint-tokens.py    ← regen-дифф == 0 (см. выше)
+design-os/lints/lint-parity.py    ← хедер/футер идентичны во всех страницах
+design-os/lints/lint-adoption.py  ← % страниц, потребляющих var(--color-*) и классы
                                     AYOCIN; пишет governance/ADOPTION.md
 ```
 
-Все вызываются одинаково: `ssq-site/design-os/lints/<файл>`; включаются в
+Все вызываются одинаково: `design-os/lints/<файл>`; включаются в
 [qa.md](../../common/qa.md) как обязательные гейты. Python stdlib — нет зависимостей.
 
 ### Слой 3 — governance и манифест (educational, кроме os.json)
 
-- [`ssq-site/design-os/os.json`](../../../ssq-site/design-os/os.json) — машиночитаемый манифест: пути истины, зоны, гейты,
+- [`design-os/os.json`](../../../design-os/os.json) — машиночитаемый манифест: пути истины, зоны, гейты,
   agent-contract (какой файл для какой правки). Реально потребляется скиллом
   `ssq-design-system` и любыми агентами.
-- [`ssq-site/design-os/governance/GOVERNANCE.md`](../../../ssq-site/design-os/governance/GOVERNANCE.md) — роли (Владелец = approver, агенты =
+- [`design-os/governance/GOVERNANCE.md`](../../../design-os/governance/GOVERNANCE.md) — роли (Владелец = approver, агенты =
   исполнители), процесс правки токена → status: educational
 - `CHANGELOG.md` — semver дизайн-системы, старт `1.0.0` (реально ведётся)
 - `ADOPTION.md` — генерируемая метрика (реально)
@@ -96,7 +96,7 @@ ssq-site/design-os/lints/lint-adoption.py  ← % страниц, потребл�
 ## Движение истины (после миграции)
 
 ```
-правка значения  →  ssq-site/design-os/tokens/*.json  →  npm run tokens:build
+правка значения  →  design-os/tokens/*.json  →  npm run tokens:build
                  →  ssq-site/www/styles/tokens.css    →  lint-tokens + lint-visual
                  →  CHANGELOG (semver)       →  commit
 правка паттерна  →  живая страница (эталон)  →  сниппет в components/ (витрина)

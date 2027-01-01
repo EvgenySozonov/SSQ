@@ -23,7 +23,7 @@
 ## Источники данных
 
 - Тексты шагов — [sample-data.ts](sample-data.ts); правки — только владелец.
-- Фото — CC0, провенанс и лицензии в [docs/site/references/landing-images-sources.md](../../../../../docs/site/references/landing-images-sources.md);
+- Фото — CC0, провенанс и лицензии в [docs/site/references/landing-images-sources.md](../../../../docs/site/references/landing-images-sources.md);
   ни одно не дублирует снимки, уже стоящие на страницах сайта.
 - **Разметка без дублей**: буквы заголовка дублирует только JS-остров под ролл;
   в HTML заголовок цельный.
@@ -32,7 +32,7 @@
 
 | Условие | Поведение |
 |---|---|
-| JS + pointer-fine | Hover: фото `scale(1.1)`, заголовок уезжает вверх по буквам; цвет текста постоянный; номер — без изменений. Гейт 11 Hallmark (один сигнал) принят как исключение — см. [аудит](../../../../../docs/site/reports/report003-hallmark-audit-landing.md) |
+| JS + pointer-fine | Hover: фото `scale(1.1)`, заголовок уезжает вверх по буквам; цвет текста постоянный; номер — без изменений. Гейт 11 Hallmark (один сигнал) принят как исключение — см. [аудит](../../../../docs/site/reports/report003-hallmark-audit-landing.md) |
 | Тач / узкий экран | Эффектов нет, фото в цвете (как на десктопе); сетка в одну колонку, карточки выше 256px по контенту |
 | Без JS | Ролла нет, заголовок цельный; остальное (сетка, фото, скрим) работает |
 | reduced-motion | Переходов нет (глобальный сброс transition в app.css) |
@@ -67,7 +67,7 @@ section .band.band-day (aria-labelledby=process-heading)
 |---|---|
 | Фото | `transform: scale(1)` + `transition: transform var(--dur-reveal)`; hover `scale(1.1)` только при `prefers-reduced-motion: no-preference` |
 | Заголовок | Буква в `.pflow-letter` (overflow:hidden, высота 1.05em) с двумя копиями в `.pflow-roll`; hover → `translateY(-50%)`; каскад по `--i` × `--dur-stagger` |
-| Сплит | `initProcessRoll()` в [gsap-anim.js](../../../../www/js/gsap-anim.js) — на слова (перенос не рвётся посреди слова) и буквы; полный текст уходит в `aria-label`, спаны скрыты от скринридеров |
+| Сплит | `initProcessRoll()` в [gsap-anim.js](../../../../ssq-site/www/js/gsap-anim.js) — на слова (перенос не рвётся посреди слова) и буквы; полный текст уходит в `aria-label`, спаны скрыты от скринридеров |
 | Номера | `pflow-num` — моно-шрифт, статичны (стрелка референса заменена: обещала бы переход) |
 
 ## Границы
@@ -82,7 +82,7 @@ section .band.band-day (aria-labelledby=process-heading)
 
 `--dur-reveal` (0.5s), `--dur-stagger` (0.035s) — добавлены в
 [design-os/tokens/motion.json](../../../tokens/motion.json) и собраны в
-[www/styles/tokens.css](../../../../www/styles/tokens.css). Хардкода
+[www/styles/tokens.css](../../../../ssq-site/www/styles/tokens.css). Хардкода
 длительностей и цветов в разметке нет.
 
 ## Открытые вопросы к владельцу

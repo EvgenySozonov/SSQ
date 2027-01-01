@@ -130,9 +130,9 @@ plan_head_after: 5ec784ce0cd57a4842dab161ed142f1a50d65d10
 
 **1. [Rule 3 - Blocking] Восстановлены gitignored generated-артефакты design-os в ворктри**
 - **Found during:** Task 1 (прогон гейтов)
-- **Issue:** `ssq-site/design-os/node_modules/` и `ssq-site/design-os/build/tokens.css` отсутствовали в ворктри (gitignored, не наследуются при создании worktree) — lint-tokens падал «нет файла ssq-site/design-os/build/tokens.css»
-- **Fix:** копирование из основного чекayта (main, `cp -R`); прецедент Phase-примечаний («ssq-site/design-os/node_modules может отсутствовать в ворктри — восстанови копированием с main»)
-- **Files modified:** ssq-site/design-os/node_modules/, ssq-site/design-os/build/ (gitignored, вне коммитов)
+- **Issue:** `design-os/node_modules/` и `design-os/build/tokens.css` отсутствовали в ворктри (gitignored, не наследуются при создании worktree) — lint-tokens падал «нет файла design-os/build/tokens.css»
+- **Fix:** копирование из основного чекayта (main, `cp -R`); прецедент Phase-примечаний («design-os/node_modules может отсутствовать в ворктри — восстанови копированием с main»)
+- **Files modified:** design-os/node_modules/, design-os/build/ (gitignored, вне коммитов)
 - **Verification:** lint 5/5 ✓ (lint-tokens: манифест валиден, генерация идемпотентна, прод в синхроне)
 - **Committed in:** — (gitignored; не коммитится)
 

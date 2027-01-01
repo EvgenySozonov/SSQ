@@ -1,13 +1,15 @@
 :root {
-  --bg: #f5f1e8;
-  --surface: #fffdf9;
-  --ink: #2b2118;
-  --muted: #7a6a58;
-  --line: #e2d9c9;
-  --accent: #4b5a3f;
-  --danger: #8a3b2c;
-  --radius: 10px;
-  font-family: Inter, system-ui, -apple-system, sans-serif;
+  /* Значения — из общего DTCG-источника design-os (тема AYOCIN):
+     tokens.css подключается в main.tsx перед этим файлом. */
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --ink: var(--color-text);
+  --muted: var(--color-text-muted);
+  --line: var(--color-line);
+  --accent: var(--color-accent);
+  --danger: var(--color-danger);
+  --radius: var(--radius-s);
+  font-family: var(--font-sans);
   color: var(--ink);
   background: var(--bg);
 }

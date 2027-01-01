@@ -12,7 +12,7 @@
 
 Сайт — 16 собранных HTML-страниц в `www/`, без сборки: правка файла = правка сайта
 ([ADR-003](../../docs/adr/site/adr003-static-website-no-build.md)). Единственный динамический контур —
-CGI-форма заявок. Стили — Design OS: значения в DTCG `ssq-site/design-os/tokens/*.json`, прод-CSS
+CGI-форма заявок. Стили — Design OS: значения в DTCG `design-os/tokens/*.json`, прод-CSS
 генерируется Style Dictionary ([ADR-006](../../docs/adr/site/adr006-design-os.md)).
 
 - **Карта URL↔файл** — [README.md](../../README.md), секция «Карта URL↔файл» (16 страниц: `/`,
@@ -29,7 +29,7 @@ CGI-форма заявок. Стили — Design OS: значения в DTCG 
 |---|---|---|
 | Страницы | статические HTML, общие хедер/футер | `ssq-site/www/**/*.html` |
 | Стили | utility-слой + AYOCIN-классы (`.card`, `.price-row`, `.field`, `.band-*`) | [`ssq-site/www/styles/app.css`](../../ssq-site/www/styles/app.css), подключает сгенерированные токены |
-| Токены | источник — DTCG JSON; [`ssq-site/www/styles/tokens.css`](../../ssq-site/www/styles/tokens.css) генерируется, руками не править | `ssq-site/design-os/tokens/*.json` → Style Dictionary |
+| Токены | источник — DTCG JSON; [`ssq-site/www/styles/tokens.css`](../../ssq-site/www/styles/tokens.css) генерируется, руками не править | `design-os/tokens/*.json` → Style Dictionary |
 | Форма | прием POST, honeypot, rate-limit, пересылка заявки в контур, резерв — Telegram | [ssq-site/www/api/contact.js](../../ssq-site/www/api/contact.js) |
 | Гейты | 5 линтеров Design OS + ручные проверки qa.md | `design-os/`, [docs/common/qa.md](../../docs/common/qa.md) |
 

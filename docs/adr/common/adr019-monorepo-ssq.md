@@ -17,7 +17,7 @@
 ## Решение
 
 - Один репозиторий **SSQ** (бывший `ssq-site`). Раскладка:
-  - `ssq-site/` — `www/`, `example/`, `design-os/`, `tools/`, `tests/`;
+  - `ssq-site/` — `www/`, `example/`, `tools/`, `tests/` (design-os вынесен в корень — [ADR-020](adr020-shared-design-os.md));
   - `ssq-platform/` — `apps/`, `packages/`, `infra/` (влит `git subtree` с сохранением истории);
   - `docs/` — без переезда: `common/`, `site/`, `platform/`, `adr/`, `architecture/`;
   - `.planning/`, `.claude/`, `.trail/`, [CLAUDE.md](../../../CLAUDE.md), [README.md](../../../README.md) — в корне, одни на оба продукта.

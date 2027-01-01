@@ -11,10 +11,10 @@
 ```text
 ssq-site/www/            # прод: 16 HTML-страниц + styles/ + images/ + api/
 ssq-site/example/        # одностраничный референс-макет (read-only, не деплоится)
-ssq-site/design-os/      # Design OS: DTCG-токены, Style Dictionary, линтеры, Storybook, governance
 ssq-site/tools/          # telegram-check.cjs и прочие скрипты сайта
 ssq-site/tests/          # тесты формы (contact.test.cjs)
-ssq-platform/           # контур: apps/ (api, admin), packages/, infra/ (Docker, деплой)
+ssq-platform/            # контур: apps/ (api, admin), packages/, infra/ (Docker, деплой)
+design-os/               # общая дизайн-система: DTCG-токены, Style Dictionary, линтеры, Storybook, governance
 docs/                    # документация обоих продуктов: common/, site/, platform/, adr/, architecture/
 .claude/                 # правила (.claude/rules), скиллы, hooks, helpers, settings
 .planning/               # GSD: PROJECT/REQUIREMENTS/ROADMAP/STATE, codebase/ (эта карта), phases/, archive/
@@ -32,6 +32,6 @@ docs/                    # документация обоих продукто�
 | Карта сайта | секция «Карта URL↔файл» [README.md](../../README.md); форма — скилл ssq-form-cgi; деплой — скилл ssq-deploy-beget |
 | Продукт, аудитория, структура услуг | [docs/common/product.md](../../docs/common/product.md) |
 | Дизайн-система AYOCIN | [docs/common/design-system/index.md](../../docs/common/design-system/index.md) |
-| Design OS (токены, гейты) | [ssq-site/design-os/README.md](../../ssq-site/design-os/README.md) |
+| Design OS (токены, гейты) | [design-os/README.md](../../design-os/README.md) |
 | C4-модель | [docs/architecture/site/c4/README.md](../../docs/architecture/site/c4/README.md) |
 | Форма/CGI контракт | [.claude/skills/ssq-form-cgi/SKILL.md](../../.claude/skills/ssq-form-cgi/SKILL.md) |

@@ -109,14 +109,14 @@ Acceptance REQUIREMENTS.md: «процедура добавления напра
 ## Decisions Made
 
 - Коммиты раздены по задачам по-атомарно: Task 1 — отчёт + скрины; Task 2 — SUMMARY (план упоминал совместный коммит шага 10; атомарность по задачам чище)
-- lint-tokens (1 из 5 линтеров) требует сгенерированных `ssq-site/design-os/build/tokens.css` и Style-Dictionary — в изоляцию скопированы существующие проверенные артефакты (копирование ≠ установка; PROH-07-b выдержан: ни одной команды установки)
+- lint-tokens (1 из 5 линтеров) требует сгенерированных `design-os/build/tokens.css` и Style-Dictionary — в изоляцию скопированы существующие проверенные артефакты (копирование ≠ установка; PROH-07-b выдержан: ни одной команды установки)
 
 ## Deviations from Plan
 
 **1. [Rule 3 - Blocking] lint-tokens в чистом worktree падает без сгенерированных артефактов**
 - **Found during:** Task 1 (гейт 1)
-- **Issue:** фазовая записка «линдерам node_modules не нужны» выполняется для 4 из 5 линтеров; lint-tokens запускает `npm run tokens:build` и требует существующего `ssq-site/design-os/build/tokens.css` (gitignored)
-- **Fix:** копирование существующих проверенных артефактов основного дерева (`ssq-site/design-os/node_modules`, `build/tokens.css`, `theme.css`) в изоляцию — без установки зависимостей
+- **Issue:** фазовая записка «линдерам node_modules не нужны» выполняется для 4 из 5 линтеров; lint-tokens запускает `npm run tokens:build` и требует существующего `design-os/build/tokens.css` (gitignored)
+- **Fix:** копирование существующих проверенных артефактов основного дерева (`design-os/node_modules`, `build/tokens.css`, `theme.css`) в изоляцию — без установки зависимостей
 - **Files modified:** только в изоляции (удалены вместе с worktree)
 - **Verification:** гейт 1 зелёный: «манифест валиден, генерация идемпотентна, прод в синхроне»
 - **Committed in:** n/a (изоляция не коммитится)

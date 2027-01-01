@@ -6,7 +6,7 @@
 
 ## Автоматические гейты (пять линтеров Design OS, python stdlib)
 
-Запуск: `cd ssq-site/design-os && npm run lint` (вход — [ssq-site/design-os/README.md](../../ssq-site/design-os/README.md)):
+Запуск: `cd design-os && npm run lint` (вход — [design-os/README.md](../../design-os/README.md)):
 
 1. `lint-tokens` — синхрон DTCG ↔ сгенерированного `tokens.css`, идемпотентность, манифест `os.json`
 2. `lint-visual` — запрет хардкода цветов в HTML

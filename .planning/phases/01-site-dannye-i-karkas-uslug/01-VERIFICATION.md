@@ -69,7 +69,7 @@ human_verification: # harvest 01-08-SUMMARY (D-09, сценарии а–г)
 
 | Гейт | Команда | Факт |
 |---|---|---|
-| 5 линтеров Design OS | `cd ssq-site/design-os && npm run lint` | 5/5 зелёные, exit 0 |
+| 5 линтеров Design OS | `cd design-os && npm run lint` | 5/5 зелёные, exit 0 |
 | Карта/sitemap | `node .claude/helpers/site-map-build.cjs --check` | «ок (16 страниц, sitemap актуален)», exit 0 |
 | Линкер HREF по всему www | node-конвейер (222 href/src, root-relative от www/ + фрагменты) | 0 битых файлов, 0 битых якорей |
 | Цены скоупа | `grep -rnoE 'от [0-9][^<]{0,15}₽' ssq-site/www/services` | 0 вхождений |

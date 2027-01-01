@@ -66,7 +66,7 @@ Plans (перепланирование 2026-12-21 — статический к
 **Requirements**: REQ-premium-positioning
 **Success Criteria** (what must be TRUE):
   1. Секции главной по эталонам: Hero → Услуги (карточки направлений) → Стандарты работы (4 проверяемых обязательства) → Процесс → Работы (скрыт при пустой коллекции) → Цены-превью → Отзывы (скрыт при пустых данных) → FAQ (`<details>`, без JS) → CTA-футер.
-  2. Все цвета/шрифты/отступы — только через токены (`ssq-site/design-os/tokens/*.json` → сгенерированный [`ssq-site/www/styles/tokens.css`](../ssq-site/www/styles/tokens.css)), хардкода нет (lint-visual).
+  2. Все цвета/шрифты/отступы — только через токены (`design-os/tokens/*.json` → сгенерированный [`ssq-site/www/styles/tokens.css`](../ssq-site/www/styles/tokens.css)), хардкода нет (lint-visual).
   3. Ни одной неподтверждаемой цифры и ни одной «0 ₽» вместо «по смете»; основной CTA — «Бесплатный выезд для замера».
   4. ~400px без горизонтального скролла; `prefers-reduced-motion` отключает анимации; контраст ≥ WCAG AA; навигация с клавиатуры.
 **Plans**: TBD

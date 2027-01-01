@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: ssq-site/design-os/package-lock.json
+          cache-dependency-path: design-os/package-lock.json
 
       - name: форма заявок — тесты
         run: node ssq-site/tests/contact.test.cjs
@@ -52,9 +52,9 @@ jobs:
 
       - name: Design OS — токены и линтеры
         run: |
-          cd ssq-site/design-os
+          cd design-os
           npm ci --no-audit --no-fund
           npm run tokens:build
           npm run tokens:deploy
-          git diff --exit-code -- ../www/styles/tokens.css
+          git diff --exit-code -- ../ssq-site/www/styles/tokens.css ../ssq-platform/packages/ui/tokens.css
           npm run lint

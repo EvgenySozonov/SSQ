@@ -8,7 +8,7 @@
 | [docs/platform/](docs/platform/README.md)                                                                          | Операционный контур: спеки модулей API, админка, ЛК клиента                      |
 | [docs/common/product.md](docs/common/product.md) | Продукт: цели, аудитория, структура услуг по направлениям; каркас — [ADR-003](docs/adr/site/adr003-static-website-no-build.md), карта — секция «Карта URL↔файл» ниже |
 | [docs/common/design-system/index.md](docs/common/design-system/index.md)                                                          | Дизайн-система SSQ: карта, токены/роли, guidelines, эталоны паттернов            |
-| [ssq-site/design-os/README.md](ssq-site/design-os/README.md)                                                                          | Design OS: DTCG → Style Dictionary → tokens.css, линтеры, Storybook, governance  |
+| [design-os/README.md](design-os/README.md)                                                                          | Design OS: DTCG → Style Dictionary → tokens.css, линтеры, Storybook, governance  |
 | [.planning/codebase/ARCHITECTURE.md](.planning/codebase/ARCHITECTURE.md)                                           | Архитектура: карта маршрутов, данные, форма, деплой |
 | [docs/architecture/site/c4/](docs/architecture/site/c4/README.md)                                                            | C4-модель (Structurizr DSL): контекст, контейнеры, поток заявки, деплой          |
 | [docs/common/ux-patterns.md](docs/common/ux-patterns.md)                                                                         | UX-карта: путь заявки, экраны и переходы, состояния формы, разрывы пути          |
@@ -31,8 +31,9 @@
 Группы документации — [docs/README.md](docs/README.md) (общее / сайт / платформа). Снимок структуры кода — [.planning/codebase/STRUCTURE.md](.planning/codebase/STRUCTURE.md).
 
 ```
-ssq-site/    сайт: www/ (статика на Vercel), example/, design-os/, tools/, tests/
+ssq-site/    сайт: www/ (статика на Vercel), example/, tools/, tests/
 ssq-platform/ операционный контур: apps/ (api, admin), packages/, infra/ (Docker, деплой)
+design-os/   общая дизайн-система: токены → CSS для сайта и тема для кабинета (ADR-020)
 docs/        документация обоих продуктов: common/, site/, platform/, adr/, architecture/
 .planning/   GSD: фазы NN-site-…, NN-platform-…
 .claude/     правила, скиллы, хелперы   .trail/ — граф кода и learnings
@@ -93,7 +94,7 @@ docs/        документация обоих продуктов: common/, si
   - `ssq-section-spec` / `ssq-design-screen` / `ssq-export-product` — процесс Design OS «логика → код» ([ADR-011](docs/adr/site/adr011-design-os-product-plan.md)): спека → React-компонент → пакет; активация с Phase 2.
   - (официальный) `webapp-testing` — Playwright-инструментарий браузера для проверок UI.
 - **Стек AI-среды**: Trail-code (`.trail/` — граф кода и learnings; поиск по коду — `trail ask`/`trail grep`), claude-mem (перекрёстная сессийная память и to-do-стейт), superpowers (процессные скиллы: brainstorm → план → test-first), GSD Core (фазовый workflow — см. выше), Playwright MCP (браузерные проверки).
-- **Гейты перед завершением любой правки** — пять линтеров Design OS (`cd ssq-site/design-os && npm run lint`, [ADR-008](docs/adr/site/adr008-quality-gates.md)) + ручные проверки из [docs/common/qa.md](docs/common/qa.md).
+- **Гейты перед завершением любой правки** — пять линтеров Design OS (`cd design-os && npm run lint`, [ADR-008](docs/adr/site/adr008-quality-gates.md)) + ручные проверки из [docs/common/qa.md](docs/common/qa.md).
 
 ## Workflow (GSD Core)
 

@@ -23,11 +23,11 @@ one-shot/посекционно, TS-контракты, компоненты, TD
 1. **Собственный контур в `design-os/`** по модели Builder Methods, без клонирования их
    кодовой базы. Внедряются их фазы 3–4 (Section Design, Export); фазы 1–2 маппятся
    на существующее: Product Planning = GSD-discuss, Design System = выполненный
-   ADR-005/006. Маппинг — [ssq-site/design-os/product-plan/README.md](../../../ssq-site/design-os/product-plan/README.md) (один факт — одно место).
+   ADR-005/006. Маппинг — [design-os/product-plan/README.md](../../../design-os/product-plan/README.md) (один факт — одно место).
 2. **Процесс «сначала логика»**: скилл `ssq-section-spec` (спека секции + TS data-shape +
    sample data, только от владельца, без сочинительства) → `ssq-design-screen`
    (React + Tailwind-классы, токены AYOCIN, TDD-спека) → `ssq-export-product`
-   (сборка пакета `ssq-site/design-os/product-plan/`: prompts, one-shot/incremental инструкции,
+   (сборка пакета `design-os/product-plan/`: prompts, one-shot/incremental инструкции,
    data-shapes, компоненты, тестовые данные).
 3. **Двухрежимный выход**:
    - *Режим React* (будущие продукты с React-каркасом): пакет передаётся coding-agent
@@ -35,9 +35,9 @@ one-shot/посекционно, TS-контракты, компоненты, TD
    - *Режим статики* (сайт SSQ): агент конвертирует компонент в HTML-эталон под AYOCIN
      (класс-слой `app.css` уже Tailwind-подобен); правки `www/` — только по контуру
      гейтов [ADR-008](adr008-quality-gates.md); прод-выкат — вне этого контура.
-4. Пакет — dev-слой `ssq-site/design-os/product-plan/`; в прод не выкатывается, sitemap/
+4. Пакет — dev-слой `design-os/product-plan/`; в прод не выкатывается, sitemap/
    линтеры сайта не затрагивает. Токены пакета НЕ дублируются — ссылки на
-   `ssq-site/design-os/tokens/` (один источник значений).
+   `design-os/tokens/` (один источник значений).
 5. **Активация — с Phase 2** (премиальная главная) и будущих продуктов; живых страниц
    сайта процесс до приёмки не касается.
 

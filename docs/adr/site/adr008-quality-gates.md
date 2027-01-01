@@ -12,7 +12,7 @@ Astro-гейты (vitest, ESLint, astro check, playwright-тесты формы)
 ## Решение
 
 - **Основной слой автоматического принуждения** — линтеры Design OS
-  (`cd ssq-site/design-os && npm run lint`, 5 гейтов: токены-синхрон, хардкод цветов,
+  (`cd design-os && npm run lint`, 5 гейтов: токены-синхрон, хардкод цветов,
   паритет хедера/футера, adoption, anatomy) — [ADR-006](adr006-design-os.md).
 - **Ручной слой** — чеклисты [qa.md](../../common/qa.md): страницы глазами, 400px без
   горизонтального скролла, `prefers-reduced-motion`, форма (каждая правка

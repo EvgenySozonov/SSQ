@@ -51,7 +51,7 @@ Breadcrumb + заголовочный блок + цена:
 ```
 Правка = замена содержимого `<span class="small-print">` / `<b>` («от 800 ₽» → «по смете»), классы и обёртки не трогать (Pitfall 2 RESEARCH).
 
-**lint-anatomy маркер** [ssq-site/design-os/os.json](../../../ssq-site/design-os/os.json), `anatomy.markers.price-value`:
+**lint-anatomy маркер** [design-os/os.json](../../../design-os/os.json), `anatomy.markers.price-value`:
 `"price-value": "по смете|от\s[0-9][^<]{0,15}₽"` — regex допускает обе формы, поэтому линтер цену НЕ ловит; обязательна grep-свёрка `grep -rn 'от [0-9].*₽' ssq-site/www/services` → пусто.
 
 **Фактические вхождения цен (grep 2026-12-21, из RESEARCH):**
@@ -99,11 +99,11 @@ nav-оглавление с price-row (вхождения «от» сидят и
 ## Shared Patterns
 
 ### Хедер/футер — единый на 16 страницах
-Строки 1–2 любого файла www/; правка в одном файле = разрыв lint-parity. **В скоупе фазы НЕ трогать.** Сверка: `cd ssq-site/design-os && npm run lint` (lint-parity зелёный на бейзлайне 2026-12-21).
+Строки 1–2 любого файла www/; правка в одном файле = разрыв lint-parity. **В скоупе фазы НЕ трогать.** Сверка: `cd design-os && npm run lint` (lint-parity зелёный на бейзлайне 2026-12-21).
 
 ### Гейт-прогон после каждого батча
 ```bash
-cd ssq-site/design-os && npm run lint
+cd design-os && npm run lint
 node .claude/helpers/site-map-build.cjs --check
 grep -rn 'от [0-9].*₽' ssq-site/www/services        # ожидание: пусто
 grep -rln 'по смете' ssq-site/www/services/*/*/index.html   # ожидание: все 9
@@ -111,7 +111,7 @@ node .claude/helpers/md-link-check.cjs <правленный md>
 ```
 
 ### Generated-файлы — руками не править
-`ssq-site/www/styles/tokens.css` ([.claude/rules/style-tokens.md](../../../.claude/rules/style-tokens.md)), README-секция `site-map:begin` (site-map-build.cjs), `ssq-site/design-os/governance/ADOPTION.md` (lint-adoption перезаписывает дату — generated шум в diff).
+`ssq-site/www/styles/tokens.css` ([.claude/rules/style-tokens.md](../../../.claude/rules/style-tokens.md)), README-секция `site-map:begin` (site-map-build.cjs), `design-os/governance/ADOPTION.md` (lint-adoption перезаписывает дату — generated шум в diff).
 
 ### Анти-паттерн фазы
 Сохранение содержимого (D-02): правится форма (классы/обёртки/цена), тексты не переписываются; нехватка контента для секции = секция не появляется (заглушки не писать). Diff батча не должен трогать тексты вне цены/обёрток.
@@ -122,6 +122,6 @@ node .claude/helpers/md-link-check.cjs <правленный md>
 
 ## Metadata
 
-**Analog search scope:** `www/` (11 страниц скоупа), `docs/design-system/patterns.md`, `ssq-site/design-os/os.json`, `.claude/rules/*`
+**Analog search scope:** `www/` (11 страниц скоупа), `docs/design-system/patterns.md`, `design-os/os.json`, `.claude/rules/*`
 **Files scanned:** ~8 прочтений/grep-прогонов
 **Pattern extraction date:** 2026-12-21

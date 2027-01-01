@@ -1,17 +1,17 @@
 ---
 name: ssq-export-product
-description: "Сборка handoff-пакета ssq-site/design-os/product-plan/ по процессу Design OS (ADR-011, аналог /export-product Builder Methods): проверка артефактов секций, промпты one-shot/по секциям, инструкции, для статического сайта — конвертация React-компонента в HTML-эталон (preview, без выката в www/). Использовать при задачах «собери пакет», «передай секцию агенту», «конвертируй компонент в HTML», при завершении секции перед Phase-реализацией."
+description: "Сборка handoff-пакета design-os/product-plan/ по процессу Design OS (ADR-011, аналог /export-product Builder Methods): проверка артефактов секций, промпты one-shot/по секциям, инструкции, для статического сайта — конвертация React-компонента в HTML-эталон (preview, без выката в www/). Использовать при задачах «собери пакет», «передай секцию агенту», «конвертируй компонент в HTML», при завершении секции перед Phase-реализацией."
 ---
 
 # Экспорт пакета / конвертация в HTML (Export)
 
 Правила: [ADR-011](../../../docs/adr/site/adr011-design-os-product-plan.md); структура
-пакета — [product-plan/README.md](../../../ssq-site/design-os/product-plan/README.md).
+пакета — [product-plan/README.md](../../../design-os/product-plan/README.md).
 Аналог `/export-product` Builder Methods. Требование: секции уже прошли
 `ssq-section-spec` → `ssq-design-screen`.
 
 Общее для обоих режимов: **промпты и инструкции обязательны в любом режиме**
-(правило [product-plan/README](../../../ssq-site/design-os/product-plan/README.md): агент-исполнитель
+(правило [product-plan/README](../../../design-os/product-plan/README.md): агент-исполнитель
 не получает компоненты без контекста) — `prompts/` и `instructions/` генерируются
 и для статики, и для React.
 
@@ -23,7 +23,7 @@ description: "Сборка handoff-пакета ssq-site/design-os/product-plan/
    - `prompts/one-shot-prompt.md` — промпт для полной реализации; `prompts/section-prompt.md` — шаблон по секциям;
    - `instructions/one-shot-instructions.md` (все секции) и
      `instructions/incremental/NN-<section>.md` (по секции; 01 — «shell»: токены + каркас);
-   - `design-system/` — указатели (НЕ копии) на [tokens/](../../../ssq-site/design-os/tokens/) и класс-слой.
+   - `design-system/` — указатели (НЕ копии) на [tokens/](../../../design-os/tokens/) и класс-слой.
 3. В промпты включай правило агента: сначала прочитать спеку и задать уточняющие
    вопросы, потом код (без додумываний — мотив ADR-011).
 4. Итог: состав архива `product-plan.zip` (вне git-коммита без согласия владельца)

@@ -28,6 +28,6 @@
 ## Последствия
 
 - Человек: Storybook-витрина → guidelines; агент: скилл ssq-design-system +
-  ssq-site/design-os/os.json.
+  design-os/os.json.
 - aa-контраст проверяется на уровне semantic-токенов; приёмки ловили: якоря
   без явного цвета получают браузерный синий; wash — не бейджи.

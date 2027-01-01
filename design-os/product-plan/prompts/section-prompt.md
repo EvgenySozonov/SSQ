@@ -19,7 +19,7 @@
 ## Опора (по режиму)
 
 - Статика: `design-os/product-plan/preview/<section-id>/index.html` — HTML-эталон
-  под класс-слой [www/styles/app.css](../../../www/styles/app.css).
+  под класс-слой [www/styles/app.css](../../../ssq-site/www/styles/app.css).
 - React: `design-os/product-plan/components/<SectionId>.tsx`.
 
 ## Правила

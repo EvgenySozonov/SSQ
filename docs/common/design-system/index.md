@@ -8,13 +8,13 @@
 
 | Файл | Что здесь | Что НЕ здесь |
 |---|---|---|
-| [../../ssq-site/design-os/tokens/](../../../ssq-site/design-os/tokens) | **источник значений** (DTCG JSON, правки здесь) | роли, приёмы |
+| [../../design-os/tokens/](../../../design-os/tokens) | **источник значений** (DTCG JSON, правки здесь) | роли, приёмы |
 | [../../[`ssq-site/www/styles/tokens.css`](../../../ssq-site/www/styles/tokens.css)](../../../ssq-site/www/styles/tokens.css) | сгенерированные значения (Style Dictionary) | правки от руки, роли |
 | [tokens.md](tokens.md) | роли токенов, a11y, адаптации от референса | значения (ссылка), приёмы |
 | [guidelines.md](guidelines.md) | видение AYOCIN, компоненты референса, Do/Don't, imagery | наши токены, паттерны сайта |
 | [patterns.md](patterns.md) | эталоны паттернов сайта (файл + критерий сверки) | токены, приёмы |
 | [../../README.md](../../../README.md) | карта URL↔файл (генерируется), деплой — скилл ssq-deploy-beget | дизайн |
-| [../../ssq-site/design-os/README.md](../../../ssq-site/design-os/README.md) | Design OS: DTCG-источник, Style Dictionary, линтеры, Storybook, governance | роли, приёмы |
+| [../../design-os/README.md](../../../design-os/README.md) | Design OS: DTCG-источник, Style Dictionary, линтеры, Storybook, governance | роли, приёмы |
 
 Каждый факт — в одном месте: значения в DTCG (правки там, tokens.css только
 генерируется), роли в tokens.md, правила в guidelines.md, паттерны в
@@ -23,7 +23,7 @@ patterns.md; всё остальное — указатели.
 ## Как устроен код-слой (с 2026-12-11 — генерируемый)
 
 - ssq-site/www/styles/tokens.css — **сгенерированный артефакт** (Style Dictionary 5,
-  W3C DTCG); истина значений — `ssq-site/design-os/tokens/*.json`; НЕ редактировать от руки
+  W3C DTCG); истина значений — `design-os/tokens/*.json`; НЕ редактировать от руки
 - [`ssq-site/www/styles/app.css`](../../../ssq-site/www/styles/app.css) — utility-слой Tailwind + класс-слой AYOCIN
   (`.card`, `.price-row`, `.band-*`, `.field`); подключает токены
   `@import "./tokens.css"` FIRST
@@ -62,9 +62,9 @@ governance/версионирование/Figma. AYOCIN соответствуе
 
 Полный индустриальный стек (учебный проект, 2026-12-11): токен-пайплайн DTCG →
 Style Dictionary → tokens.css, 5 линтеров-гейтов (qa.md п. 5), Storybook-витрина
-на prod-CSS, governance/CHANGELOG, манифест для агентов [`ssq-site/design-os/os.json`](../../../ssq-site/design-os/os.json).
-Вход — [../../ssq-site/design-os/README.md](../../../ssq-site/design-os/README.md); учебный разбор
-Figma-пайплайна — [../../ssq-site/design-os/figma-flow.md](../../../ssq-site/design-os/figma-flow.md).
+на prod-CSS, governance/CHANGELOG, манифест для агентов [`design-os/os.json`](../../../design-os/os.json).
+Вход — [../../design-os/README.md](../../../design-os/README.md); учебный разбор
+Figma-пайплайна — [../../design-os/figma-flow.md](../../../design-os/figma-flow.md).
 
 ## Материалы
 

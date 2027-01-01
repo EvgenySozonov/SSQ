@@ -23,9 +23,9 @@
 - Все design-значения — через CSS custom properties из сгенерированного
   [ssq-site/www/styles/tokens.css](../../ssq-site/www/styles/tokens.css); хардкод цветов/шрифтов/радиусов в HTML
   запрещён (ловит lint-visual). Точечные радиусы — `style="border-radius: var(--radius-…)"`.
-- Утилиты Tailwind используются из `app.css`; источник значений — DTCG `ssq-site/design-os/tokens/*.json`;
+- Утилиты Tailwind используются из `app.css`; источник значений — DTCG `design-os/tokens/*.json`;
   изменение токенов — через `npm run tokens:build && npm run tokens:deploy` + semver-бамп.
-- Структура страниц — контракт [lint-anatomy](../../ssq-site/design-os/README.md) (гейт Design OS);
+- Структура страниц — контракт [lint-anatomy](../../design-os/README.md) (гейт Design OS);
   эталоны паттернов — [docs/common/design-system/patterns.md](../../docs/common/design-system/patterns.md).
 
 ## JS (инлайн-скрипты)

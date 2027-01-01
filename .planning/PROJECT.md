@@ -39,7 +39,7 @@
 |---|---|---|
 | Каркас | Статические HTML в `www/`, правка файла = правка сайта, без сборки; Astro снят | [ADR-003](../docs/adr/site/adr003-static-website-no-build.md) |
 | Структура услуг | Направление → услуга как отдельные HTML-страницы; новое направление — по скиллу ssq-add-service-content | [.claude/skills/ssq-add-service-content/SKILL.md](../.claude/skills/ssq-add-service-content/SKILL.md) |
-| Дизайн | AYOCIN; источники значений — DTCG `ssq-site/design-os/tokens/*.json`, `tokens.css` генерируется, руками не правится; канон — [docs/common/design-system/index.md](../docs/common/design-system/index.md) | [ADR-005](../docs/adr/site/adr005-design-system-ayocin.md), [ADR-006](../docs/adr/site/adr006-design-os.md) |
+| Дизайн | AYOCIN; источники значений — DTCG `design-os/tokens/*.json`, `tokens.css` генерируется, руками не правится; канон — [docs/common/design-system/index.md](../docs/common/design-system/index.md) | [ADR-005](../docs/adr/site/adr005-design-system-ayocin.md), [ADR-006](../docs/adr/site/adr006-design-os.md) |
 | Лиды | Форма → Python CGI (только stdlib) → Telegram Bot API; эндпоинт-адаптер под будущую CRM | [ADR-002](../docs/adr/site/adr002-form-cgi-python-telegram.md) |
 | Хостинг | Beget Shared; rsync `www/` по SSH, rollback в `~/releases/backup-<ts>/`; без CI | [ADR-001](../docs/adr/site/adr001-beget-hosting-rsync-deploy.md) |
 | Качество | Пять линтеров Design OS + ручные проверки [docs/common/qa.md](../docs/common/qa.md) + Playwright MCP; claude-security:scan перед релизом (CONFIRMED блокирует выкат) | [ADR-008](../docs/adr/site/adr008-quality-gates.md) |
@@ -49,7 +49,7 @@
 
 ## Constraints (сводка; полный реестр — .planning/intel/constraints.md)
 
-- Гейты итерации: пять линтеров Design OS (`cd ssq-site/design-os && npm run lint`) + мобильные ~400px без горизонтального скролла + `prefers-reduced-motion` + хедер/футер во всех страницах без расхождений.
+- Гейты итерации: пять линтеров Design OS (`cd design-os && npm run lint`) + мобильные ~400px без горизонтального скролла + `prefers-reduced-motion` + хедер/футер во всех страницах без расхождений.
 - Секреты вне docroot: `/home/<user>/.env-ssq`; `.env` не попадает в git (только [`.env.example`](../.env.example)).
 - Сгенерированное ([`ssq-site/www/styles/tokens.css`](../ssq-site/www/styles/tokens.css), Storybook-сборка, C4 JSON) — не править от руки; изменения токенов — через `npm run tokens:build && npm run tokens:deploy` + semver-бамп CHANGELOG.
 - Докс = источник правды: архитектурные решения правят [docs/adr](../docs/adr/) синхронно с кодом и скиллами.

@@ -2,7 +2,7 @@
 
 Дата: 2026-12-24. Основание: [аудит главной по чек-листу Hallmark](report003-hallmark-audit-landing.md).
 Объект: [ssq-site/www/index.html](../../../ssq-site/www/index.html), [ssq-site/www/styles/app.css](../../../ssq-site/www/styles/app.css),
-токены [ssq-site/design-os/tokens/](../../../ssq-site/design-os/tokens).
+токены [design-os/tokens/](../../../design-os/tokens).
 
 Статус: **пакеты 1, 2 и 3 выполнены 2026-12-24** (гейты 48, 26b, 24b, 40, 11 исправлены; 67 принят и записан в guidelines), пакеты 3–4 не начаты.
 Решения по трём спорным пунктам приняты 2026-12-24 (гейты 40, 11, 67 — везде вариант A).

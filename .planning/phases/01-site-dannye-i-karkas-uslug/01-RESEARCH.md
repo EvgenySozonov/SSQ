@@ -90,9 +90,9 @@
 ### Core (уже установлены и проверены — ничего не ставить)
 | Инструмент | Версия | Назначение | Проверка |
 |---------|---------|---------|--------------|
-| Node | ≥22 (engine design-os); в окружении 26.7.0 | линтеры, `site-map-build.cjs` | [VERIFIED: ssq-site/design-os/package.json `"engines": {"node": ">=22"}` + `node --version` → 26.7.0, сессия 2026-12-21] |
+| Node | ≥22 (engine design-os); в окружении 26.7.0 | линтеры, `site-map-build.cjs` | [VERIFIED: design-os/package.json `"engines": {"node": ">=22"}` + `node --version` → 26.7.0, сессия 2026-12-21] |
 | python3 | в окружении 3.14.7 | все 5 линтеров (`lints/*.py`), локальный сервер | [VERIFIED: python3 --version, сессия] |
-| Style Dictionary | ^5.0.0 (уже в design-os) | генерация tokens.css — вне правок фазы | [VERIFIED: ssq-site/design-os/package.json] |
+| Style Dictionary | ^5.0.0 (уже в design-os) | генерация tokens.css — вне правок фазы | [VERIFIED: design-os/package.json] |
 
 **Фаза не устанавливает зависимостей.** `npm install` не выполняется.
 
@@ -124,7 +124,7 @@
                                │
   правка HTML 11 страниц ──► ГЕЙТ-КОНВЕЙЕР (локально) ──► git-коммит ──► (вне фазы) rsync → Beget
   ssq-site/www/services/**                │
-  (batch 1..N)                   ├─ 5 линтеров: cd ssq-site/design-os && npm run lint
+  (batch 1..N)                   ├─ 5 линтеров: cd design-os && npm run lint
                                  │    (tokens → visual → parity → adoption → anatomy)
                                  ├─ node .claude/helpers/site-map-build.cjs --check
                                  ├─ линкер HTML: href="/…" ведёт на существующий файл
@@ -158,7 +158,7 @@ design-os/  (линтеры и os.json — не трогать без смены
 **What:** фиксированный порядок проверок из скилла (шаг «Гейты»), одинаковый для любого батча.
 **When to use:** после каждой правки страниц.
 ```bash
-cd ssq-site/design-os && npm run lint                       # 5 гейтов [VERIFIED: ssq-site/design-os/package.json scripts.lint]
+cd design-os && npm run lint                       # 5 гейтов [VERIFIED: design-os/package.json scripts.lint]
 node .claude/helpers/site-map-build.cjs --check    # карта + sitemap
 # линкер HTML (конвейер, см. Code Examples)
 node .claude/helpers/md-link-check.cjs <правленный md>
@@ -208,7 +208,7 @@ Sлоуп фазы — 5 батчей, от наименее к наиболее
 | Live service config | None — прод Beget не затрагивается (выкат Phase 4) | none |
 | OS-registered state | None — pm2/launchd/планировщиков нет | none |
 | Secrets/env vars | None — форма CGI и секреты вне скоупа (Phase 4, [ssq-deploy-beget](../../../.claude/skills/ssq-deploy-beget/SKILL.md)) | none |
-| Build artifacts | `lint-adoption` при каждом прогоне перезаписывает дату в [ssq-site/design-os/governance/ADOPTION.md](../../../ssq-site/design-os/governance/ADOPTION.md) — это generated output, не ручная правка [VERIFIED: .trail/learnings/2026-12-17-docs-design-system-patterns-md-evgenysozonov.md] | не пугаться в diff; руками не править |
+| Build artifacts | `lint-adoption` при каждом прогоне перезаписывает дату в [design-os/governance/ADOPTION.md](../../../design-os/governance/ADOPTION.md) — это generated output, не ручная правка [VERIFIED: .trail/learnings/2026-12-17-docs-design-system-patterns-md-evgenysozonov.md] | не пугаться в diff; руками не править |
 
 ## Гейты и связность: покрытие acceptance REQ-services-lines-hierarchy (ответ на Q2)
 
@@ -218,7 +218,7 @@ Acceptance из REQUIREMENTS.md: «Посадочные обоих направ�
 |------------------|-------------------------------|---------|--------------| 
 | 16 страниц существуют | `[site-map-build] --check: ок (16 страниц…)` | `node .claude/helpers/site-map-build.cjs --check` | новая/удалённая страница без перегенерации карты |
 | /services/ → направления → услуги связаны | линкер HTML (см. Code Examples) | конвейер grep+test (дискреция: helper) | битый href на любом файле www/ |
-| хедер/футер без расхождений | lint-parity | `cd ssq-site/design-os && npm run lint` | правка хедера в одном файле |
+| хедер/футер без расхождений | lint-parity | `cd design-os && npm run lint` | правка хедера в одном файле |
 | структура страниц | lint-anatomy (контракты os.json) | там же | сломанные/переставленные маркеры |
 
 Бейзлайн 2026-12-21: все 5 гейтов зелёные, `--check` — 16 страниц ок [VERIFIED: прогон сессии]. Целевое состояние после фазы: те же гейты зелёные + grep-свёрка цен (нет «от … ₽» в скоупе) + скрин-отчёт.
@@ -266,20 +266,20 @@ Acceptance из REQUIREMENTS.md: «Посадочные обоих направ�
 | Property | Value |
 |----------|-------|
 | Framework | Нет unit-фреймворка: автопроверки = 5 python-линтеров Design OS + node-хелперы + grep-свёрки (vitest/Playwright-автотесты удалены с Astro-каркасом, ADR-008) |
-| Config file | ssq-site/design-os/package.json (script `lint`), os.json (anatomy); нового конфига не требуется — Wave 0 только на новый файл 01-VALIDATION.md |
-| Quick run command | `cd ssq-site/design-os && npm run lint` (~секунды) |
+| Config file | design-os/package.json (script `lint`), os.json (anatomy); нового конфига не требуется — Wave 0 только на новый файл 01-VALIDATION.md |
+| Quick run command | `cd design-os && npm run lint` (~секунды) |
 | Full suite command | линтеры + `node .claude/helpers/site-map-build.cjs --check` + линкер HTML/HREF + `md-link-check.cjs` по правленым md + grep-свёрки цен |
 
 ### Phase Requirements → Test Map
 | Req ID | Behavior | Test Type | Automated Command | File Exists? |
 |--------|----------|-----------|-------------------|-------------|
-| REQ-services-lines-hierarchy | иерархия /services/ связна, паритет хедера/футера | automated (linters + linker + --check) | `cd ssq-site/design-os && npm run lint && node .claude/helpers/site-map-build.cjs --check` + линкер | гейты есть; линкер — команда (✓) |
+| REQ-services-lines-hierarchy | иерархия /services/ связна, паритет хедера/футера | automated (linters + linker + --check) | `cd design-os && npm run lint && node .claude/helpers/site-map-build.cjs --check` + линкер | гейты есть; линкер — команда (✓) |
 | REQ-services-lines-hierarchy | цены «по смете» в скоупе | automated (grep) | `grep -rn 'от [0-9].*₽' ssq-site/www/services` (пусто) | ✓ (команда из VALIDATION) |
 | REQ-growth-extensibility | скилл воспроизводим | manual-demo | контрольный прогон операции B в worktree, отчёт по форме скилла | процедура есть (✓) |
 | UAT D-09/D-10 | приёмка владельцем | manual-only (обоснование: ADR-008 — визуальная приёмка за владельцем по скринам) | сценарии test-case.md п.1/2/4 + qa.md «Форма» | ✓ |
 
 ### Sampling Rate
-- **Per task commit:** `cd ssq-site/design-os && npm run lint` + точечные grep-свёрки батча
+- **Per task commit:** `cd design-os && npm run lint` + точечные grep-свёрки батча
 - **Per wave merge:** полный suite (линтеры + --check + линкер + md-link-check)
 - **Phase gate:** полный suite зелёный + скрин-отчёт 11 страниц + приёмка владельца до `/gsd-verify-work`; `nyquist_compliant: false` до реальной приёмки (D-11)
 
@@ -311,7 +311,7 @@ Acceptance из REQUIREMENTS.md: «Посадочные обоих направ�
 
 ### Pitfall 2: Слом маркера price-value при замене цены
 **What goes wrong:** lint-anatomy сервиса требует `btn-primary` + `price-value`; небрежная правка текста может снести класс `small-print` или `<b>`.
-**Why it happens:** маркер у os.json regex-овый: `"price-value": "по смете|от\s[0-9][^<]{0,15}₽"` [VERIFIED: ssq-site/design-os/os.json, ключ anatomy.markers.price-value; цитируется дословно], а «по смете» пишется строчными, без цифры — правка должна лишь заменить содержимое `<b>`/`<span>`, структуру не трогая.
+**Why it happens:** маркер у os.json regex-овый: `"price-value": "по смете|от\s[0-9][^<]{0,15}₽"` [VERIFIED: design-os/os.json, ключ anatomy.markers.price-value; цитируется дословно], а «по смете» пишется строчными, без цифры — правка должна лишь заменить содержимое `<b>`/`<span>`, структуру не трогая.
 **How to avoid:** правка текста по эталону zamena-provodki (там ровно `<span class="small-print">по смете</span>` — [VERIFIED: ssq-site/www/services/elektromontazh/zamena-provodki/index.html, строка 2, фрагмент `<header class="mb-10 max-w-2xl">…<span class="small-print">по смете</span></header>`]).
 **Warning signs:** lint-anatomy красный после ценовой правки.
 
@@ -322,7 +322,7 @@ Acceptance из REQUIREMENTS.md: «Посадочные обоих направ�
 **Warning signs:** вопрос в UAT «почему цены различаются».
 
 ### Pitfall 4: lint-adoption меняет файл за спиной
-**What goes wrong:** в diff коммита неожиданно меняется [ssq-site/design-os/governance/ADOPTION.md](../../../ssq-site/design-os/governance/ADOPTION.md).
+**What goes wrong:** в diff коммита неожиданно меняется [design-os/governance/ADOPTION.md](../../../design-os/governance/ADOPTION.md).
 **Why it happens:** линтер при прогоне перезаписывает дату — generated output [VERIFIED: trail l-5f745f39].
 **How to avoid:** не считать это рукой агента; руками не править; при коммите относить к generated-шуму.
 **Warning signs:** diff ADOPTION.md без правок ssq-site/www/.
@@ -423,8 +423,8 @@ grep -rhoE 'href="/[^"#?]*"' www --include=index.html \
 ## Sources
 
 ### Primary (HIGH confidence)
-- Чтение файлов репо в сессии 2026-12-21 (все перечисленные): [docs/common/design-system/patterns.md](../../../docs/common/design-system/patterns.md), [docs/common/qa.md](../../../docs/common/qa.md), [docs/common/test-case.md](../../../docs/common/test-case.md), [docs/adr/site/adr003-static-website-no-build.md](../../../docs/adr/site/adr003-static-website-no-build.md), [docs/adr/site/adr008-quality-gates.md](../../../docs/adr/site/adr008-quality-gates.md), [ssq-site/design-os/os.json](../../../ssq-site/design-os/os.json), [ssq-site/design-os/package.json](../../../ssq-site/design-os/package.json), [.claude/skills/ssq-add-service-content/SKILL.md](../../../.claude/skills/ssq-add-service-content/SKILL.md), [.claude/agents/functional-admin.md](../../../.claude/agents/functional-admin.md), [.claude/rules/style-tokens.md](../../../.claude/rules/style-tokens.md), .trail/learnings/2026-12-17-, 2026-12-19- (3 записи), страницы www/ (grep- и Read-прогоны), README (site-map:begin)
-- Прогоны сессии: `cd ssq-site/design-os && npm run lint` — 5/5 зелёные; `site-map-build.cjs --check` — 16 страниц ок; price-grep свёрки (таблица выше)
+- Чтение файлов репо в сессии 2026-12-21 (все перечисленные): [docs/common/design-system/patterns.md](../../../docs/common/design-system/patterns.md), [docs/common/qa.md](../../../docs/common/qa.md), [docs/common/test-case.md](../../../docs/common/test-case.md), [docs/adr/site/adr003-static-website-no-build.md](../../../docs/adr/site/adr003-static-website-no-build.md), [docs/adr/site/adr008-quality-gates.md](../../../docs/adr/site/adr008-quality-gates.md), [design-os/os.json](../../../design-os/os.json), [design-os/package.json](../../../design-os/package.json), [.claude/skills/ssq-add-service-content/SKILL.md](../../../.claude/skills/ssq-add-service-content/SKILL.md), [.claude/agents/functional-admin.md](../../../.claude/agents/functional-admin.md), [.claude/rules/style-tokens.md](../../../.claude/rules/style-tokens.md), .trail/learnings/2026-12-17-, 2026-12-19- (3 записи), страницы www/ (grep- и Read-прогоны), README (site-map:begin)
+- Прогоны сессии: `cd design-os && npm run lint` — 5/5 зелёные; `site-map-build.cjs --check` — 16 страниц ок; price-grep свёрки (таблица выше)
 
 ### Secondary (MEDIUM confidence)
 - .planning/REQUIREMENTS.md, .planning/STATE.md, 01-CONTEXT.md (текст требований и решений; планировочные артефакты)

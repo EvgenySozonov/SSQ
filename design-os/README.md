@@ -2,12 +2,12 @@
 
 Полный индустриальный стек управления дизайном — учебный проект по заказу
 владельца (2026-12-11). Дизайн-док:
-[docs/site/specs/spec002-design-os-design.md](../../docs/site/specs/spec002-design-os-design.md).
+[docs/site/specs/spec002-design-os-design.md](../docs/site/specs/spec002-design-os-design.md).
 С 2026-12-19 Design OS расширен процессом планирования секций «логика → код»
 (модель [Builder Methods](https://github.com/buildermethods/design-os)): спека
 секции + TS data-shape + sample data до компонентов; скиллы `ssq-section-spec` →
 `ssq-design-screen` → `ssq-export-product`, пакет — [product-plan/](product-plan/README.md),
-решение — [ADR-011](../../docs/adr/site/adr011-design-os-product-plan.md).
+решение — [ADR-011](../docs/adr/site/adr011-design-os-product-plan.md).
 
 ## Что здесь работает, а что — вхолостую
 
@@ -24,7 +24,7 @@
 ## Быстрый старт
 
 ```bash
-cd ssq-site/design-os
+cd design-os
 npm install            # style-dictionary 5 + storybook 8.6.19 (dev-only, ~200 МБ)
 npm run tokens:build   # DTCG → build/tokens.css
 npm run tokens:deploy  # → www/styles/tokens.css (прод-артефакт)

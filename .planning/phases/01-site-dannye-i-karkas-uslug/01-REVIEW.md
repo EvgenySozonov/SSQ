@@ -80,7 +80,7 @@ status: issues_found
 - Якорные ссылки nav: 5 (elektromontazh) и 4 (umniy-dom) — unchanged; все цели `id` существуют.
 - Линкер внутренних HREF по всему `www/` → 0 BROKEN.
 - `node .claude/helpers/site-map-build.cjs --check` → ок (16 страниц, sitemap актуален).
-- `cd ssq-site/design-os && npm run lint` → 5/5 зелёные (tokens, visual, parity, adoption, anatomy).
+- `cd design-os && npm run lint` → 5/5 зелёные (tokens, visual, parity, adoption, anatomy).
 - HTML-баланс тегов на 9 страницах услуг → ошибок нет.
 - Сверка ценовых слотов с эталоном [patterns.md](../../../docs/common/design-system/patterns.md) → соответствие («по смете» без цифры; `.price-row` только на посадочных).
 - WINDOWS.md: 1 open-отклонение (id 1, lint-tokens worktree) — не связано с 01-04; на ревью скоупа не влияет.

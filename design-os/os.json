@@ -3,29 +3,29 @@
   "version": "1.1.0",
   "mode": "educational-full-stack",
   "truth": {
-    "tokensSource": "ssq-site/design-os/tokens/*.json",
-    "tokensMachine": "ssq-site/design-os/tokens/tailwind-base.json",
-    "tokensBundle": "ssq-site/design-os/build/tokens.css",
+    "tokensSource": "design-os/tokens/*.json",
+    "tokensMachine": "design-os/tokens/tailwind-base.json",
+    "tokensBundle": "design-os/build/tokens.css",
     "tokensDeployed": "ssq-site/www/styles/tokens.css",
     "classesCss": "ssq-site/www/styles/app.css",
     "tokenRoles": "docs/common/design-system/tokens.md",
     "guidelines": "docs/common/design-system/guidelines.md",
     "patterns": "docs/common/design-system/patterns.md",
-    "changelog": "ssq-site/design-os/governance/CHANGELOG.md"
+    "changelog": "design-os/governance/CHANGELOG.md"
   },
   "gates": [
-    "python3 ssq-site/design-os/lints/lint-tokens.py",
-    "python3 ssq-site/design-os/lints/lint-visual.py",
-    "python3 ssq-site/design-os/lints/lint-parity.py",
-    "python3 ssq-site/design-os/lints/lint-adoption.py",
-    "python3 ssq-site/design-os/lints/lint-anatomy.py",
+    "python3 design-os/lints/lint-tokens.py",
+    "python3 design-os/lints/lint-visual.py",
+    "python3 design-os/lints/lint-parity.py",
+    "python3 design-os/lints/lint-adoption.py",
+    "python3 design-os/lints/lint-anatomy.py",
     "node .claude/helpers/page-audit.cjs"
   ],
   "agentContract": {
-    "правка значения токена": "ssq-site/ssq-site/design-os/tokens/*.json → npm run tokens:build && tokens:deploy → CHANGELOG (semver)",
+    "правка значения токена": "design-os/tokens/*.json → npm run tokens:build && tokens:deploy → CHANGELOG (semver)",
     "правка класс-слоя": "ssq-site/www/styles/app.css (рукописный, не генерируется)",
     "правка паттерна": "живая страница = эталон (docs/common/design-system/patterns.md); grep всех вхождений перед правкой",
-    "механика Tailwind": "ssq-site/design-os/tokens/tailwind-base.json — машинный слой, правки синхронно с app.css",
+    "механика Tailwind": "design-os/tokens/tailwind-base.json — машинный слой, правки синхронно с app.css",
     "не редактировать от руки": [
       "ssq-site/www/styles/tokens.css"
     ]

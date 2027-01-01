@@ -125,7 +125,7 @@ status: complete
 
 | Гейт | Результат |
 |---|---|
-| `cd ssq-site/design-os && npm run lint` | 5/5 ✓ (tokens, visual, parity, adoption, anatomy — все «16 страниц») |
+| `cd design-os && npm run lint` | 5/5 ✓ (tokens, visual, parity, adoption, anatomy — все «16 страниц») |
 | `node .claude/helpers/site-map-build.cjs --check` | «ок (16 страниц, sitemap актуален)» |
 | Линкер HREF по всему www (конвейер RESEARCH) | 0 битых |
 | `grep -rn 'от [0-9].*₽' ssq-site/www/services` | пусто (0) |
@@ -171,7 +171,7 @@ status: complete
 - **Verification:** `grep -o '<b>по смете</b>' ssq-site/www/services/umniy-dom/index.html | wc -l` = 4; 0 «от … ₽»
 - **Committed in:** b1445a7 (SUMMARY с корректной сверкой)
 
-**2. [Rule 3 - Blocking] ssq-site/design-os/node_modules и ssq-site/design-os/build отсутствовали в worktree**
+**2. [Rule 3 - Blocking] design-os/node_modules и design-os/build отсутствовали в worktree**
 - **Found during:** baseline-прогон гейтов (lint-tokens красный: нет build/tokens.css)
 - **Issue:** node_modules gitignored — в форкнутом worktree их нет; lint не запускается.
 - **Fix:** копирование из основного чекаута (санкционировано phase_notes; установка зависимостей не выполнялась)

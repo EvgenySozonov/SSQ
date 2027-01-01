@@ -6,7 +6,7 @@ description: "React-компонент экрана секции SSQ-site по �
 # Компонент экрана (Section Design, этап 2 из 2)
 
 Правила процесса: [ADR-011](../../../docs/adr/site/adr011-design-os-product-plan.md);
-структура — [product-plan/README.md](../../../ssq-site/design-os/product-plan/README.md).
+структура — [product-plan/README.md](../../../design-os/product-plan/README.md).
 Аналог команды `/design-screen` Builder Methods. Требование процесса: спека секции
 (`sections/<id>/spec.md` + `data-shape.ts` + `sample-data.ts`) уже создана
 скиллом [ssq-section-spec](../ssq-section-spec/SKILL.md) — если её нет, сначала он.
@@ -17,14 +17,14 @@ description: "React-компонент экрана секции SSQ-site по �
 2. **Компонент** `product-plan/components/<SectionId>.tsx`: React + Tailwind-классы;
    данные — пропом по интерфейсам `data-shape.ts`; sample-data передавать из
    `sample-data.ts` (в рендере не хардкодить).
-3. **Значения** — только токены AYOCIN (ссылки на [tokens/](../../../ssq-site/design-os/tokens/),
+3. **Значения** — только токены AYOCIN (ссылки на [tokens/](../../../design-os/tokens/),
    CSS-переменные), hex-значения запрещены ([ADR-006](../../../docs/adr/site/adr006-design-os.md)).
    Tailwind-слой у сайта уже Tailwind-подобен ([app.css](../../../ssq-site/www/styles/app.css)) —
    классы компонента сверять с существующим класс-слоем, чтобы конвертация в HTML
    была прямой.
 4. **TDD по `tests.md`** — раннер по конвенции прогона 2026-12-19:
    `sections/<id>/run-tests.mjs` (Node из `design-os/` — esbuild-трансформация TSX →
-   `react-dom/server` renderToString; зависимости только из ssq-site/design-os/node_modules,
+   `react-dom/server` renderToString; зависимости только из design-os/node_modules,
    новых не ставить). Прогнать exit 0; непроверяемое кодом — чек-лист скриншот-приёмки
    рядом с preview. Временный транслированный код класть в `sections/<id>/.build-tmp/`.
 5. Доступность: семантические теги, alt, aria по потребности, `motion-safe:`
