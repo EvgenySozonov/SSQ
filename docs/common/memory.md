@@ -46,8 +46,9 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
   (уточнение), скиллы [ssq-add-service-content](../../.claude/skills/ssq-add-service-content/SKILL.md),
   [ssq-design-screen](../../.claude/skills/ssq-design-screen/SKILL.md),
   [ssq-export-product](../../.claude/skills/ssq-export-product/SKILL.md).
-- Что осталось как есть и почему: `docs/common/img/`, `docs/site/reports/shot*.png`,
-  `docs/site/references/` — встроены в доки активными ссылками и служат их содержанию, не приёмке.
+- Что осталось как есть и почему: `docs/common/img/` (иллюстрации к докам) и `docs/site/references/`
+  (материал исследования). Дополнено 2027-01-02: `docs/site/reports/shot00*.png` (8 файлов) тоже
+  удалены, ссылки в report002 и spec004 заменены текстовым описанием проверки.
 
 ## 2027-01-01. `/portfolio/` — честное пустое состояние вместо демо-кейсов
 - На странице-заглушке (вне навигации, `noindex, nofollow`) лежали четыре «объекта» —
