@@ -12,6 +12,11 @@
     --primitive-color-espresso-card: #2c2722;
     --primitive-color-text-muted: #6f635a;
     --primitive-color-danger: #9c3324;
+    --primitive-color-status-new: #efe3c8;
+    --primitive-color-status-contacted: #dfe6d3;
+    --primitive-color-status-qualified: #d5e0ea;
+    --primitive-color-status-converted: #cfe0cf;
+    --primitive-color-status-rejected: #ead9d3;
     --color-bg: #fcf6ec;
     --color-surface: #f4e8d7;
     --color-text: #2e2521;
@@ -22,6 +27,11 @@
     --color-wash-day: #fdf0c7;
     --color-espresso-surface: #2c2722;
     --color-danger: #9c3324;
+    --color-status-new: #efe3c8;
+    --color-status-contacted: #dfe6d3;
+    --color-status-qualified: #d5e0ea;
+    --color-status-converted: #cfe0cf;
+    --color-status-rejected: #ead9d3;
     --font-sans: "Manrope", system-ui, sans-serif;
     --font-display: "Manrope", system-ui, sans-serif;
     --font-num: "Azeret Mono", ui-monospace, monospace;

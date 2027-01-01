@@ -14,6 +14,9 @@
   background: var(--bg);
 }
 * { box-sizing: border-box; }
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+a:hover { text-decoration-color: currentColor; }
+input[type='checkbox'] { accent-color: var(--accent); }
 body { margin: 0; }
 .shell { display: flex; min-height: 100vh; }
 .sidebar { width: 220px; padding: 24px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 24px; }
@@ -31,13 +34,13 @@ th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--li
 th { color: var(--muted); font-weight: 500; }
 tr:last-child td { border-bottom: none; }
 .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: var(--line); }
-.badge.new { background: #efe3c8; }
-.badge.contacted { background: #dfe6d3; }
-.badge.qualified { background: #d5e0ea; }
-.badge.converted { background: #cfe0cf; }
-.badge.rejected { background: #ead9d3; }
+.badge.new { background: var(--color-status-new); }
+.badge.contacted { background: var(--color-status-contacted); }
+.badge.qualified { background: var(--color-status-qualified); }
+.badge.converted { background: var(--color-status-converted); }
+.badge.rejected { background: var(--color-status-rejected); }
 button, .button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
-button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--color-accent-contrast); border-color: var(--accent); }
 button.link { border: none; background: none; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
 input, select, textarea { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); width: 100%; }
 form { display: grid; gap: 12px; max-width: 460px; }

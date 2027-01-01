@@ -4,6 +4,19 @@ Semver отслеживает ДИЗАЙН-СИСТЕМУ, не сайт. Пра
 новые значения без ломки совместимости = minor; изменение смысла/имён токена = major.
 Формат: Keep a Changelog.
 
+## 1.3.0 — 2027-01-01 — статусы заявок и общая тема кабинета
+
+### Добавлено
+- `primitive.color.statusNew|statusContacted|statusQualified|statusConverted|statusRejected`
+  и семантические `color.statusNew…` — фоновые цвета бейджей статусов заявок.
+  Причина: Design OS стала общей ([ADR-020](../../docs/adr/common/adr020-shared-design-os.md)),
+  кабинет держал эти пять значений хардкодом в `styles.css`; значения перенесены
+  в DTCG без изменения оттенков (правка владельца не требуется).
+
+### Изменено
+- `tokens:deploy` раскладывает тему в два продукта: [ssq-site/www/styles/tokens.css](../../ssq-site/www/styles/tokens.css)
+  и [ssq-platform/packages/ui/tokens.css](../../ssq-platform/packages/ui/tokens.css).
+
 ## 1.2.0 — 2026-12-24 — контраст вторичного текста (AA)
 
 ### Изменено
