@@ -5,10 +5,12 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 COPY apps/admin/package.json apps/admin/
-RUN npm ci --workspace apps/admin --include-workspace-root
+COPY packages/ui/package.json packages/ui/
+RUN npm ci --workspace apps/admin --workspace packages/ui --include-workspace-root
 
 COPY tsconfig.base.json ./
 COPY apps/admin apps/admin
+COPY packages/ui packages/ui
 RUN npm run build -w apps/admin
 
 FROM caddy:2-alpine
