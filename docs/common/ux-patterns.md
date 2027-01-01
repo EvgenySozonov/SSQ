@@ -74,7 +74,7 @@ graph LR
 | Страница направления | якоря услуг, отдельные страницы услуг, `/contacts/` | [Электромонтаж](../../ssq-site/www/services/elektromontazh/index.html), [Умный дом](../../ssq-site/www/services/umniy-dom/index.html) |
 | Страница услуги | родительское направление через «Все услуги направления»; `/contacts/` через CTA | пример: [razvodka-elektriki/index.html](../../ssq-site/www/services/elektromontazh/razvodka-elektriki/index.html) |
 | `/contacts/` | `tel:`, `/legal/privacy/` из чекбокса согласия | [ssq-site/www/contacts/index.html](../../ssq-site/www/contacts/index.html) |
-| `/portfolio/` | стандартные хедер/футер; отдельных кейсов и фильтра нет | [ssq-site/www/portfolio/index.html](../../ssq-site/www/portfolio/index.html) |
+| `/portfolio/` | стандартные хедер/футер; честное пустое состояние без демо-кейсов, кнопки на `/services/` и `/contacts/`; кейсов и фильтра нет | [ssq-site/www/portfolio/index.html](../../ssq-site/www/portfolio/index.html) |
 
 Проверка осознанной сироты: `grep -rn 'href="/portfolio/"' www --include=index.html` — ожидаемо пусто.
 
