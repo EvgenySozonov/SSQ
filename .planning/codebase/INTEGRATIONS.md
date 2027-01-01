@@ -1,6 +1,6 @@
 # External Integrations
 
-> Снапшот карты (2026-12-17); Astro-версия (2026-10-27) — в git-истории файла.
+> Снапшот карты (2026-12-17); хостинг и деплой актуализированы 2027-01-01 (Vercel, ADR-012); Astro-версия (2026-10-27) — в git-истории файла.
 
 ## APIs & External Services
 
@@ -22,39 +22,38 @@
 ## Data Storage
 
 - Баз данных нет; активных data-файлов нет — контакты и endpoint inline в HTML.
-- File storage: статика отдаётся Apache Beget из docroot (`www/`); rate-limit счётчики CGI — файлы в `/tmp` (fail-open, решение 2026-10-29).
+- File storage: статика отдаётся Vercel из `ssq-site/www/` (Root Directory проекта — `www`); rate-limit живёт в памяти инстанса функции ([`contact.js:36`](../../ssq-site/www/api/contact.js), `new Map()`, окно 10 мин, 5 попыток) — при нескольких инстансах лимит мягчает.
 
 ## Authentication & Identity
 
-- Сайт публичный, без аутентификации; Telegram-бот авторизуется секретом вне docroot.
+- Сайт публичный, без аутентификации; функция аутентифицируется в контуре ключом `SITE_KEY` (заголовок `X-Site-Key`), Telegram — токеном бота из env Vercel.
 
 ## Monitoring & Observability
 
-- stderr CGI / логи Apache Beget; специальных логов нет.
+- Логи функций Vercel (stdout/stderr инстанса) и логи контура; специальных метрик нет.
 
 ## CI/CD & Deployment
 
-- CI нет. Деплой вручную: rsync `www/` по SSH на Beget (гейты/откат/секреты —
-  скилл [ssq-deploy-beget](../../.claude/skills/ssq-deploy-beget/SKILL.md),
-  [ADR-001](../../docs/adr/site/adr001-beget-hosting-rsync-deploy.md)); rollback обратным rsync
-  из `~/releases/backup-<timestamp>/`. Выкатывать сборку не нужно — содержимое `www/` и есть прод.
+- CI — GitHub Actions: [`.github/workflows/ci-site.yml`](../../.github/workflows/ci-site.yml) (линтеры и [`ssq-site/tests/contact.test.cjs`](../../ssq-site/tests/contact.test.cjs)), `ci-platform.yml`, `deploy.yml`.
+- Прод — Vercel по Git-connect: пуш в `main` = деплой, отдельного шага выката нет; откат — промоут предыдущего деплоя в панели Vercel ([ADR-012](../../docs/adr/site/adr012-vercel-hosting.md)). Скилл [ssq-deploy-vercel](../../.claude/skills/ssq-deploy-vercel/SKILL.md); сборки нет — содержимое `ssq-site/www/` и есть прод.
 
 ## Environment Configuration
 
-**Required env vars:**
-- `TELEGRAM_BOT_TOKEN` — токен бота
+**Required env vars** (Vercel → Project → Environment Variables):
+- `SSQ_API_URL` — адрес контура для `POST /v1/leads` (без него функция работает только через Telegram)
+- `SITE_KEY` — ключ сайта для контура (заголовок `X-Site-Key`)
+- `TELEGRAM_BOT_TOKEN` — токен бота (резервный канал)
 - `TELEGRAM_CHAT_ID` — целевой чат заявок
-- `SSQ_ENV_PATH` (опционально) — путь к файлу секретов на сервере
-- `SSQ_FORM_ALLOWED_ORIGINS` (опционально) — Origin-гейт: дополнительные разрешённые origin для отладки
+- `TELEGRAM_API_BASE` (опционально) — переопределение адреса Telegram API
+- Имена переменных продублированы в [`.env.example`](../../.env.example), значения — только в панели Vercel
 
 **Secrets location:**
+- Прод: Environment Variables проекта Vercel ([ADR-013](../../docs/adr/site/adr013-form-vercel-function-telegram.md))
 - Локально: env-переменные сессии (файлов `.env` в репо нет — только шаблон [`.env.example`](../../.env.example))
-- Сервер: `.env-ssq` вне docroot Beget, задаётся один раз вручную
-- В публичный шаблон — только имена переменных, не значения ([.env.example](../../.env.example))
 
 ## Webhooks & Callbacks
 
 **Incoming:** `POST /api/contact` — функция Vercel
 ([ssq-site/www/api/contact.js](../../ssq-site/www/api/contact.js), [ADR-013](../../docs/adr/site/adr013-form-vercel-function-telegram.md));
 CGI на Beget снят ([ADR-012](../../docs/adr/site/adr012-vercel-hosting.md))
-**Outgoing:** только Telegram Bot API sendMessage
+**Outgoing:** `POST /v1/leads` контура (основной канал, заголовок `X-Site-Key`) и Telegram Bot API `sendMessage` (резерв)

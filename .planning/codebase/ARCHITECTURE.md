@@ -6,14 +6,15 @@
 > ([ADR-003](../../docs/adr/site/adr003-static-website-no-build.md)); описание Astro-версии этой карты
 > — в git-истории файла (до коммита `fbfa67e`).
 
-Обновлено: 2026-12-17.
+Обновлено: 2027-01-01 (хостинг Vercel — ADR-012, форма — функция Vercel; портфолио — честное пустое состояние).
 
 ## System Overview
 
-Сайт — 16 собранных HTML-страниц в `www/`, без сборки: правка файла = правка сайта
+Сайт — 16 HTML-страниц в `ssq-site/www/`, без сборки: правка файла = правка сайта
 ([ADR-003](../../docs/adr/site/adr003-static-website-no-build.md)). Единственный динамический контур —
-CGI-форма заявок. Стили — Design OS: значения в DTCG `design-os/tokens/*.json`, прод-CSS
-генерируется Style Dictionary ([ADR-006](../../docs/adr/site/adr006-design-os.md)).
+функция Vercel [`api/contact.js`](../../ssq-site/www/api/contact.js) ([ADR-013](../../docs/adr/site/adr013-form-vercel-function-telegram.md),
+[ADR-016](../../docs/adr/site/adr016-site-form-proxy-to-api.md)). Стили — Design OS: значения в DTCG
+`design-os/tokens/*.json`, прод-CSS генерируется Style Dictionary ([ADR-006](../../docs/adr/site/adr006-design-os.md)).
 
 - **Карта URL↔файл** — [README.md](../../README.md), секция «Карта URL↔файл» (16 страниц: `/`,
   обзор услуг, 2 направления, 9 услуг, контакты, политика ПДн, портфолио noindex).
@@ -38,20 +39,22 @@ CGI-форма заявок. Стили — Design OS: значения в DTCG 
 1. `/contacts/` → статический HTML; форма: `data-endpoint="/api/contact"`,
    `data-phone`, `data-phone-href`; honeypot-поле `website`; инлайн-валидация
    (имя, телефон, согласие 152-ФЗ).
-2. CGI `contact.py`: parse → honeypot (заполнен → маскированный 200 `{ok:true}`) →
-   rate-limit по IP (файловый счётчик, /tmp, fail-open) → валидация (лимиты
-   name ≤ 100, comment ≤ 1000) → Telegram sendMessage (timeout 5s).
-3. Ответы: 200 `{ok:true}` / 400 `{ok:false, error}` / 502 `{ok:false}` — тихой потери
-   заявки нет; при сбое клиент показывает телефон напрямую.
+2. Функция Vercel `contact.js`: parse → honeypot (заполнен → маскированный 200 `{ok:true}`) →
+   rate-limit по IP (в памяти инстанса, окно 10 мин / 5 попыток) → валидация (лимиты
+   name ≤ 100, comment ≤ 1000, Origin-гейт) → `POST /v1/leads` контура (заголовок `X-Site-Key`,
+   таймаут 5 с), при отказе — Telegram sendMessage резервом.
+3. Ответы: 200 `{ok:true}` / 400 `{ok:false, error}` / 403 (чужой Origin) / 502 `{ok:false}` —
+   тихой потери заявки нет; при сбое клиент показывает телефон напрямую.
 
-Безопасность CGI: Origin-гейт, XFF-резолв, лимиты длины — [ADR-004](../../docs/adr/site/adr004-form-cgi-security.md);
+Безопасность формы: Origin-гейт, XFF-резолв, лимиты длины — правила [ADR-004](../../docs/adr/site/adr004-form-cgi-security.md),
+применённые в функции (ADR-004 Superseded → [ADR-012](../../docs/adr/site/adr012-vercel-hosting.md));
 чеклист выката — [docs/common/security-checklist.md](../../docs/common/security-checklist.md).
 
 ## Constraints
 
-- В проде Beget Shared нет Node: только статика + Python CGI, stdlib-only ([ADR-001](../../docs/adr/site/adr001-beget-hosting-rsync-deploy.md)).
-- Секреты Telegram-токена вне docroot: `/home/<user>/.env-ssq`; `.env` не в git.
-- Node/npm — только dev-only контур Design OS (`design-os/`, вне git).
+- Прод — Vercel: статика + одна serverless-функция (Node), сборки нет ([ADR-012](../../docs/adr/site/adr012-vercel-hosting.md)).
+- Секреты — Environment Variables Vercel (`SSQ_API_URL`, `SITE_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`); `.env` не в git.
+- Node/npm — dev-only контур Design OS (`design-os/`) + раннер тестов функции (`ssq-site/tests/`).
 - Правки токенов — через `npm run tokens:build && npm run tokens:deploy` + semver-бамп
   CHANGELOG ([ADR-006](../../docs/adr/site/adr006-design-os.md)); generated (`tokens.css`,
   Storybook-сборка, C4 JSON) руками не править.

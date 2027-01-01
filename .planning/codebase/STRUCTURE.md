@@ -22,16 +22,16 @@ docs/                    # документация обоих продукто�
 ```
 
 Полная карта URL↔файл — [README.md](../../README.md) (секция «Карта URL↔файл»); решения —
-[docs/adr](../../docs/adr/) (ADR-001…019; монорепо — [ADR-019](../../docs/adr/common/adr019-monorepo-ssq.md)).
+[docs/adr](../../docs/adr/) (ADR-001…020; монорепо — [ADR-019](../../docs/adr/common/adr019-monorepo-ssq.md)).
 Снапшот соответствует монорепо с 2026-12-31.
 
 ## Что где описано
 
 | Область | Док |
 |---|---|
-| Карта сайта | секция «Карта URL↔файл» [README.md](../../README.md); форма — скилл ssq-form-cgi; деплой — скилл ssq-deploy-beget |
+| Карта сайта | секция «Карта URL↔файл» [README.md](../../README.md); форма — скилл ssq-form-cgi; деплой — скилл ssq-deploy-vercel |
 | Продукт, аудитория, структура услуг | [docs/common/product.md](../../docs/common/product.md) |
 | Дизайн-система AYOCIN | [docs/common/design-system/index.md](../../docs/common/design-system/index.md) |
 | Design OS (токены, гейты) | [design-os/README.md](../../design-os/README.md) |
 | C4-модель | [docs/architecture/site/c4/README.md](../../docs/architecture/site/c4/README.md) |
-| Форма/CGI контракт | [.claude/skills/ssq-form-cgi/SKILL.md](../../.claude/skills/ssq-form-cgi/SKILL.md) |
+| Контракт формы (функция Vercel) | [.claude/skills/ssq-form-cgi/SKILL.md](../../.claude/skills/ssq-form-cgi/SKILL.md) |

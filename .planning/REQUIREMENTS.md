@@ -1,7 +1,7 @@
 # Requirements: SSQ-site
 
 Источник: [docs/common/product.md](../docs/common/product.md) (PRD, high). Всего v1-требований: 6. Конкурирующих вариантов приёмки нет.
-Актуальный каркас — статический HTML в `www/` без сборки ([ADR-003](../docs/adr/site/adr003-static-website-no-build.md)); acceptances под Astro-автогенерацию заменены, помечены датой.
+Актуальный каркас — статический HTML в `ssq-site/www/` без сборки ([ADR-003](../docs/adr/site/adr003-static-website-no-build.md)); acceptances под Astro-автогенерацию заменены, помечены датой.
 
 ## REQ-multipage-site
 - **Description:** Полнофункциональный многостраничный сайт «Умный квадрат» — услуги разработки умных домов и электромонтажа. Действующий состав: главная, обзор услуг, два направления, девять страниц услуг, контакты, политика ПДн, портфолио (вне навигации, noindex). Цены/о компании/блог/калькулятор — будущие маршруты.
@@ -17,7 +17,7 @@
 
 ## REQ-leads-telegram-form
 - **Description:** Заявки — главный KPI: сообщения с формы → Telegram, звонки, повторные визиты. CTA первого экрана — «Бесплатный выезд для замера». Форма → [`ssq-site/www/api/contact.js`](../ssq-site/www/api/contact.js) (функция Vercel → API контура, резерв — Telegram; [ADR-016](../docs/adr/site/adr016-site-form-proxy-to-api.md)); позже — CRM заменой тела эндпоинта контура (адаптер).
-- **Acceptance:** Форма реально доставляет заявки в Telegram (прод-smoke).
+- **Acceptance:** Форма доставляет заявку на проде: `POST /v1/leads` контура (основной канал, [ADR-016](../docs/adr/site/adr016-site-form-proxy-to-api.md)), при отказе — Telegram; прод-smoke владельцем.
 - **Scope:** конверсия, форма заявки.
 - **Phase:** Phase 4.
 
@@ -49,11 +49,11 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| REQ-multipage-site | Phase 3 | Pending |
-| REQ-premium-positioning | Phase 2 | Pending |
+| REQ-multipage-site | Phase 3 | Acceptance выполнен (16 страниц, битых внутренних ссылок нет; проверка 2027-01-01); фаза 3 открыта на `/pricing/`, `/about/`, 404 |
+| REQ-premium-positioning | Phase 2 | Частично: главная переработана; цены «от … ₽» не сняты (D-01 в [02-CONTEXT](phases/02-site-premialnaya-glavnaya/02-CONTEXT.md)) |
 | REQ-leads-telegram-form | Phase 4 | Pending |
-| REQ-services-lines-hierarchy | Phase 1 | Superseded implementation, acceptance не закрыта |
-| REQ-growth-extensibility | Phase 1 | Superseded implementation, acceptance не закрыта |
+| REQ-services-lines-hierarchy | Phase 1 | Done — UAT 4/4 pass, 2026-12-22 ([01-UAT](phases/01-site-dannye-i-karkas-uslug/01-UAT.md)) |
+| REQ-growth-extensibility | Phase 1 | Done — процедура в скилле ssq-add-service-content, контрольный прогон 01-07 |
 | REQ-pdn-consent-152fz | Phase 4 | Pending |
 
-Покрытие: 6/6 v1-требований, сирот и дублей нет. Реализация Phase 1 (планы 01-01…01-03, Astro-каркас) исполнена и затем снята вместе с каркасом ([ADR-003](../docs/adr/site/adr003-static-website-no-build.md)); в текущем каркасе acceptance двух REQ Phase 1 не закрыт — требуется перепланирование.
+Покрытие: 6/6 v1-требований, сирот и дублей нет. Реализация Phase 1 в Astro-каркасе (планы 01-01…01-03) снята вместе с каркасом ([ADR-003](../docs/adr/site/adr003-static-website-no-build.md)); перепланирование исполнено планами 01-04…01-08, UAT пройден владельцем 2026-12-22 (4/4).

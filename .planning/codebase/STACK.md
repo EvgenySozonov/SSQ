@@ -7,12 +7,12 @@
 
 ## Прод
 
-- **HTML/CSS без сборки**: 16 страниц в `www/`, правка файла = правка сайта.
+- **HTML/CSS без сборки**: 16 страниц в `ssq-site/www/`, правка файла = правка сайта.
 - **Стили**: [`ssq-site/www/styles/app.css`](../../ssq-site/www/styles/app.css) — utility-слой Tailwind (utilities на
   сгенерированной `@layer theme`-механике из ssq-site/www/styles/tokens.css) + класс-слой
   AYOCIN (`.card`, `.price-row`, `.band-*`, `.field`, `.btn`, `.small-print`).
 - **Форма**: [ssq-site/www/api/contact.js](../../ssq-site/www/api/contact.js) — функция Vercel, `POST /v1/leads` контура, резерв — Telegram Bot API ([ADR-016](../../docs/adr/site/adr016-site-form-proxy-to-api.md)).
-- Рантайм-зависимостей нет: vanilla JS (инлайн в контактах), stdlib-only CGI.
+- Рантайм-зависимостей нет: vanilla JS (инлайн в контактах) + одна serverless-функция Vercel на Node без внешних пакетов ([`api/contact.js`](../../ssq-site/www/api/contact.js)).
 
 ## Dev-only (Design OS, вне git — `design-os/node_modules`)
 

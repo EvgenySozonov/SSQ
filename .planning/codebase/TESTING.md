@@ -28,11 +28,13 @@
   а не по живому сайту.
 - Инструментарий — скилл webapp-testing (`.claude/skills/webapp-testing/`).
 
-## Unit-тесты CGI
+## Unit-тесты формы
 
-В текущем каркасе unit-набора для [`ssq-site/www/api/contact.js`](../../ssq-site/www/api/contact.js) нет (набор снят вместе с `site/`;
-история — git). Ручной чек-лист «Форма» в [docs/common/qa.md](../../docs/common/qa.md) — действующий контракт.
-Возврат тестов — отдельное решение ([.planning/ROADMAP.md](../ROADMAP.md), Phase 1+).
+Функциональные тесты обработчика — [`ssq-site/tests/contact.test.cjs`](../../ssq-site/tests/contact.test.cjs):
+запуск `node ssq-site/tests/contact.test.cjs`, гоняются в CI ([`.github/workflows/ci-site.yml`](../../.github/workflows/ci-site.yml)).
+Покрывают honeypot, валидацию полей, rate-limit, Origin-гейт, доставку в контур и резерв Telegram;
+сеть не нужна — мок Telegram API поднимается на свободном порту через `TELEGRAM_API_BASE`.
+Ручной чек-лист «Форма» в [docs/common/qa.md](../../docs/common/qa.md) дополняет тесты, не заменяя их.
 
 ## Что не автоматизировано
 

@@ -6,7 +6,7 @@
     {
       "number": "1",
       "name": "Данные и каркас услуг",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "number": "2",
@@ -25,9 +25,9 @@
     }
   ],
   "next": {
-    "command": "/gsd-progress --next",
-    "label": "Advance to the next step (plan phase 2)",
-    "reason": "Phase 2 of 4 — needs a plan"
+    "command": "/gsd-plan-phase 2",
+    "label": "Plan phase 2 (Премиальная главная)",
+    "reason": "Phase 1 принята по UAT 2026-12-22; Phase 2 переработана частично — не применён D-01 (цены «по смете»)"
   },
-  "updated_at": "2026-12-21T21:09:51.181Z"
+  "updated_at": "2027-01-01T20:50:00.000Z"
 }
