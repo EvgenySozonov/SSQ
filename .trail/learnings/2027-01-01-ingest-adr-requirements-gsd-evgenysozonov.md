@@ -3,7 +3,7 @@ title: "Удалён ingest-снимок планирования: реестр�
 author: EvgenySozonov
 date: 2027-01-01
 branch: main
-cost: { minutes: 21, tokens: 1024275 }
+cost: { minutes: 58, tokens: 3444646 }
 id: l-94aee74c
 scope: repo
 status: active
@@ -35,6 +35,9 @@ SYNTHESIS, classifications/*.json) и `.planning/INGEST-CONFLICTS.md` — арт
 документации) и из спеки стека §10. Остаётся `.planning/ROADMAP.md` как единственный порядок
 реализации. Критерий тот же, что для intel-снимка: не источник истины — удалить, а не «пометить
 историческим».
+Проверять цены и цифры на страницах отдельным шагом перед сдачей: ни один автоматический гейт
+их не ловит. Решение владельца D-01 (цены «по смете») висело невыполненным с 2026-12-19 по
+2027-01-02, хотя главная переделывалась минимум семь раз.
 
 ## Tried and ruled out
 «Починить» битые ссылки внутри intel на актуальные пути — отклонено: это цитаты путей
@@ -51,6 +54,11 @@ SYNTHESIS, classifications/*.json) и `.planning/INGEST-CONFLICTS.md` — арт
 отложен ADR-009), пути внутри битые, а ссылки на него дважды приходилось чинить ради линтера
 (коммиты 75a6b2e, 263eb98). Инварианты, которые в нём были живыми (иерархия услуг, «по смете»
 вместо «0 ₽», honeypot/таймаут формы), уже живут в test-case.md и ADR-004.
+Полагаться на page-audit и линтеры Design OS — отклонено фактом: page-audit проверяет контраст,
+скролл, alt, дубли id, порядок заголовков; линтеры — токены, паритет хедера/футера, adoption,
+структуру. Ни один не смотрит на цену, обещание и цифру в тексте. Скриншоты тоже не помогали —
+их снимали каждый раз, а цена оставалась (теперь скриншоты вообще не снимаются, см. запись
+2027-01-02).
 
 ## Watch out
 `.planning/intel/` — штатный каталог вывода GSD (`bin/lib/intel.cjs`, `INTEL_DIR`), при
@@ -80,3 +88,10 @@ In the code:
 - удалено: `.planning/archive/plans/ssq-site-implementation-plan.md`, пустые `.planning/archive/{plans,}` 
 - правки: `README.md` (строка таблицы документации), `docs/site/specs/spec001-ssq-site-stack-design.md` §10
 - восстановить при нужде: `git show 9b0a160:.planning/archive/plans/ssq-site-implementation-plan.md`
+Искать по всем страницам регуляркой с учётом неразрывных пробелов: цифры записаны как
+«от 12 000 ₽» с \u00a0/\u202f, простой grep «от [0-9]» находит только часть вхождений.
+Сверка «цены/обещания ↔ docs/site/content/strategy.md» — ручной пункт отчёта.
+
+- ssq-site/www/index.html — 6 строк `<b>от … ₽</b>` в price-row + строка под hero «Разводка электрики от 1 800 ₽»
+- поиск: node -e с регэкспом /от[\s\u00a0\u202f]*[0-9][0-9\s\u00a0\u202f]*₽/g по ssq-site/www/**
+- решение: .planning/phases/02-site-premialnaya-glavnaya/02-CONTEXT.md (D-01), правило — docs/site/content/strategy.md
