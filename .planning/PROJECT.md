@@ -47,7 +47,7 @@
 | Домены | smart-square.ru основной; smart-sq.ru — 301 | см. [docs/common/memory.md](../docs/common/memory.md) |
 | Копирайтинг | Честный: ни одной неподтверждаемой цифры; цены без подтверждения — «по смете», никогда «0 ₽» | [docs/site/content/strategy.md](../docs/site/content/strategy.md) |
 
-## Constraints (сводка; полный реестр — .planning/intel/constraints.md)
+## Constraints (сводка; источники — [docs/adr/](../docs/adr/), [docs/common/qa.md](../docs/common/qa.md), [CLAUDE.md](../CLAUDE.md))
 
 - Гейты итерации: пять линтеров Design OS (`cd design-os && npm run lint`) + мобильные ~400px без горизонтального скролла + `prefers-reduced-motion` + хедер/футер во всех страницах без расхождений.
 - Секреты вне docroot: `/home/<user>/.env-ssq`; `.env` не попадает в git (только [`.env.example`](../.env.example)).
